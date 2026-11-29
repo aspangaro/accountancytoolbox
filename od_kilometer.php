@@ -422,16 +422,14 @@ print load_fiche_titre($title, $morehtmlright, 'title_accountancy');
         .km-cell.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
         .km-cell:focus { box-shadow: inset 0 0 0 2px #002D5D; background: #ffffff; }
         .km-aux-locked { background: #eef2f7 !important; color: #94a3b8 !important; cursor: not-allowed; opacity: .75; }
-        .km-table tfoot td {
-            position: sticky; bottom: 0; z-index: 2;
-            background: #ffffff; border-top: 2px solid #002D5D; border-bottom: 0;
-            padding: 9px 10px; font-size: .84em; font-weight: 600; color: #475569;
+
+        .km-kpis { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-left: auto; }
+        .km-kpi {
+            background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px;
+            padding: 5px 12px; display: flex; align-items: baseline; gap: 7px; font-size: .85em; color: #64748b;
         }
-        .km-foot-left { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-        .km-foot-info { color: #4CAF50; font-weight: 700; white-space: nowrap; }
-        .km-foot-info strong { font-variant-numeric: tabular-nums; font-size: 1.05em; }
-        .km-foot-total { text-align: right; color: #002D5D; }
-        .km-foot-total strong { font-variant-numeric: tabular-nums; font-size: 1.1em; margin-left: 6px; }
+        .km-kpi strong { font-size: 1.05em; font-variant-numeric: tabular-nums; color: #002D5D; }
+        .km-kpi.km-kpi-green, .km-kpi.km-kpi-green strong { color: #4CAF50; border-color: #4CAF50; }
 
         .km-add-bar {
             padding: 10px 18px; background: #ffffff; border-top: 1px solid #f1f5f9;
@@ -516,17 +514,6 @@ print load_fiche_titre($title, $morehtmlright, 'title_accountancy');
                     </tr>
                     </thead>
                     <tbody id="kmTbody"></tbody>
-                    <tfoot>
-                    <tr>
-                        <td colspan="5" class="km-foot-left">
-                            <span class="km-foot-info"><span class="fas fa-list-ol"></span> Nb lignes : <strong id="kmLineCount">0</strong></span>
-                            <span class="km-foot-info"><span class="fas fa-balance-scale"></span> Écart : <strong id="kmDiff">0,00</strong></span>
-                        </td>
-                        <td class="km-foot-total">Total débit<strong id="kmSumDebit">0,00</strong></td>
-                        <td class="km-foot-total">Total crédit<strong id="kmSumCredit">0,00</strong></td>
-                        <td></td>
-                    </tr>
-                    </tfoot>
                 </table>
 
                 <template id="kmTplJournal"><?php echo $journalSelectHtml; ?></template>
@@ -544,6 +531,12 @@ print load_fiche_titre($title, $morehtmlright, 'title_accountancy');
                 <div id="kmStatusPill" class="km-status-pill is-error">
                     <span class="fas fa-exclamation-circle" id="kmStatusIcon"></span>
                     <span id="kmStatusText">Validation impossible : le lot n'a aucun montant</span>
+                </div>
+                <div class="km-kpis">
+                    <div class="km-kpi km-kpi-green">Nb lignes <strong id="kmLineCount">0</strong></div>
+                    <div class="km-kpi km-kpi-green">Écart <strong id="kmDiff">0,00</strong></div>
+                    <div class="km-kpi">Total débit <strong id="kmSumDebit">0,00</strong></div>
+                    <div class="km-kpi">Total crédit <strong id="kmSumCredit">0,00</strong></div>
                 </div>
             </div>
         </form>
