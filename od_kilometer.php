@@ -18,35 +18,35 @@
 /**
  * \file       accountancytoolbox/od_kilometer.php
  * \ingroup    accountancytoolbox
- * \brief      Saisie au kilomètre d'écritures diverses équilibrées (lot comptable)
+ * \brief      Saisie en masse d'écritures comptables équilibrées (lot comptable)
  */
 
 $res = 0;
 if (!$res && !empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) {
-	$res = @include $_SERVER["CONTEXT_DOCUMENT_ROOT"]."/main.inc.php";
+    $res = @include $_SERVER["CONTEXT_DOCUMENT_ROOT"]."/main.inc.php";
 }
 $tmp = empty($_SERVER['SCRIPT_FILENAME']) ? '' : $_SERVER['SCRIPT_FILENAME'];
 $tmp2 = realpath(__FILE__);
 $i = strlen($tmp) - 1;
 $j = strlen($tmp2) - 1;
 while ($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i] == $tmp2[$j]) {
-	$i--;
-	$j--;
+    $i--;
+    $j--;
 }
 if (!$res && $i > 0 && file_exists(substr($tmp, 0, ($i + 1))."/main.inc.php")) {
-	$res = @include substr($tmp, 0, ($i + 1))."/main.inc.php";
+    $res = @include substr($tmp, 0, ($i + 1))."/main.inc.php";
 }
 if (!$res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i + 1)))."/main.inc.php")) {
-	$res = @include dirname(substr($tmp, 0, ($i + 1)))."/main.inc.php";
+    $res = @include dirname(substr($tmp, 0, ($i + 1)))."/main.inc.php";
 }
 if (!$res && file_exists("../main.inc.php")) {
-	$res = @include "../main.inc.php";
+    $res = @include "../main.inc.php";
 }
 if (!$res && file_exists("../../main.inc.php")) {
-	$res = @include "../../main.inc.php";
+    $res = @include "../../main.inc.php";
 }
 if (!$res) {
-	die("Include of main fails");
+    die("Include of main fails");
 }
 
 /**
@@ -66,180 +66,209 @@ dol_include_once('/accountancytoolbox/lib/accountancytoolbox.lib.php');
 $langs->loadLangs(array('accountancy', 'compta', 'main', 'accountancytoolbox@accountancytoolbox'));
 
 if (!$user->hasRight('accounting', 'mouvements', 'creer') && !$user->admin) {
-	accessforbidden();
+    accessforbidden();
 }
 
 $action = GETPOST('action', 'aZ09');
 
 // Récupération des journaux comptables actifs
 $journals = array();
+$journalsByCode = array();
 $sqlJ = "SELECT rowid, code, label FROM ".MAIN_DB_PREFIX."accounting_journal WHERE entity IN (".getEntity('accounting_journal').") AND active = 1 ORDER BY code ASC";
 $resJ = $db->query($sqlJ);
 if ($resJ) {
-	while ($objJ = $db->fetch_object($resJ)) {
-		$journals[] = array(
-			'code'  => $objJ->code,
-			'label' => $objJ->code.' - '.$objJ->label,
-			'jlabel' => $objJ->label,
-		);
-	}
+    while ($objJ = $db->fetch_object($resJ)) {
+        $item = array(
+                'code'   => $objJ->code,
+                'label'  => $objJ->code.' - '.$objJ->label,
+                'jlabel' => $objJ->label,
+        );
+        $journals[] = $item;
+        $journalsByCode[$objJ->code] = $item;
+    }
 }
 if (empty($journals)) {
-	$journals[] = array('code' => 'OD', 'label' => 'OD - Opérations diverses', 'jlabel' => 'Opérations diverses');
+    $fallback = array('code' => 'OD', 'label' => 'OD - Opérations diverses', 'jlabel' => 'Opérations diverses');
+    $journals[] = $fallback;
+    $journalsByCode['OD'] = $fallback;
 }
+$defaultJournalCode = isset($journalsByCode['OD']) ? 'OD' : $journals[0]['code'];
 
 /*
  * Actions
  */
 if ($action === 'save_batch' && $_SERVER['REQUEST_METHOD'] === 'POST') {
-	$token = GETPOST('token', 'alphanohtml');
-	if (empty($token) || (!hash_equals(newToken(), $token) && !hash_equals(currentToken(), $token))) {
-		accessforbidden('SecurityTokenHasExpiredSoActionHasBeenCanceledPleaseRetry');
-	}
+    $token = GETPOST('token', 'alphanohtml');
+    if (empty($token) || (!hash_equals(newToken(), $token) && !hash_equals(currentToken(), $token))) {
+        accessforbidden('SecurityTokenHasExpiredSoActionHasBeenCanceledPleaseRetry');
+    }
 
-	$journalCode = GETPOST('journal_code', 'alphanohtml') ?: $journals[0]['code'];
-	$pieceDateStr = GETPOST('piece_date', 'alphanohtml');
-	$pieceRef = trim(GETPOST('piece_ref', 'alphanohtml'));
+    $pieceDateStr = GETPOST('piece_date', 'alphanohtml');
+    $pieceRef = trim(GETPOST('piece_ref', 'alphanohtml'));
 
-	$accounts = GETPOST('account', 'array');
-	$subaccounts = GETPOST('subaccount', 'array');
-	$labels = GETPOST('label', 'array');
-	$debits = GETPOST('debit', 'array');
-	$credits = GETPOST('credit', 'array');
+    $lineJournals = GETPOST('journal_code', 'array');
+    $accounts = GETPOST('account', 'array');
+    $subaccounts = GETPOST('subaccount', 'array');
+    $labels = GETPOST('label', 'array');
+    $debits = GETPOST('debit', 'array');
+    $credits = GETPOST('credit', 'array');
 
-	$pieceTs = $pieceDateStr ? dol_stringtotime($pieceDateStr) : dol_now();
-	$lines = array();
-	$accountLabels = array();
-	$totalDebit = 0.0;
-	$totalCredit = 0.0;
+    $pieceTs = $pieceDateStr ? dol_stringtotime($pieceDateStr) : dol_now();
+    $lines = array();
+    $accountLabels = array();
+    $totalDebit = 0.0;
+    $totalCredit = 0.0;
+    $journalTotals = array();
 
-	$nbLines = max(count($accounts), count($debits), count($credits));
-	for ($idx = 0; $idx < $nbLines; $idx++) {
-		$rawAcc = trim((string) ($accounts[$idx] ?? ''));
-		$rawSub = trim((string) ($subaccounts[$idx] ?? ''));
-		if ($rawAcc === '-1') {
-			$rawAcc = '';
-		}
-		if ($rawSub === '-1') {
-			$rawSub = '';
-		}
-		$acc = preg_replace('/[^0-9A-Za-z]/', '', $rawAcc);
-		$sub = preg_replace('/[^0-9A-Za-z]/', '', $rawSub);
-		$lbl = trim((string) ($labels[$idx] ?? ''));
-		$deb = (float) price2num((string) ($debits[$idx] ?? '0'));
-		$crd = (float) price2num((string) ($credits[$idx] ?? '0'));
+    $nbLines = max(count($accounts), count($debits), count($credits));
+    for ($idx = 0; $idx < $nbLines; $idx++) {
+        $rawJournal = trim((string) ($lineJournals[$idx] ?? $defaultJournalCode));
+        $jCode = isset($journalsByCode[$rawJournal]) ? $rawJournal : $defaultJournalCode;
 
-		if ($acc === '' && abs($deb) < 0.005 && abs($crd) < 0.005) {
-			continue;
-		}
-		if (!isset($accountLabels[$acc])) {
-			$tmpAccount = new AccountingAccount($db);
-			$resAccount = ($acc !== '') ? $tmpAccount->fetch(0, $acc, 1) : -1;
-			if ($resAccount > 0) {
-				$accountLabels[$acc] = !empty($tmpAccount->labelshort) ? $tmpAccount->labelshort : ($tmpAccount->label ?: '');
-			} else {
-				$accountLabels[$acc] = null;
-			}
-		}
-		if ($acc === '') {
-			setEventMessages('Ligne '.($idx + 1).' : le numéro de compte est obligatoire.', null, 'errors');
-			$lines = array();
-			break;
-		}
-		if ($accountLabels[$acc] === null) {
-			setEventMessages('Ligne '.($idx + 1).' : le compte \''.$acc."'\' est introuvable dans le plan comptable actif.", null, 'errors');
-			$lines = array();
-			break;
-		}
-		if (abs($deb) < 0.005 && abs($crd) < 0.005) {
-			setEventMessages('Ligne '.($idx + 1).' : saisissez un montant au débit ou au crédit.', null, 'errors');
-			$lines = array();
-			break;
-		}
+        $rawAcc = trim((string) ($accounts[$idx] ?? ''));
+        $rawSub = trim((string) ($subaccounts[$idx] ?? ''));
+        if ($rawAcc === '-1') {
+            $rawAcc = '';
+        }
+        if ($rawSub === '-1') {
+            $rawSub = '';
+        }
+        $acc = preg_replace('/[^0-9A-Za-z]/', '', $rawAcc);
+        $sub = preg_replace('/[^0-9A-Za-z]/', '', $rawSub);
+        $lbl = trim((string) ($labels[$idx] ?? ''));
+        $deb = (float) price2num((string) ($debits[$idx] ?? '0'));
+        $crd = (float) price2num((string) ($credits[$idx] ?? '0'));
 
-		$totalDebit += $deb;
-		$totalCredit += $crd;
-		$lines[] = array(
-			'account'      => $acc,
-			'subaccount'   => $sub,
-			'label'        => $lbl !== '' ? $lbl : ($pieceRef !== '' ? $pieceRef : 'Saisie OD au kilomètre'),
-			'label_compte' => $accountLabels[$acc],
-			'debit'        => $deb,
-			'credit'       => $crd,
-		);
-	}
+        if ($acc === '' && abs($deb) < 0.005 && abs($crd) < 0.005) {
+            continue;
+        }
+        if (!isset($accountLabels[$acc])) {
+            $tmpAccount = new AccountingAccount($db);
+            $resAccount = ($acc !== '') ? $tmpAccount->fetch(0, $acc, 1) : -1;
+            if ($resAccount > 0) {
+                $accountLabels[$acc] = !empty($tmpAccount->labelshort) ? $tmpAccount->labelshort : ($tmpAccount->label ?: '');
+            } else {
+                $accountLabels[$acc] = null;
+            }
+        }
+        if ($acc === '') {
+            setEventMessages('Ligne '.($idx + 1).' : le numéro de compte est obligatoire.', null, 'errors');
+            $lines = array();
+            break;
+        }
+        if ($accountLabels[$acc] === null) {
+            setEventMessages('Ligne '.($idx + 1).' : le compte \''.$acc.'\' est introuvable dans le plan comptable actif.', null, 'errors');
+            $lines = array();
+            break;
+        }
+        if (abs($deb) < 0.005 && abs($crd) < 0.005) {
+            setEventMessages('Ligne '.($idx + 1).' : saisissez un montant au débit ou au crédit.', null, 'errors');
+            $lines = array();
+            break;
+        }
 
-	$diff = round($totalDebit - $totalCredit, 2);
-	if (!empty($lines)) {
-		if (abs($diff) >= 0.01) {
-			setEventMessages('Validation impossible : le lot n\'est pas équilibré (écart : '.price($diff).').', null, 'errors');
-		} else {
-			$bookkeepingStatic = new BookKeeping($db);
-			$pieceNum = (int) $bookkeepingStatic->getNextNumMvt();
-			if ($pieceNum < 1) {
-				setEventMessages($langs->trans('Error').' : '.$bookkeepingStatic->error, null, 'errors');
-			} else {
-				$db->begin();
-				$error = 0;
-				$docRef = $pieceRef !== '' ? $pieceRef : 'OD'.dol_print_date($pieceTs, '%Y%m%d');
-				$journalLabel = '';
-				foreach ($journals as $j) {
-					if ($j['code'] === $journalCode) {
-						$journalLabel = $j['jlabel'];
-						break;
-					}
-				}
-				$dateSql = $db->idate($pieceTs);
-				$nowSql = $db->idate(dol_now());
+        $totalDebit += $deb;
+        $totalCredit += $crd;
+        if (!isset($journalTotals[$jCode])) {
+            $journalTotals[$jCode] = array('debit' => 0.0, 'credit' => 0.0);
+        }
+        $journalTotals[$jCode]['debit'] += $deb;
+        $journalTotals[$jCode]['credit'] += $crd;
 
-				foreach ($lines as $ln) {
-					$sens = ($ln['debit'] > 0) ? 'D' : 'C';
-					$montant = ($ln['debit'] > 0) ? $ln['debit'] : $ln['credit'];
+        $lines[] = array(
+                'journal_code' => $jCode,
+                'account'      => $acc,
+                'subaccount'   => $sub,
+                'label'        => $lbl !== '' ? $lbl : ($pieceRef !== '' ? $pieceRef : 'Saisie en masse'),
+                'label_compte' => $accountLabels[$acc],
+                'debit'        => $deb,
+                'credit'       => $crd,
+        );
+    }
 
-					$sql = "INSERT INTO ".MAIN_DB_PREFIX."accounting_bookkeeping (";
-					$sql .= "doc_date, doc_type, doc_ref, fk_doc, fk_docdet, code_journal, journal_label, piece_num, numero_compte, label_compte, subledger_account, subledger_label, label_operation, debit, credit, montant, sens, fk_user_author, date_creation, entity";
-					$sql .= ") VALUES (";
-					$sql .= "'".$dateSql."',";
-					$sql .= "'od_km',";
-					$sql .= "'".$db->escape($docRef)."',";
-					$sql .= "0,";
-					$sql .= "0,";
-					$sql .= "'".$db->escape($journalCode)."',";
-					$sql .= ($journalLabel !== '' ? "'".$db->escape($journalLabel)."'," : "NULL,");
-					$sql .= ((int) $pieceNum).",";
-					$sql .= "'".$db->escape($ln['account'])."',";
-					$sql .= "'".$db->escape($ln['label_compte'])."',";
-					$sql .= ($ln['subaccount'] !== '' ? "'".$db->escape($ln['subaccount'])."'," : "NULL,");
-					$sql .= ($ln['subaccount'] !== '' ? "'".$db->escape($ln['label'])."'," : "NULL,");
-					$sql .= "'".$db->escape($ln['label'])."',";
-					$sql .= ((float) $ln['debit']).",";
-					$sql .= ((float) $ln['credit']).",";
-					$sql .= ((float) $montant).",";
-					$sql .= "'".$sens."',";
-					$sql .= ((int) $user->id).",";
-					$sql .= "'".$nowSql."',";
-					$sql .= ((int) $conf->entity);
-					$sql .= ")";
+    $diff = round($totalDebit - $totalCredit, 2);
+    if (!empty($lines)) {
+        $unbalancedJournal = '';
+        foreach ($journalTotals as $jCode => $jt) {
+            if (abs(round($jt['debit'] - $jt['credit'], 2)) >= 0.01) {
+                $unbalancedJournal = $jCode;
+                break;
+            }
+        }
 
-					if (!$db->query($sql)) {
-						$error++;
-						dol_syslog(__METHOD__.' '.$db->lasterror(), LOG_ERR);
-						break;
-					}
-				}
+        if (abs($diff) >= 0.01) {
+            setEventMessages('Validation impossible : le lot n\'est pas équilibré (écart : '.price($diff).').', null, 'errors');
+        } elseif ($unbalancedJournal !== '') {
+            setEventMessages('Validation impossible : les écritures du journal '.$unbalancedJournal.' ne sont pas équilibrées.', null, 'errors');
+        } else {
+            $bookkeepingStatic = new BookKeeping($db);
+            $basePieceNum = (int) $bookkeepingStatic->getNextNumMvt();
+            if ($basePieceNum < 1) {
+                setEventMessages($langs->trans('Error').' : '.$bookkeepingStatic->error, null, 'errors');
+            } else {
+                $db->begin();
+                $error = 0;
+                $pieceNumByJournal = array();
+                $nextPieceOffset = 0;
+                $dateSql = $db->idate($pieceTs);
+                $nowSql = $db->idate(dol_now());
 
-				if (!$error) {
-					$db->commit();
-					setEventMessages('Lot d\'écritures diverses enregistré ('.count($lines).' ligne(s), '.price($totalDebit).' '.$langs->getCurrencySymbol($conf->currency).').', null, 'mesgs');
-					header('Location: '.$_SERVER['PHP_SELF']);
-					exit;
-				} else {
-					$db->rollback();
-					setEventMessages($langs->trans('Error').' : '.$db->lasterror(), null, 'errors');
-				}
-			}
-		}
-	}
+                foreach ($lines as $ln) {
+                    $jCode = $ln['journal_code'];
+                    if (!isset($pieceNumByJournal[$jCode])) {
+                        $pieceNumByJournal[$jCode] = $basePieceNum + $nextPieceOffset;
+                        $nextPieceOffset++;
+                    }
+                    $pieceNum = $pieceNumByJournal[$jCode];
+                    $docRef = $pieceRef !== '' ? $pieceRef : $jCode.dol_print_date($pieceTs, '%Y%m%d');
+                    $journalLabel = isset($journalsByCode[$jCode]) ? $journalsByCode[$jCode]['jlabel'] : '';
+                    $sens = ($ln['debit'] > 0) ? 'D' : 'C';
+                    $montant = ($ln['debit'] > 0) ? $ln['debit'] : $ln['credit'];
+
+                    $sql = "INSERT INTO ".MAIN_DB_PREFIX."accounting_bookkeeping (";
+                    $sql .= "doc_date, doc_type, doc_ref, fk_doc, fk_docdet, code_journal, journal_label, piece_num, numero_compte, label_compte, subledger_account, subledger_label, label_operation, debit, credit, montant, sens, fk_user_author, date_creation, entity";
+                    $sql .= ") VALUES (";
+                    $sql .= "'".$dateSql."',";
+                    $sql .= "'od_km',";
+                    $sql .= "'".$db->escape($docRef)."',";
+                    $sql .= "0,";
+                    $sql .= "0,";
+                    $sql .= "'".$db->escape($jCode)."',";
+                    $sql .= ($journalLabel !== '' ? "'".$db->escape($journalLabel)."'," : "NULL,");
+                    $sql .= ((int) $pieceNum).",";
+                    $sql .= "'".$db->escape($ln['account'])."',";
+                    $sql .= "'".$db->escape($ln['label_compte'])."',";
+                    $sql .= ($ln['subaccount'] !== '' ? "'".$db->escape($ln['subaccount'])."'," : "NULL,");
+                    $sql .= ($ln['subaccount'] !== '' ? "'".$db->escape($ln['label'])."'," : "NULL,");
+                    $sql .= "'".$db->escape($ln['label'])."',";
+                    $sql .= ((float) $ln['debit']).",";
+                    $sql .= ((float) $ln['credit']).",";
+                    $sql .= ((float) $montant).",";
+                    $sql .= "'".$sens."',";
+                    $sql .= ((int) $user->id).",";
+                    $sql .= "'".$nowSql."',";
+                    $sql .= ((int) $conf->entity);
+                    $sql .= ")";
+
+                    if (!$db->query($sql)) {
+                        $error++;
+                        dol_syslog(__METHOD__.' '.$db->lasterror(), LOG_ERR);
+                        break;
+                    }
+                }
+
+                if (!$error) {
+                    $db->commit();
+                    setEventMessages('Lot d\'écritures enregistré ('.count($lines).' ligne(s), '.price($totalDebit).' '.$langs->getCurrencySymbol($conf->currency).').', null, 'mesgs');
+                    header('Location: '.$_SERVER['PHP_SELF']);
+                    exit;
+                } else {
+                    $db->rollback();
+                    setEventMessages($langs->trans('Error').' : '.$db->lasterror(), null, 'errors');
+                }
+            }
+        }
+    }
 }
 
 /*
@@ -247,152 +276,263 @@ if ($action === 'save_batch' && $_SERVER['REQUEST_METHOD'] === 'POST') {
  */
 $form = new Form($db);
 $formaccounting = new FormAccounting($db);
-$title = 'Écritures diverses — Saisie au kilomètre';
+$title = 'Saisie en masse';
 
 $accountSelectHtml = '';
 $tmpAccountSelect = $formaccounting->select_account('', 'kmTplAccount', 1, array(), 1, 1, 'km-cell km-select');
 if (is_string($tmpAccountSelect)) {
-	$accountSelectHtml = preg_replace('/\s*<script\b[^>]*>[\s\S]*?<\/script>/i', '', $tmpAccountSelect);
+    $accountSelectHtml = preg_replace('/\s*<script\b[^>]*>[\s\S]*?<\/script>/i', '', $tmpAccountSelect);
 }
 
-$savedAuxMode = getDolGlobalInt('ACCOUNTANCY_AUXACCOUNT_USE_SEARCH_TO_SELECT');
-setDolGlobalString('ACCOUNTANCY_AUXACCOUNT_USE_SEARCH_TO_SELECT', 1);
-$tmpAuxSelect = $formaccounting->select_auxaccount('', 'kmTplAux', 1, 'km-cell km-select', 'odkm');
-setDolGlobalString('ACCOUNTANCY_AUXACCOUNT_USE_SEARCH_TO_SELECT', $savedAuxMode);
 $auxSelectHtml = '';
+$tmpAuxSelect = $formaccounting->select_auxaccount('', 'kmTplAux', 1, 'km-cell km-select', 'odkm');
 if (is_string($tmpAuxSelect)) {
-	$auxSelectHtml = preg_replace('/\s*<script\b[^>]*>[\s\S]*?<\/script>/i', '', $tmpAuxSelect);
+    $auxSelectHtml = preg_replace('/\s*<script\b[^>]*>[\s\S]*?<\/script>/i', '', $tmpAuxSelect);
 }
+
+$journalSelectHtml = '<select name="journal_code[]" class="km-cell km-journal-select">';
+foreach ($journals as $j) {
+    $sel = ($j['code'] === $defaultJournalCode) ? ' selected' : '';
+    $journalSelectHtml .= '<option value="'.dol_escape_htmltag($j['code']).'" title="'.dol_escape_htmltag($j['label']).'"'.$sel.'>'.dol_escape_htmltag($j['code']).'</option>';
+}
+$journalSelectHtml .= '</select>';
 
 llxHeader('', $title, '', '', 0, 0, '', '', '', 'mod-accountancytoolbox page-od-kilometer');
 
-if (function_exists('accountancytoolboxPrepareHead')) {
-	$head = accountancytoolboxPrepareHead();
-	print dol_get_fiche_head($head, 'od_kilometer', $title, -1, 'fa-keyboard');
-} else {
-	print load_fiche_titre($title, '', 'fa-keyboard');
-}
+$morehtmlright = '<div class="km-title-actions">';
+$morehtmlright .= '<button type="button" id="btnImportFec" class="btn-km btn-clear-lot" title="Importer un fichier FEC dans la grille (sans valider le lot)"><span class="fas fa-file-import"></span> Importer FEC</button>';
+$morehtmlright .= '<input type="file" id="kmFecFile" accept=".txt,.csv,text/plain" style="display:none;">';
+$morehtmlright .= '<button type="submit" form="kmForm" id="btnValidateLot" class="btn-km btn-validate-lot" disabled><span class="fas fa-check"></span> Valider le lot</button>';
+$morehtmlright .= '<button type="button" id="btnClearDraft" class="btn-km btn-clear-lot"><span class="fas fa-eraser"></span> Vider</button>';
+$morehtmlright .= '<button type="button" id="btnShortcutsKm" class="btn-km btn-clear-lot" title="Afficher les raccourcis clavier (F1)"><span class="fas fa-keyboard"></span> Raccourcis <span class="km-kbd">F1</span></button>';
+$morehtmlright .= '<button type="button" id="btnFullscreen" class="btn-km btn-clear-lot" title="Plein écran"><span class="fas fa-expand"></span></button>';
+$morehtmlright .= '<div id="kmShortcutsPopover" class="km-shortcuts-popover">';
+$morehtmlright .= '<h4>Raccourcis clavier</h4>';
+$morehtmlright .= '<div class="km-sc-row"><span>Afficher / masquer cette aide</span><span class="km-kbd">F1</span></div>';
+$morehtmlright .= '<div class="km-sc-row"><span>Journal suivant (ligne active)</span><span class="km-kbd">F2</span></div>';
+$morehtmlright .= '<div class="km-sc-row"><span>Ajouter une ligne</span><span class="km-kbd">F7</span></div>';
+$morehtmlright .= '<div class="km-sc-row"><span>Dupliquer la ligne</span><span class="km-kbd">Ctrl+D</span></div>';
+$morehtmlright .= '<div class="km-sc-row"><span>Supprimer la ligne</span><span class="km-kbd">Ctrl+Suppr</span></div>';
+$morehtmlright .= '<div class="km-sc-row"><span>Ligne suivante</span><span class="km-kbd">Entrée</span></div>';
+$morehtmlright .= '<div class="km-sc-row"><span>Valider le lot</span><span class="km-kbd">Ctrl+S</span></div>';
+$morehtmlright .= '<div class="km-sc-row"><span>Quitter la cellule</span><span class="km-kbd">Échap</span></div>';
+$morehtmlright .= '</div></div>';
+
+print load_fiche_titre($title, $morehtmlright, 'title_accountancy');
 ?>
-	<style>
-        #kmWrapper { background: var(--colorbacktitle1, #fff); border: 1px solid var(--colortopborder, #d1d5db); border-radius: 8px; overflow: hidden; }
-        #kmWrapper:fullscreen, #kmWrapper:-webkit-full-screen { width: 100%; height: 100%; overflow: auto; border-radius: 0; padding: 14px; box-sizing: border-box; }
-        .km-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--colortopborder, #e5e7eb); background: var(--colorbacktitle2, #f9fafb); flex-wrap: wrap; }
-        .km-header h2 { margin: 0; font-size: 1.15em; font-weight: 700; }
-        .km-header p { margin: 3px 0 0; font-size: .88em; color: var(--colortext, #6b7280); opacity: .8; }
-        .km-toolbar-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-        .km-meta { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 12px 18px; border-bottom: 1px solid var(--colortopborder, #e5e7eb); font-size: .92em; }
-        .km-meta label { font-weight: 600; margin-right: 4px; }
-        .km-meta select, .km-meta input { padding: 5px 9px; border: 1px solid var(--colortopborder, #cbd5e1); border-radius: 5px; background: var(--colorbacktitle1, #fff); color: var(--colortext, #111827); }
-        .km-grid-wrap { min-height: 360px; max-height: 55vh; overflow: auto; display: flex; flex-direction: column; justify-content: space-between; }
+    <style>
+        body.page-od-kilometer,
+        body.page-od-kilometer #id-right {
+            background-color: var(--colorbackbody, #f4f5f7);
+        }
+        .km-title-actions {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+            font-weight: normal;
+        }
+        #kmWrapper {
+            background: #ffffff;
+            border: 1px solid #d8dce3;
+            border-radius: 4px;
+            overflow: visible;
+            position: relative;
+        }
+        #kmWrapper:fullscreen, #kmWrapper:-webkit-full-screen {
+            width: 100%; height: 100%; overflow: auto; border-radius: 0; padding: 18px; box-sizing: border-box;
+            background: #f4f5f7;
+        }
+
+        .km-shortcuts-popover {
+            display: none; position: absolute; right: 0; top: calc(100% + 8px); z-index: 30;
+            width: 310px; background: #ffffff; border: 1px solid #d8dce3; border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12); padding: 14px 16px; text-align: left;
+        }
+        .km-shortcuts-popover.open { display: block; }
+        .km-shortcuts-popover h4 { margin: 0 0 10px; font-size: .9em; font-weight: 700; color: #0f172a; }
+        .km-sc-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: .84em; color: #475569; border-bottom: 1px solid #f1f5f9; }
+        .km-sc-row:last-child { border-bottom: 0; }
+        .km-kbd {
+            display: inline-block; padding: 2px 6px; border: 1px solid #e2e8f0;
+            border-radius: 4px; background: #f1f5f9; font-family: inherit; font-size: .82em; font-weight: 600; color: #475569;
+        }
+
+        .km-meta {
+            display: flex; gap: 18px; align-items: flex-end; flex-wrap: wrap;
+            padding: 12px 18px;
+            background: #f8fafb;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .km-field { display: flex; flex-direction: column; gap: 4px; }
+        .km-field label { font-size: .76em; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #64748b; }
+        .km-field input {
+            padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px;
+            background: #ffffff; color: #0f172a; font-size: .9em; transition: border-color .15s ease;
+        }
+        .km-field input:focus {
+            outline: none; border-color: #0f3d36;
+            box-shadow: 0 0 0 2px rgba(15, 61, 54, 0.12);
+        }
+        .km-meta-hint {
+            margin-left: auto; font-size: .82em; color: #475569;
+            background: #ffffff; border: 1px solid #e2e8f0; padding: 6px 12px; border-radius: 6px;
+        }
+
+        .km-grid-wrap { min-height: 320px; max-height: 60vh; overflow: auto; background: #ffffff; }
         .km-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-        .km-table th { position: sticky; top: 0; z-index: 2; background: var(--colorbacktitle2, #f3f4f6); border-bottom: 1px solid var(--colortopborder, #d1d5db); border-right: 1px solid var(--colortopborder, #e5e7eb); padding: 8px 10px; text-align: left; font-size: .88em; font-weight: 700; }
+        .km-table th {
+            position: sticky; top: 0; z-index: 2;
+            background: #f8fafb; color: #475569;
+            border-bottom: 1px solid #d8dce3; border-right: 1px solid #f1f5f9;
+            padding: 9px 10px; text-align: left; font-size: .76em; font-weight: 700;
+            text-transform: uppercase; letter-spacing: .04em;
+        }
         .km-table th.num, .km-table td.num { text-align: right; }
-        .km-table td { border-bottom: 1px solid var(--colortopborder, #e5e7eb); border-right: 1px solid var(--colortopborder, #f1f5f9); padding: 0; height: 34px; }
-        .km-cell { width: 100%; height: 100%; min-height: 34px; border: 0; background: transparent; padding: 6px 9px; font-size: .92em; color: var(--colortext, #111827); box-sizing: border-box; outline: none; }
-        .km-cell.num { text-align: right; font-variant-numeric: tabular-nums; }
-        .km-cell:focus { box-shadow: inset 0 0 0 2px #2563eb; background: rgba(37, 99, 235, .04); }
-        .km-summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 18px; border-top: 1px solid var(--colortopborder, #e5e7eb); background: var(--colorbacktitle2, #f9fafb); font-size: .9em; flex-wrap: wrap; }
-        .km-shortcuts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px 18px; border-top: 1px solid var(--colortopborder, #f1f5f9); font-size: .82em; color: var(--colortext, #6b7280); }
-        .km-kbd { display: inline-block; padding: 1px 6px; border: 1px solid var(--colortopborder, #cbd5e1); border-radius: 4px; background: var(--colorbacktitle1, #fff); font-family: monospace; font-size: .92em; color: var(--colortext, #374151); }
-        .btn-validate-lot { padding: 6px 14px; border-radius: 6px; border: 1px solid #16a34a; background: #16a34a; color: #fff; font-weight: 600; cursor: pointer; }
+        .km-table tbody tr { transition: background .12s ease; }
+        .km-table tbody tr:hover { background: #f8fafb; }
+        .km-table td {
+            border-bottom: 1px solid #f1f5f9; border-right: 1px solid #f8fafc;
+            padding: 0; height: 38px; vertical-align: middle;
+        }
+        .km-rownum { text-align: center; font-size: .8em; color: #94a3b8; font-weight: 600; user-select: none; }
+        .km-journal-select { font-weight: 700; color: #0f3d36; text-align: center; cursor: pointer; }
+        .km-row-del {
+            background: transparent; border: 0; color: #94a3b8; cursor: pointer;
+            width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+            transition: color .15s ease;
+        }
+        .km-row-del:hover { color: #dc2626; background: #fef2f2; }
+        .km-cell {
+            width: 100%; height: 100%; min-height: 38px; border: 0; background: transparent;
+            padding: 7px 10px; font-size: .9em; color: #0f172a; box-sizing: border-box; outline: none;
+        }
+        .km-cell.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+        .km-cell:focus { box-shadow: inset 0 0 0 2px #0f3d36; background: #ffffff; }
+
+        .km-add-bar {
+            padding: 10px 18px; background: #ffffff; border-top: 1px solid #f1f5f9;
+            display: flex; justify-content: flex-start;
+        }
+        .btn-add-row {
+            padding: 6px 12px; border-radius: 6px; border: 1px dashed #cbd5e1;
+            background: #ffffff; color: #334155; font-size: .85em; font-weight: 600;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all .15s ease;
+        }
+        .btn-add-row:hover { border-color: #0f3d36; color: #0f3d36; background: #f0f7f5; }
+
+        .km-summary {
+            display: flex; justify-content: space-between; align-items: center; gap: 14px;
+            padding: 12px 18px; border-top: 1px solid #d8dce3; background: #f8fafb;
+            flex-wrap: wrap;
+        }
+        .km-kpis { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .km-kpi {
+            background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px;
+            padding: 5px 12px; display: flex; align-items: baseline; gap: 7px; font-size: .85em; color: #64748b;
+        }
+        .km-kpi strong { font-size: 1.05em; color: #0f172a; font-variant-numeric: tabular-nums; }
+        .km-status-pill {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 5px 14px; border-radius: 999px; font-size: .85em; font-weight: 600;
+        }
+        .km-status-pill.is-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+        .km-status-pill.is-ok { background: #1ee07f; color: #0b3b32; border: 1px solid #19c970; }
+
+        .btn-km {
+            padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: .85em;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all .15s ease;
+        }
+        .btn-validate-lot { border: 1px solid #0f3d36; background: #0f3d36; color: #ffffff; }
+        .btn-validate-lot:hover:not(:disabled) { background: #165249; border-color: #165249; }
         .btn-validate-lot:disabled { opacity: .45; cursor: not-allowed; }
-        .btn-clear-lot { padding: 6px 12px; border-radius: 6px; border: 1px solid var(--colortopborder, #cbd5e1); background: var(--colorbacktitle1, #fff); color: var(--colortext, #374151); font-weight: 600; cursor: pointer; }
-	</style>
+        .btn-clear-lot { border: 1px solid #cbd5e1; background: #ffffff; color: #1e293b; }
+        .btn-clear-lot:hover, .btn-clear-lot.active { background: #f8fafc; border-color: #94a3b8; }
+    </style>
 
-	<div id="kmWrapper">
-		<form id="kmForm" method="POST" action="<?php echo dol_escape_htmltag($_SERVER['PHP_SELF']); ?>">
-			<input type="hidden" name="token" value="<?php echo newToken(); ?>">
-			<input type="hidden" name="action" value="save_batch">
+    <div id="kmWrapper">
+        <form id="kmForm" method="POST" action="<?php echo dol_escape_htmltag($_SERVER['PHP_SELF']); ?>">
+            <input type="hidden" name="token" value="<?php echo newToken(); ?>">
+            <input type="hidden" name="action" value="save_batch">
 
-			<div class="km-header">
-				<div>
-					<h2>Écritures diverses</h2>
-					<p>Saisie au kilomètre : un lot équilibré, un journal, une date de pièce</p>
-				</div>
-				<div class="km-toolbar-actions">
-					<button type="submit" id="btnValidateLot" class="btn-validate-lot" disabled>Valider le lot</button>
-					<button type="button" id="btnClearDraft" class="btn-clear-lot">Vider le brouillon</button>
-					<button type="button" id="btnFullscreen" class="btn-clear-lot">Plein écran</button>
-				</div>
-			</div>
+            <div class="km-meta">
+                <div class="km-field">
+                    <label for="piece_date">Date de pièce</label>
+                    <input type="date" name="piece_date" id="piece_date" value="<?php echo dol_print_date(dol_now(), '%Y-%m-%d'); ?>">
+                </div>
+                <div class="km-field">
+                    <label for="piece_ref">N° / Référence pièce</label>
+                    <input type="text" name="piece_ref" id="piece_ref" placeholder="Ex. OD-2026-11">
+                </div>
+                <div class="km-meta-hint">
+                    <span class="fas fa-info-circle" style="color:#0f3d36;margin-right:4px;"></span>
+                    Le journal est modifiable directement sur chaque ligne (<span class="km-kbd">F2</span> pour basculer)
+                </div>
+            </div>
 
-			<div class="km-meta">
-				<div>
-					<label for="journal_code">Journal</label>
-					<select name="journal_code" id="journal_code">
-						<?php foreach ($journals as $j) { ?>
-							<option value="<?php echo dol_escape_htmltag($j['code']); ?>"><?php echo dol_escape_htmltag($j['label']); ?></option>
-						<?php } ?>
-					</select>
-				</div>
-				<div>
-					<label for="piece_date">Date de pièce</label>
-					<input type="date" name="piece_date" id="piece_date" value="<?php echo dol_print_date(dol_now(), '%Y-%m-%d'); ?>">
-				</div>
-				<div>
-					<label for="piece_ref">Référence</label>
-					<input type="text" name="piece_ref" id="piece_ref" placeholder="Ex. OD-2026-11">
-				</div>
-				<span class="opacitymedium small">Journal et date sont repris sur toutes les lignes du lot</span>
-			</div>
+            <div class="km-grid-wrap">
+                <table class="km-table" id="kmTable">
+                    <thead>
+                    <tr>
+                        <th style="width:4%;text-align:center;">#</th>
+                        <th style="width:9%">Journal</th>
+                        <th style="width:17%">Compte</th>
+                        <th style="width:15%">Auxiliaire</th>
+                        <th style="width:27%">Libellé</th>
+                        <th class="num" style="width:12%">Débit</th>
+                        <th class="num" style="width:12%">Crédit</th>
+                        <th style="width:4%"></th>
+                    </tr>
+                    </thead>
+                    <tbody id="kmTbody"></tbody>
+                </table>
 
-			<div class="km-grid-wrap">
-				<table class="km-table" id="kmTable">
-					<thead>
-					<tr>
-						<th style="width:15%">Compte</th>
-						<th style="width:15%">Compte auxiliaire</th>
-						<th style="width:38%">Libellé</th>
-						<th class="num" style="width:16%">Débit</th>
-						<th class="num" style="width:16%">Crédit</th>
-					</tr>
-					</thead>
-					<tbody id="kmTbody"></tbody>
-				</table>
+                <template id="kmTplJournal"><?php echo $journalSelectHtml; ?></template>
+                <template id="kmTplAccount"><?php echo $accountSelectHtml; ?></template>
+                <template id="kmTplAux"><?php echo $auxSelectHtml; ?></template>
+            </div>
 
-				<template id="kmTplAccount"><?php echo $accountSelectHtml; ?></template>
-				<template id="kmTplAux"><?php echo $auxSelectHtml; ?></template>
+            <div class="km-add-bar">
+                <button type="button" id="btnAddRow" class="btn-add-row">
+                    <span class="fas fa-plus"></span> Ajouter une ligne <span class="km-kbd">F7</span>
+                </button>
+            </div>
 
-				<div class="km-summary">
-					<div>
-						Lignes <strong id="kmLineCount">0</strong>
-						&nbsp;·&nbsp; Total débit <strong id="kmSumDebit">0,00</strong>
-						&nbsp;·&nbsp; Total crédit <strong id="kmSumCredit">0,00</strong>
-						&nbsp;·&nbsp; Écart <strong id="kmDiff" style="color:#dc2628">0,00</strong>
-						&nbsp;·&nbsp; <span id="kmStatusText" style="color:#dc2628">Validation impossible : le lot n'a aucun montant</span>
-					</div>
-					<div>
-						D <span id="kmFootD">0.00</span> &nbsp; C <span id="kmFootC">0.00</span> &nbsp; <strong id="kmFootDiff" style="color:#dc2628">0.00</strong>
-					</div>
-				</div>
-			</div>
+            <div class="km-summary">
+                <div class="km-kpis">
+                    <div class="km-kpi">Lignes <strong id="kmLineCount">0</strong></div>
+                    <div class="km-kpi">Total débit <strong id="kmSumDebit">0,00</strong></div>
+                    <div class="km-kpi">Total crédit <strong id="kmSumCredit">0,00</strong></div>
+                    <div class="km-kpi">Écart <strong id="kmDiff" style="color:#dc2626">0,00</strong></div>
+                </div>
+                <div id="kmStatusPill" class="km-status-pill is-error">
+                    <span class="fas fa-exclamation-circle" id="kmStatusIcon"></span>
+                    <span id="kmStatusText">Validation impossible : le lot n'a aucun montant</span>
+                </div>
+            </div>
+        </form>
+    </div>
 
-			<div class="km-shortcuts">
-				<span>Clavier</span>
-				<span><span class="km-kbd">F2</span> journal suivant</span>
-				<span><span class="km-kbd">F7</span> ajouter une ligne</span>
-				<span><span class="km-kbd">Ctrl+D</span> dupliquer la ligne précédente</span>
-				<span><span class="km-kbd">Ctrl+Suppr</span> supprimer la ligne</span>
-				<span><span class="km-kbd">Entrée</span> valider et passer à la ligne suivante</span>
-				<span><span class="km-kbd">Ctrl+S</span> valider le lot</span>
-				<span><span class="km-kbd">Échap</span> quitter la grille</span>
-			</div>
-		</form>
-	</div>
-
-	<script>
+    <script>
         (function() {
             var tbody = document.getElementById('kmTbody');
             var btnValidate = document.getElementById('btnValidateLot');
             var btnClear = document.getElementById('btnClearDraft');
+            var btnAddRow = document.getElementById('btnAddRow');
             var btnFullscreen = document.getElementById('btnFullscreen');
+            var btnShortcuts = document.getElementById('btnShortcutsKm');
+            var btnImportFec = document.getElementById('btnImportFec');
+            var fecFileInput = document.getElementById('kmFecFile');
+            var popoverShortcuts = document.getElementById('kmShortcutsPopover');
             var wrapper = document.getElementById('kmWrapper');
-            var journalSelect = document.getElementById('journal_code');
+            var tplJournal = document.getElementById('kmTplJournal');
             var tplAccount = document.getElementById('kmTplAccount');
             var tplAux = document.getElementById('kmTplAux');
+            var defaultJournal = <?php echo json_encode($defaultJournalCode); ?>;
 
             function buildField(colIdx, c) {
-                var tpl = colIdx === 0 ? tplAccount : (colIdx === 1 ? tplAux : null);
+                var tpl = colIdx === 0 ? tplJournal : (colIdx === 1 ? tplAccount : (colIdx === 2 ? tplAux : null));
                 var field = null;
                 if (tpl && tpl.content && tpl.content.firstElementChild) {
                     field = tpl.content.firstElementChild.cloneNode(true);
@@ -407,7 +547,11 @@ if (function_exists('accountancytoolboxPrepareHead')) {
                 field.className = c.cls;
                 field.dataset.col = colIdx;
                 if (field.tagName === 'SELECT') {
-                    field.value = (c.val !== undefined && c.val !== '' && c.val !== null) ? c.val : '-1';
+                    if (colIdx === 0) {
+                        field.value = c.val || defaultJournal;
+                    } else {
+                        field.value = (c.val !== undefined && c.val !== '' && c.val !== null) ? c.val : '-1';
+                    }
                     if (field.selectedIndex < 0) field.selectedIndex = 0;
                 } else {
                     field.value = c.val || '';
@@ -418,10 +562,13 @@ if (function_exists('accountancytoolboxPrepareHead')) {
                 return field;
             }
 
-            function getLastLabel(rows) {
-                if (!rows.length) return '';
+            function getLastRowDefaults(rows) {
+                if (!rows.length) return { journal: defaultJournal, label: '' };
                 var fields = rows[rows.length - 1].querySelectorAll('input, select');
-                return fields[2] ? fields[2].value : '';
+                return {
+                    journal: fields[0] ? fields[0].value : defaultJournal,
+                    label: fields[3] ? fields[3].value : ''
+                };
             }
 
             function parseAmt(val) {
@@ -434,13 +581,26 @@ if (function_exists('accountancytoolboxPrepareHead')) {
                 return n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             }
 
+            function refreshRowNumbers() {
+                getRows().forEach(function(tr, idx) {
+                    var numCell = tr.querySelector('.km-rownum');
+                    if (numCell) numCell.textContent = idx + 1;
+                });
+            }
+
             function createRow(values) {
-                values = values || { account: '', subaccount: '', label: '', debit: '', credit: '' };
+                values = values || { journal: defaultJournal, account: '', subaccount: '', label: '', debit: '', credit: '' };
                 var tr = document.createElement('tr');
+
+                var tdNum = document.createElement('td');
+                tdNum.className = 'km-rownum';
+                tr.appendChild(tdNum);
+
                 var cols = [
+                    { name: 'journal_code[]', cls: 'km-cell km-journal-select', val: values.journal || defaultJournal, ph: 'OD' },
                     { name: 'account[]', cls: 'km-cell', val: values.account, ph: '401 / 606...' },
                     { name: 'subaccount[]', cls: 'km-cell', val: values.subaccount, ph: '' },
-                    { name: 'label[]', cls: 'km-cell', val: values.label, ph: 'Libellé de l\'écriture' },
+                    { name: 'label[]', cls: 'km-cell', val: values.label, ph: 'Libellé de la ligne' },
                     { name: 'debit[]', cls: 'km-cell num', val: values.debit, ph: '0,00' },
                     { name: 'credit[]', cls: 'km-cell num', val: values.credit, ph: '0,00' }
                 ];
@@ -450,7 +610,32 @@ if (function_exists('accountancytoolboxPrepareHead')) {
                     td.appendChild(buildField(colIdx, c));
                     tr.appendChild(td);
                 });
+
+                var tdDel = document.createElement('td');
+                var btnDel = document.createElement('button');
+                btnDel.type = 'button';
+                btnDel.className = 'km-row-del';
+                btnDel.title = 'Supprimer la ligne';
+                btnDel.innerHTML = '<span class="fas fa-times"></span>';
+                btnDel.addEventListener('click', function() {
+                    var rows = getRows();
+                    if (rows.length > 1) {
+                        tr.remove();
+                    } else {
+                        var fields = tr.querySelectorAll('input, select');
+                        fields.forEach(function(i, idx) {
+                            if (idx === 0) i.value = defaultJournal;
+                            else i.value = (i.tagName === 'SELECT' ? '-1' : '');
+                        });
+                    }
+                    refreshRowNumbers();
+                    recompute();
+                });
+                tdDel.appendChild(btnDel);
+                tr.appendChild(tdDel);
+
                 tbody.appendChild(tr);
+                refreshRowNumbers();
                 recompute();
                 return tr;
             }
@@ -465,9 +650,9 @@ if (function_exists('accountancytoolboxPrepareHead')) {
 
                 rows.forEach(function(tr) {
                     var inputs = tr.querySelectorAll('input, select');
-                    var acc = (inputs[0].value === '-1') ? '' : inputs[0].value.trim();
-                    var d = parseAmt(inputs[3].value);
-                    var c = parseAmt(inputs[4].value);
+                    var acc = (inputs[1].value === '-1') ? '' : inputs[1].value.trim();
+                    var d = parseAmt(inputs[4].value);
+                    var c = parseAmt(inputs[5].value);
                     sumD += d;
                     sumC += c;
                     if (acc !== '' || d !== 0 || c !== 0) activeLines++;
@@ -481,24 +666,26 @@ if (function_exists('accountancytoolboxPrepareHead')) {
                 document.getElementById('kmSumDebit').textContent = fmtFr(sumD);
                 document.getElementById('kmSumCredit').textContent = fmtFr(sumC);
                 document.getElementById('kmDiff').textContent = fmtFr(diff);
-                document.getElementById('kmFootD').textContent = sumD.toFixed(2);
-                document.getElementById('kmFootC').textContent = sumC.toFixed(2);
-                document.getElementById('kmFootDiff').textContent = diff.toFixed(2);
 
-                var diffColor = Math.abs(diff) < 0.01 ? '#16a34a' : '#dc2628';
+                var diffColor = isBalanced ? '#0f3d36' : '#dc2626';
                 document.getElementById('kmDiff').style.color = diffColor;
-                document.getElementById('kmFootDiff').style.color = diffColor;
 
+                var statusPill = document.getElementById('kmStatusPill');
+                var statusIcon = document.getElementById('kmStatusIcon');
                 var statusEl = document.getElementById('kmStatusText');
+
                 if (!hasAmount) {
                     statusEl.textContent = "Validation impossible : le lot n'a aucun montant";
-                    statusEl.style.color = '#dc2628';
+                    statusPill.className = 'km-status-pill is-error';
+                    statusIcon.className = 'fas fa-exclamation-circle';
                 } else if (!isBalanced) {
                     statusEl.textContent = "Validation impossible : le lot n'est pas équilibré";
-                    statusEl.style.color = '#dc2628';
+                    statusPill.className = 'km-status-pill is-error';
+                    statusIcon.className = 'fas fa-exclamation-triangle';
                 } else {
                     statusEl.textContent = "Lot équilibré, prêt à être validé";
-                    statusEl.style.color = '#16a34a';
+                    statusPill.className = 'km-status-pill is-ok';
+                    statusIcon.className = 'fas fa-check-circle';
                 }
                 btnValidate.disabled = !isBalanced;
             }
@@ -518,26 +705,35 @@ if (function_exists('accountancytoolboxPrepareHead')) {
                 var rowIdx = rows.indexOf(tr);
                 var colIdx = parseInt(inp.dataset.col, 10);
 
-                if (e.key === 'F7') {
+                if (e.key === 'F2') {
                     e.preventDefault();
-                    createRow({ label: getLastLabel(rows) });
-                    focusCell(rows.length, 0);
+                    var jSel = tr.querySelector('.km-journal-select');
+                    if (jSel && jSel.options.length > 0) {
+                        jSel.selectedIndex = (jSel.selectedIndex + 1) % jSel.options.length;
+                    }
+                } else if (e.key === 'F7') {
+                    e.preventDefault();
+                    var defs = getLastRowDefaults(rows);
+                    createRow({ journal: defs.journal, label: defs.label });
+                    focusCell(rows.length, 1);
                 } else if (e.key === 'Enter') {
                     e.preventDefault();
                     if (rowIdx === rows.length - 1) {
-                        createRow({ label: getLastLabel(rows) });
+                        var defsEnt = getLastRowDefaults(rows);
+                        createRow({ journal: defsEnt.journal, label: defsEnt.label });
                     }
-                    focusCell(rowIdx + 1, 0);
+                    focusCell(rowIdx + 1, 1);
                 } else if (e.ctrlKey && (e.key === 'd' || e.key === 'D')) {
                     e.preventDefault();
                     var srcIdx = rowIdx > 0 ? rowIdx - 1 : rowIdx;
                     var srcInputs = rows[srcIdx].querySelectorAll('input, select');
                     var vals = {
-                        account: srcInputs[0].value,
-                        subaccount: srcInputs[1].value,
-                        label: srcInputs[2].value,
-                        debit: srcInputs[3].value,
-                        credit: srcInputs[4].value
+                        journal: srcInputs[0].value,
+                        account: srcInputs[1].value,
+                        subaccount: srcInputs[2].value,
+                        label: srcInputs[3].value,
+                        debit: srcInputs[4].value,
+                        credit: srcInputs[5].value
                     };
                     createRow(vals);
                     focusCell(getRows().length - 1, colIdx);
@@ -545,10 +741,14 @@ if (function_exists('accountancytoolboxPrepareHead')) {
                     e.preventDefault();
                     if (rows.length > 1) {
                         tr.remove();
+                        refreshRowNumbers();
                         recompute();
                         focusCell(Math.max(0, rowIdx - 1), colIdx);
                     } else {
-                        tr.querySelectorAll('input, select').forEach(function(i) { i.value = (i.tagName === 'SELECT' ? '-1' : ''); });
+                        tr.querySelectorAll('input, select').forEach(function(i, idx) {
+                            if (idx === 0) i.value = defaultJournal;
+                            else i.value = (i.tagName === 'SELECT' ? '-1' : '');
+                        });
                         recompute();
                     }
                 } else if (e.key === 'Escape') {
@@ -556,12 +756,117 @@ if (function_exists('accountancytoolboxPrepareHead')) {
                 }
             }
 
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'F2') {
-                    e.preventDefault();
-                    if (journalSelect && journalSelect.options.length > 0) {
-                        journalSelect.selectedIndex = (journalSelect.selectedIndex + 1) % journalSelect.options.length;
+            function setFieldOrText(field, val) {
+                if (!field || val === '' || val === null) return;
+                if (field.tagName !== 'SELECT') { field.value = val; return; }
+                for (var oi = 0; oi < field.options.length; oi++) {
+                    if (field.options[oi].value === val) { field.selectedIndex = oi; return; }
+                }
+                if (field.classList.contains('km-journal-select')) return;
+                var input = document.createElement('input');
+                input.type = 'text';
+                input.name = field.name;
+                input.className = field.className;
+                input.dataset.col = field.dataset.col;
+                input.value = val;
+                input.addEventListener('input', recompute);
+                input.addEventListener('change', recompute);
+                input.addEventListener('keydown', onCellKeydown);
+                field.parentNode.replaceChild(input, field);
+            }
+
+            function importFecText(text) {
+                var lines = text.split(/\r?\n/).filter(function(l) { return l.trim() !== ''; });
+                if (!lines.length) { alert('Fichier FEC vide ou illisible.'); return; }
+
+                var sep = (lines[0].split('\t').length >= lines[0].split(';').length) ? '\t' : ';';
+                var header = lines[0].split(sep).map(function(h) { return h.trim().toLowerCase(); });
+                var knownCols = ['journalcode', 'ecrituredate', 'comptenum', 'compauxnum', 'ecriturelib', 'debit', 'credit'];
+                var map = {};
+                knownCols.forEach(function(c) { map[c] = header.indexOf(c); });
+                var startIdx = 1;
+                if (map['comptenum'] < 0) {
+                    map = { journalcode: 0, ecrituredate: 3, comptenum: 4, compauxnum: 6, ecriturelib: 10, debit: 11, credit: 12 };
+                    startIdx = 0;
+                }
+
+                var existingRows = getRows();
+                var gridHasData = existingRows.some(function(tr) {
+                    var f = tr.querySelectorAll('input, select');
+                    return (f[1] && f[1].value !== '' && f[1].value !== '-1') || parseAmt(f[4].value) !== 0 || parseAmt(f[5].value) !== 0;
+                });
+                if (gridHasData && !confirm('La grille contient déjà des lignes.\nOK = remplacer par le contenu du FEC, Annuler = ajouter à la suite.')) {
+                    // append below
+                } else if (gridHasData) {
+                    tbody.innerHTML = '';
+                }
+
+                var count = 0;
+                for (var li = startIdx; li < lines.length; li++) {
+                    var cols = lines[li].split(sep);
+                    var getCol = function(idx) { return (idx >= 0 && idx < cols.length) ? cols[idx].trim() : ''; };
+                    var deb = parseAmt(getCol(map.debit));
+                    var crd = parseAmt(getCol(map.credit));
+                    var acc = getCol(map.comptenum);
+                    if (acc === '' && deb === 0 && crd === 0) continue;
+
+                    var tr = createRow({
+                        journal: defaultJournal,
+                        account: '',
+                        subaccount: '',
+                        label: getCol(map.ecriturelib),
+                        debit: deb !== 0 ? deb.toFixed(2) : '',
+                        credit: crd !== 0 ? crd.toFixed(2) : ''
+                    });
+                    var fields = tr.querySelectorAll('input, select');
+                    setFieldOrText(fields[0], getCol(map.journalcode));
+                    setFieldOrText(fields[1], acc);
+                    setFieldOrText(fields[2], getCol(map.compauxnum));
+                    count++;
+                }
+
+                if (count === 0) { alert('Aucune ligne exploitable trouvée dans le fichier FEC.'); }
+                recompute();
+            }
+
+            if (btnImportFec && fecFileInput) {
+                btnImportFec.addEventListener('click', function() { fecFileInput.click(); });
+                fecFileInput.addEventListener('change', function() {
+                    var file = fecFileInput.files && fecFileInput.files[0];
+                    fecFileInput.value = '';
+                    if (!file) return;
+                    var reader = new FileReader();
+                    reader.onload = function(e) { importFecText(String(e.target.result)); };
+                    reader.onerror = function() { alert('Impossible de lire le fichier.'); };
+                    reader.readAsText(file, 'UTF-8');
+                });
+            }
+
+            function toggleShortcuts() {
+                if (!popoverShortcuts) return;
+                var open = popoverShortcuts.classList.toggle('open');
+                if (btnShortcuts) btnShortcuts.classList.toggle('active', open);
+            }
+
+            if (btnShortcuts) {
+                btnShortcuts.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    toggleShortcuts();
+                });
+            }
+            document.addEventListener('click', function(e) {
+                if (popoverShortcuts && popoverShortcuts.classList.contains('open')) {
+                    if (!popoverShortcuts.contains(e.target) && e.target !== btnShortcuts) {
+                        popoverShortcuts.classList.remove('open');
+                        if (btnShortcuts) btnShortcuts.classList.remove('active');
                     }
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'F1') {
+                    e.preventDefault();
+                    toggleShortcuts();
                 } else if (e.ctrlKey && (e.key === 's' || e.key === 'S')) {
                     e.preventDefault();
                     if (!btnValidate.disabled) {
@@ -570,11 +875,18 @@ if (function_exists('accountancytoolboxPrepareHead')) {
                 }
             });
 
+            btnAddRow.addEventListener('click', function() {
+                var rows = getRows();
+                var defs = getLastRowDefaults(rows);
+                createRow({ journal: defs.journal, label: defs.label });
+                focusCell(rows.length, 1);
+            });
+
             btnClear.addEventListener('click', function() {
                 tbody.innerHTML = '';
                 createRow();
                 createRow();
-                focusCell(0, 0);
+                focusCell(0, 1);
             });
 
             btnFullscreen.addEventListener('click', function() {
@@ -585,15 +897,14 @@ if (function_exists('accountancytoolboxPrepareHead')) {
                 }
             });
 
-            // 2 lignes initiales comme sur la saisie au kilomètre
             createRow();
             createRow();
-            focusCell(0, 0);
+            focusCell(0, 1);
         })();
-	</script>
+    </script>
 <?php
 if (function_exists('accountancytoolboxPrepareHead')) {
-	print dol_get_fiche_end();
+    print dol_get_fiche_end();
 }
 llxFooter();
 $db->close();
