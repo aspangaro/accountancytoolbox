@@ -1,0 +1,5 @@
+# AccountancyToolbox - fr_FR
+# Audit clients / fournisseurs
+ATB_AuditAdminAnalysisDuration=Durée d'analyse par défaut
+ATB_AuditAdminAnalysisDurationHelp=Nombre de mois analysés par défaut lors de l'audit (12 mois par défaut)
+ATB_AuditAdminDurationUnit=mois

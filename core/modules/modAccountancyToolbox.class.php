@@ -137,7 +137,10 @@ class modAccountancyToolbox extends DolibarrModules
 		// Example: $this->const=array(1 => array('ACCOUNTANCYTOOLBOX_MYNEWCONST1', 'chaine', 'myvalue', 'This is a constant to add', 1),
 		//                             2 => array('ACCOUNTANCYTOOLBOX_MYNEWCONST2', 'chaine', 'myvalue', 'This is another constant to add', 0, 'current', 1)
 		// );
-		$this->const = array();
+		$this->const = array(
+			1 => array('ACCOUNTANCYTOOLBOX_AUDIT_CUSTOMER_DURATION', 'chaine', '12', 'ATB_AuditAdminAnalysisDuration', 0, 'current', 0),
+			2 => array('ACCOUNTANCYTOOLBOX_AUDIT_SUPPLIER_DURATION', 'chaine', '12', 'ATB_AuditAdminAnalysisDuration', 0, 'current', 0)
+		);
 
 		// Some keys to add into the overwriting translation tables
 		/*$this->overwrite_translation = array(
