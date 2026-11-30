@@ -1,0 +1,2 @@
+ALTER TABLE llx_accountancytoolbox_portal_eventlog ADD INDEX idx_accountancytoolbox_portal_eventlog_entity_date (entity, datec);
+ALTER TABLE llx_accountancytoolbox_portal_eventlog ADD INDEX idx_accountancytoolbox_portal_eventlog_account (fk_account, datec);

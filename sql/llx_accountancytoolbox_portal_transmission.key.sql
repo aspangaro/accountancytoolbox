@@ -1,0 +1,3 @@
+ALTER TABLE llx_accountancytoolbox_portal_transmission ADD INDEX idx_accountancytoolbox_portal_transmission_document (entity, doc_source, fk_document);
+ALTER TABLE llx_accountancytoolbox_portal_transmission ADD INDEX idx_accountancytoolbox_portal_transmission_account (fk_account, datec);
+ALTER TABLE llx_accountancytoolbox_portal_transmission ADD INDEX idx_accountancytoolbox_portal_transmission_batch (batch_uuid);

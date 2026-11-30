@@ -1,0 +1,2 @@
+ALTER TABLE llx_accountancytoolbox_portal_otp ADD INDEX idx_accountancytoolbox_portal_otp_account (entity, fk_account);
+ALTER TABLE llx_accountancytoolbox_portal_otp ADD INDEX idx_accountancytoolbox_portal_otp_expires (expires_at);

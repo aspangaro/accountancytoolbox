@@ -1,0 +1,3 @@
+ALTER TABLE llx_accountancytoolbox_portal_invitation ADD UNIQUE INDEX uk_accountancytoolbox_portal_invitation_token (token_hash);
+ALTER TABLE llx_accountancytoolbox_portal_invitation ADD INDEX idx_accountancytoolbox_portal_invitation_entity_email (entity, email);
+ALTER TABLE llx_accountancytoolbox_portal_invitation ADD INDEX idx_accountancytoolbox_portal_invitation_expires (expires_at);

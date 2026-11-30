@@ -1,0 +1,2 @@
+ALTER TABLE llx_accountancytoolbox_portal_apitoken ADD UNIQUE INDEX uk_accountancytoolbox_portal_apitoken_hash (token_hash);
+ALTER TABLE llx_accountancytoolbox_portal_apitoken ADD INDEX idx_accountancytoolbox_portal_apitoken_account (fk_account, status);

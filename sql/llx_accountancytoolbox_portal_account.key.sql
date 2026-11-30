@@ -1,0 +1,2 @@
+ALTER TABLE llx_accountancytoolbox_portal_account ADD UNIQUE INDEX uk_accountancytoolbox_portal_account_entity_email (entity, email);
+ALTER TABLE llx_accountancytoolbox_portal_account ADD INDEX idx_accountancytoolbox_portal_account_entity_status (entity, status);

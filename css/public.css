@@ -1,0 +1,132 @@
+/* Copyright (C) 2026 KSI 30 (KSIDol.io) <support@ksidol.io> - GPL v3 */
+/* Portail public ComptaPortal — habillage design (assets statiques, aucun CDN) */
+
+:root{
+  --cp-primary:#4f46e5; --cp-primary2:#2563eb; --cp-ink:#0f172a; --cp-muted:#64748b;
+  --cp-bg:#eef2f7; --cp-line:#e6e9ef; --cp-card:#ffffff;
+  font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif; color:var(--cp-ink);
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -120px,#e7ecfb 0%,var(--cp-bg) 60%);min-height:100vh}
+
+/* Header */
+.cp-header{display:flex;justify-content:space-between;align-items:center;
+  background:linear-gradient(90deg,#111a2e 0%,#1e2b52 60%,#25408b 100%);color:#fff;
+  padding:16px 28px;box-shadow:0 2px 12px rgba(16,24,40,.18)}
+.cp-brand{display:flex;gap:12px;align-items:center;font-size:1.1em}
+.cp-brand::before{content:"";width:30px;height:30px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--cp-primary),var(--cp-primary2));
+  box-shadow:0 2px 8px rgba(79,70,229,.5)}
+.cp-header nav{display:flex;gap:18px}
+.cp-header a{color:#dbe4ff;text-decoration:none;font-size:.95em}
+.cp-header a:hover{color:#fff}
+.cp-company{display:flex;gap:18px;flex-wrap:wrap;padding:11px 28px;background:#fff;
+  border-bottom:1px solid var(--cp-line);font-size:14px;color:var(--cp-muted)}
+.cp-company b{color:var(--cp-ink)}
+
+/* Layout */
+/* Pleine largeur fluide (responsive) — les pages internes exploitent tout l'écran ;
+   seule la carte de connexion (.cp-login) reste centrée via sa propre max-width. */
+.cp-main{width:100%;max-width:100%;margin:22px auto;padding:0 clamp(16px,3vw,40px)}
+.cp-card{background:var(--cp-card);border:1px solid var(--cp-line);border-radius:16px;
+  padding:24px;margin-bottom:20px;box-shadow:0 4px 16px rgba(16,24,40,.06)}
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.cp-metric{font-size:30px;font-weight:800;color:var(--cp-primary2);line-height:1.1}
+.cp-muted{color:var(--cp-muted)}
+
+/* Formulaires */
+.cp-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.cp-field label{display:block;font-weight:600;margin-bottom:6px}
+.cp-field input,.cp-field select,.cp-field textarea{width:100%;padding:11px 12px;
+  border:1px solid #cbd5e1;border-radius:10px;background:#fff;transition:border-color .12s,box-shadow .12s}
+.cp-field input:focus,.cp-field select:focus,.cp-field textarea:focus{outline:0;
+  border-color:var(--cp-primary);box-shadow:0 0 0 3px rgba(79,70,229,.18)}
+
+/* Boutons */
+.cp-button{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;
+  padding:11px 20px;font-weight:600;cursor:pointer;text-decoration:none;color:#fff;
+  background:linear-gradient(135deg,var(--cp-primary),var(--cp-primary2));
+  box-shadow:0 4px 12px rgba(37,99,235,.30);transition:transform .1s,box-shadow .12s,filter .12s}
+.cp-button:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(37,99,235,.38);filter:brightness(1.04)}
+.cp-button-secondary{background:#475569;box-shadow:0 4px 12px rgba(71,85,105,.28)}
+.cp-button-danger{background:#dc2626;box-shadow:0 4px 12px rgba(220,38,38,.28)}
+.cp-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+/* Tables */
+.cp-table-wrap{overflow:auto;border:1px solid var(--cp-line);border-radius:14px}
+.cp-table{width:100%;border-collapse:separate;border-spacing:0;background:#fff}
+.cp-table th,.cp-table td{padding:12px 14px;border-bottom:1px solid #eef1f6;text-align:left;white-space:nowrap}
+.cp-table th{background:#f1f5f9;font-size:.86em;text-transform:uppercase;letter-spacing:.03em;color:#475569}
+.cp-table tbody tr:hover td{background:#f5f8ff}
+.cp-table tbody tr:last-child td{border-bottom:0}
+
+/* Alertes / badges */
+.cp-alert{padding:13px 16px;border-radius:12px;margin-bottom:18px;border:1px solid transparent}
+.cp-alert-success{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+.cp-alert-error{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+.cp-alert-info{background:#e0edff;color:#1e40af;border-color:#c7dbff}
+.cp-badge{display:inline-block;padding:3px 11px;border-radius:999px;background:#eef2f7;color:#334155;font-size:12px;font-weight:600}
+
+/* Connexion */
+.cp-login{max-width:440px;margin:60px auto}
+.cp-login .cp-card{padding:30px;border-radius:18px;box-shadow:0 18px 50px rgba(16,24,40,.14);
+  border-top:5px solid var(--cp-primary);position:relative}
+.cp-login h1,.cp-login h2{margin:6px 0 4px;font-size:1.55em;letter-spacing:-.01em}
+.cp-login .cp-button{width:100%;justify-content:center;margin-top:4px;padding:12px}
+
+/* Footer */
+.cp-footer{text-align:center;color:var(--cp-muted);padding:28px;font-size:13px}
+
+@media(max-width:700px){
+  .cp-header{align-items:flex-start;gap:12px;flex-direction:column}
+  .cp-header nav{flex-wrap:wrap}.cp-company{padding:10px 16px}
+  .cp-login{margin:30px auto;padding:0 14px}
+}
+
+/* Vignettes cliquables (dashboard) */
+.cp-card-link{display:block;text-decoration:none;color:inherit;cursor:pointer}
+.cp-grid a.cp-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(16,24,40,.12);border-color:var(--cp-primary)}
+.cp-card-link .cp-metric{color:var(--cp-primary2)}
+
+/* Cellules qui peuvent revenir à la ligne (préfixe de jeton, portées) : sans cela, une
+   ligne de huit colonnes en nowrap pousse ces colonnes hors de l'écran. */
+.cp-table td.cp-cell-wrap{white-space:normal;word-break:break-all;max-width:240px}
+
+/* Jeton d'API : valeur sélectionnable et copiable, affichée une seule fois */
+.cp-token-box{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.cp-token-value,.cp-token-url,.cp-token-header{flex:1 1 320px;min-width:0;font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:13px;padding:9px 12px;border:1px solid var(--cp-line);border-radius:9px;background:#fff;color:var(--cp-ink)}
+.cp-token-config{margin-top:14px;padding-top:12px;border-top:1px dashed var(--cp-line)}
+
+/* Signature de l'éditeur en pied de page */
+.cp-credit{margin-top:6px;font-size:12px}
+.cp-credit a{color:var(--cp-primary2);text-decoration:none}
+.cp-credit a:hover{text-decoration:underline}
+
+/* Pastille de format cliquable (ouvre la prévisualisation) */
+a.cp-badge{text-decoration:none;cursor:pointer}
+a.cp-badge:hover{border-color:var(--cp-primary);color:var(--cp-primary2)}
+
+/* Prévisualisation d'une pièce : fenêtre modale, mêmes proportions que la
+   prévisualisation de document de Dolibarr (85% de large, 90% de haut). */
+body.cp-no-scroll{overflow:hidden}
+.cp-modal{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;
+  background:rgba(15,23,42,.62);padding:2vh 2vw}
+.cp-modal-box{width:85%;max-width:1400px;height:90vh;display:flex;flex-direction:column;
+  background:var(--cp-card);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(15,23,42,.38)}
+.cp-modal-head{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:12px 16px;border-bottom:1px solid var(--cp-line);background:#f8fafc}
+.cp-modal-title{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cp-modal-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.cp-button-small{padding:6px 12px;font-size:13px}
+.cp-modal-close{border:0;background:transparent;font-size:26px;line-height:1;cursor:pointer;
+  color:var(--cp-muted);padding:0 6px}
+.cp-modal-close:hover{color:var(--cp-ink)}
+.cp-modal-body{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;
+  background:#f1f5f9;overflow:auto}
+.cp-modal-frame{width:100%;height:100%;border:0}
+.cp-modal-image{max-width:100%;max-height:100%;display:block}
+@media(max-width:700px){
+  .cp-modal{padding:0}
+  .cp-modal-box{width:100%;height:100vh;border-radius:0}
+}
