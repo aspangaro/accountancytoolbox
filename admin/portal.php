@@ -57,10 +57,19 @@ $langs->loadLangs(array('accountancytoolbox@accountancytoolbox', 'portal@account
 if (empty($user->rights->accountancytoolbox->portalsetup->write)) accessforbidden();
 
 $action = GETPOST('action', 'aZ09');
+if ($action === 'save_public' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Bascule d'activation du portail public (repli sans JavaScript de la bascule AJAX).
+    portalRequirePostToken();
+    $value = GETPOSTINT('ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_ENABLED') ? '1' : '0';
+    if (dolibarr_set_const($db, 'ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_ENABLED', $value, 'yesno', 0, '', $conf->entity) > 0) {
+        setEventMessages($langs->trans('SetupSaved'), null, 'mesgs');
+    } else {
+        setEventMessages($langs->trans('Error'), null, 'errors');
+    }
+}
 if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     portalRequirePostToken();
     $settings = array(
-        'ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_ENABLED' => GETPOSTINT('ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_ENABLED') ? '1' : '0',
         'ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_BASE_URL' => trim(GETPOST('ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_BASE_URL', 'url')),
         'ACCOUNTANCYTOOLBOX_PORTAL_PORTAL_TITLE' => trim(GETPOST('ACCOUNTANCYTOOLBOX_PORTAL_PORTAL_TITLE', 'restricthtml')),
         'ACCOUNTANCYTOOLBOX_PORTAL_DEFAULT_LANGUAGE' => GETPOST('ACCOUNTANCYTOOLBOX_PORTAL_DEFAULT_LANGUAGE', 'aZ09'),
@@ -90,6 +99,18 @@ if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST') {
 llxHeader('', $langs->trans('ATBPortalSetup'));
 portalAdminLayoutStart('settings', $langs->trans('ATBPortalSetup'));
 
+// Activation du portail public : première question, tout en haut (bascule AJAX).
+print '<table class="noborder centpercent"><tr class="liste_titre"><td class="titlefield">'.$langs->trans('Parameter').'</td><td>'.$langs->trans('Value').'</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans('ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_ENABLED').'</td><td>';
+if (!empty($conf->use_javascript_ajax)) {
+    print ajax_constantonoff('ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_ENABLED');
+} else {
+    print '<form method="post" style="display:inline"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="save_public">';
+    print $form->selectyesno('ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_ENABLED', getDolGlobalInt('ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_ENABLED'), 1);
+    print ' <button class="button small" type="submit">'.$langs->trans('Save').'</button></form>';
+}
+print '</td></tr></table><br>';
+
 // Étapes à suivre pour transmettre les documents au comptable.
 print '<div class="info">';
 print '<strong>'.$langs->trans('SetupWorkflowTitle').'</strong><br>';
@@ -105,7 +126,6 @@ print '</ol></div><br>';
 print '<form method="post"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="save">';
 print '<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('Parameter').'</td><td>'.$langs->trans('Value').'</td></tr>';
 $rows = array(
-    array('ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_ENABLED','yesno'),
     array('ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_BASE_URL','text'),
     array('ACCOUNTANCYTOOLBOX_PORTAL_PORTAL_TITLE','text'),
     array('ACCOUNTANCYTOOLBOX_PORTAL_DEFAULT_LANGUAGE','language'),
