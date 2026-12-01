@@ -222,7 +222,12 @@ print $formcompany->select_state(GETPOSTISSET('state_id') ? GETPOSTINT('state_id
 print '</td></tr>';
 
 print '<tr class="oddeven"><td><label for="phone">'.$langs->trans('Phone').'</label></td><td>';
-print $form->showPhoneInput(getDolGlobalString('MAIN_INFO_ACCOUNTANT_PHONE'), 'phone', getDolGlobalInt('MAIN_INFO_ACCOUNTANT_COUNTRY'), 'object_phoning', 'maxwidth150 widthcentpercentminusx');
+if (method_exists($form, 'showPhoneInput')) {
+    print $form->showPhoneInput(getDolGlobalString('MAIN_INFO_ACCOUNTANT_PHONE'), 'phone', getDolGlobalInt('MAIN_INFO_ACCOUNTANT_COUNTRY'), 'object_phoning', 'maxwidth150 widthcentpercentminusx');
+} else {
+    print img_picto('', 'object_phoning', '', 0, 0, 0, '', 'pictofixedwidth');
+    print '<input name="phone" id="phone" class="maxwidth150 widthcentpercentminusx" value="'.dol_escape_htmltag(getDolGlobalString('MAIN_INFO_ACCOUNTANT_PHONE')).'">';
+}
 print '</td></tr>';
 
 print '<tr class="oddeven"><td><label for="mail">'.$langs->trans('EMail').'</label></td><td>';
