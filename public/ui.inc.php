@@ -79,7 +79,7 @@ function portalPublicFooter()
     // Signature de l'éditeur, en simple lien cliquable : aucune ressource distante n'est
     // chargée par la page (ni image, ni script, ni police externe).
     print '</main><footer class="cp-footer">'.$langs->trans('ATBPortalSecurityFooter');
-    print '<div class="cp-credit">'.$langs->trans('ATBPortalMadeBy').' <a href="https://ksidol.io" target="_blank" rel="noopener">ksidol.io</a></div>';
+    print '<div class="cp-credit">'.$langs->transnoentities('ATBPortalCredit').'</div>';
     print '</footer></body></html>';
 }
 

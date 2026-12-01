@@ -122,13 +122,13 @@ ApiEndpointDownloadLabel=Télécharger un document
 ApiEndpointDownloadDesc=Renvoie le PDF du document désigné par source et id (repris du champ download_url de la liste).
 ApiIntegrationNote=Accès en lecture seule, limité en débit et journalisé.
 ACCOUNTANCYTOOLBOX_PORTAL_EMAIL_BODY=Message de l'e-mail envoyé au comptable
-ATBPortalEmailBodyHelp=Texte libre inséré dans l'e-mail d'envoi des documents. La signature KSIDol.io est ajoutée automatiquement et n'est pas modifiable.
+ATBPortalEmailBodyHelp=Texte libre inséré dans l'e-mail d'envoi des documents. La signature DoliCompta+ est ajoutée automatiquement et n'est pas modifiable.
 DefaultExportEmailBody=Veuillez trouver en pièce jointe les documents comptables sélectionnés.
-KsidolCredit=Réalisation KSIDol.io — support : support@ksidol.io
+ATBPortalCredit=<a href="https://www.dolicomptaplus.dolibiz.net/" target="_blank" rel="noopener">DoliCompta+</a> | Tout pour la comptabilité sur Dolibarr
 SetupWorkflowTitle=Comment transmettre vos documents à votre comptable
 SetupWorkflowIntro=En quelques étapes, votre comptable accède en autonomie aux factures validées :
 SetupWorkflowStep1=Activez le portail public et renseignez son URL, son titre et l'adresse d'expédition des e-mails ci-dessous.
-SetupWorkflowStep2=Personnalisez si besoin le message de l'e-mail envoyé au comptable (la signature KSIDol.io est ajoutée automatiquement).
+SetupWorkflowStep2=Personnalisez si besoin le message de l'e-mail envoyé au comptable (la signature DoliCompta+ est ajoutée automatiquement).
 SetupWorkflowStep3=Ouvrez Comptabilité > ATBPortal > Invitations et créez une invitation nominative en cochant les droits (ventes, achats, téléchargement, e-mail, API).
 SetupWorkflowStep4=Envoyez l'invitation par e-mail ou copiez son lien : le comptable choisit son mot de passe et accède au portail.
 SetupWorkflowStep5=Le comptable recherche, télécharge ou exporte les documents, ou les récupère automatiquement depuis son logiciel via l'API.

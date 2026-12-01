@@ -306,7 +306,7 @@ class PortalAuth
         $subject = $langs->transnoentities('ATBPortalOtpEmailSubject');
         $body = $langs->transnoentities('ATBPortalOtpEmailBody', $code, $ttl);
         $body .= "\n\n".$langs->transnoentities('ATBPortalOtpEmailFooter');
-        $body .= "\n\n----\n".$langs->transnoentities('KsidolCredit');
+        $body .= "\n\n----\nDoliCompta+ | Tout pour la comptabilité sur Dolibarr - https://www.dolicomptaplus.dolibiz.net/";
         $mail = new CMailFile($subject, $email, $from, $body, array(), array(), array(), '', '', 0, 0, '', '', 'accountancytoolbox-portal-otp', '', 'standard', $from);
         return (bool) $mail->sendfile();
     }
@@ -491,7 +491,7 @@ class PortalAuth
         $body .= '<p>'.dol_escape_htmltag($langs->transnoentities('ConfirmationEmailLogin', $email)).'<br>'
             .dol_escape_htmltag($langs->transnoentities('ConfirmationEmailPasswordNote')).'</p>';
         $body .= portalHtmlButton($portalUrl, $langs->transnoentities('ATBPortalConnectButton'));
-        $body .= '<p>----<br>'.dol_escape_htmltag($langs->transnoentities('KsidolCredit')).'</p>';
+        $body .= '<p>----<br>'.$langs->transnoentities('ATBPortalCredit').'</p>';
 
         $mail = new CMailFile($subject, $email, $from, $body, array(), array(), array(), '', '', 0, 1, '', '', 'accountancytoolbox-portal-account-confirm', '', 'standard', $from);
         return (bool) $mail->sendfile();

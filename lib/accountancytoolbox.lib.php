@@ -1308,7 +1308,7 @@ function portalCompanySignature()
  *
  * Used to pre-fill ACCOUNTANCYTOOLBOX_PORTAL_EMAIL_BODY. Returns HTML (the field is edited
  * with the native Dolibarr WYSIWYG editor and the e-mails are sent as HTML).
- * The KSIDol.io credit stays appended by the mailer and is not part of this text.
+ * The DoliCompta+ credit stays appended by the mailer and is not part of this text.
  *
  * @return string HTML
  */
@@ -1486,7 +1486,7 @@ function portalBuildInvitationEmail($url, $firstname = '')
 	$html .= '<p style="font-size:.9em;color:#666;">'.dol_escape_htmltag($langs->transnoentities('ATBPortalInvitationLinkHelp', $ttl, $url)).'</p>';
 	$html .= '<p>'.dol_escape_htmltag($langs->transnoentities('ATBPortalInvitationClosing')).'</p>';
 	$html .= '<p>'.dol_escape_htmltag($langs->transnoentities('ATBPortalBestRegards')).'<br>'.nl2br(dol_escape_htmltag(portalInvitationSignature(), 0, 1)).'</p>';
-	$html .= '<p>----<br>'.dol_escape_htmltag($langs->transnoentities('KsidolCredit')).'</p>';
+	$html .= '<p>----<br>'.$langs->transnoentities('ATBPortalCredit').'</p>';
 
 	return array(
 		'subject' => $langs->transnoentities('ATBPortalInvitationEmailSubject', $companyName),

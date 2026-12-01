@@ -122,13 +122,13 @@ ApiEndpointDownloadLabel=Download a document
 ApiEndpointDownloadDesc=Returns the PDF of the document identified by source and id (taken from the download_url field of the list).
 ApiIntegrationNote=Read-only access, rate limited and logged.
 ACCOUNTANCYTOOLBOX_PORTAL_EMAIL_BODY=Message of the e-mail sent to the accountant
-ATBPortalEmailBodyHelp=Free text inserted into the document delivery e-mail. The KSIDol.io signature is appended automatically and cannot be changed.
+ATBPortalEmailBodyHelp=Free text inserted into the document delivery e-mail. The DoliCompta+ credit is appended automatically and cannot be changed.
 DefaultExportEmailBody=Please find attached the selected accounting documents.
-KsidolCredit=Powered by KSIDol.io - support: support@ksidol.io
+ATBPortalCredit=<a href="https://www.dolicomptaplus.dolibiz.net/" target="_blank" rel="noopener">DoliCompta+</a> | Everything for accounting on Dolibarr
 SetupWorkflowTitle=How to send your documents to your accountant
 SetupWorkflowIntro=In a few steps, your accountant gets autonomous access to validated invoices:
 SetupWorkflowStep1=Enable the public portal and enter its URL, its title and the e-mail sending address below.
-SetupWorkflowStep2=If needed, customise the message of the e-mail sent to the accountant (the KSIDol.io signature is appended automatically).
+SetupWorkflowStep2=If needed, customise the message of the e-mail sent to the accountant (the DoliCompta+ credit is appended automatically).
 SetupWorkflowStep3=Open Accountancy > Accountant portal > Invitations and create a personal invitation, ticking the permissions (sales, purchases, download, e-mail, API).
 SetupWorkflowStep4=Send the invitation by e-mail or copy its link: the accountant chooses a password and accesses the portal.
 SetupWorkflowStep5=The accountant searches, downloads or exports the documents, or retrieves them automatically from their software through the API.
