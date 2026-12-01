@@ -141,3 +141,7 @@ DocPermissions=Permissions
 DocPermissionsText=- Access to the tools<br>- Access to the setup (non administrators)<br>- Read / create deferred entries<br>- Tax deadlines: mark as done<br>- Capital: read / edit<br>- Aged balance: read<br>- Accountant portal: read<br>- Accountant portal: manage invitations and accounts<br>- Accountant portal: read transmission and security journals<br>- Accountant portal: configure
 AccountingProvider=Accounting provider
 AccountantFileNumber=Accountant file number
+ATBSelectedTotalsDebit=Debit
+ATBSelectedTotalsCredit=Credit
+ATBSelectedTotalsDiff=Gap
+ATBSelectedTotalsBalanced=Balanced

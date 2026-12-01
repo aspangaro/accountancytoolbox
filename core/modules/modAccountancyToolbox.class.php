@@ -89,7 +89,7 @@ class modAccountancyToolbox extends DolibarrModules
 		$this->module_parts = array(
 			'triggers' => 1,
 			'hooks' => array(
-				'data' => array('formDolBanner', 'accountancyindex', 'accountancyadminaccount', 'balancelist', 'balancesubaccountlist',),
+				'data' => array('formDolBanner', 'accountancyindex', 'accountancyadminaccount', 'balancelist', 'balancesubaccountlist', 'bookkeepingbyaccountlist', 'bookkeepingbysubaccountlist',),
 				'entity' => '0',
 			),
 			'api' => array(
