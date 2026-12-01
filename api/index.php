@@ -77,7 +77,7 @@ function cpApiJson($status, $payload)
     exit;
 }
 
-if (!isModEnabled('comptaportal') || !getDolGlobalInt('ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_ENABLED', 1)) {
+if (!isModEnabled('accountancytoolbox') || !getDolGlobalInt('ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_ENABLED', 1)) {
     cpApiJson(503, array('error' => 'portal_unavailable'));
 }
 

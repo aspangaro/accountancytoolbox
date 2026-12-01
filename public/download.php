@@ -58,7 +58,7 @@ if (!$wantsInline && $attachment === 0) {
         } catch (Exception $e) {
             // Archive impossible (quota d'export, extension ZIP absente) : on ne laisse pas
             // l'utilisateur sans rien, la pièce principale est servie telle quelle.
-            dol_syslog('comptaportal download bundle failed: '.$e->getMessage(), LOG_WARNING);
+            dol_syslog('portal download bundle failed: '.$e->getMessage(), LOG_WARNING);
         }
     }
 }

@@ -67,7 +67,7 @@ require_once __DIR__.'/../class/portalexportservice.class.php';
 require_once __DIR__.'/../class/portalaudit.class.php';
 require_once __DIR__.'/ui.inc.php';
 
-if (!isModEnabled('comptaportal') || !getDolGlobalInt('ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_ENABLED', 1)) {
+if (!isModEnabled('accountancytoolbox') || !getDolGlobalInt('ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_ENABLED', 1)) {
     header('HTTP/1.1 503 Service Unavailable');
     die('Portal unavailable');
 }
