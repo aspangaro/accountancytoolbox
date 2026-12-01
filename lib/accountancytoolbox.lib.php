@@ -1791,7 +1791,7 @@ function portalAdminLayoutStart($activeSubPage, $pageTitle)
 		'accountant',
 		$activeSubPage,
 		$pageTitle,
-		$langs->trans("ATBPortal"),
+		$langs->trans("ATBPortalSidebarTitle"),
 		$langs->trans("ATBPortal"),
 		portalAdminMenuEntries()
 	);

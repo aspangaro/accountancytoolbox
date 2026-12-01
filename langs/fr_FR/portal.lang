@@ -268,3 +268,6 @@ ATBPortalAccessPortalButton=Accéder au portail comptable
 ATBPortalInvitationLinkHelp=Ce lien d'activation est personnel et valable pendant %s heures. Si le bouton ne fonctionne pas, copiez-collez l'adresse suivante dans votre navigateur : %s
 ATBPortalInvitationClosing=Nous restons à votre entière disposition si vous avez la moindre question lors de votre première connexion.
 ATBPortalBestRegards=Bien cordialement,
+
+# Configuration admin du portail
+ATBPortalSidebarTitle=Configuration cabinet comptable

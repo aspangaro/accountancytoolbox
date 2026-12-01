@@ -268,3 +268,6 @@ ATBPortalAccessPortalButton=Access the accounting portal
 ATBPortalInvitationLinkHelp=This activation link is personal and valid for %s hours. If the button does not work, copy and paste the following address into your browser: %s
 ATBPortalInvitationClosing=Please do not hesitate to contact us if you have any question during your first login.
 ATBPortalBestRegards=Best regards,
+
+# Portal admin configuration
+ATBPortalSidebarTitle=Accounting firm configuration
