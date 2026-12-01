@@ -362,3 +362,13 @@ TaxDeadlineLabelCVAEInstalment1=CVAE instalment 1
 TaxDeadlineLabelCVAEInstalment2=CVAE instalment 2
 TaxDeadlineLabelCVAEBalance=CVAE balance
 TaxDeadlineLabelDAS2=DAS2
+
+# Revenue widget
+BoxCaTitle=Revenue
+CaNote=Based on validated customer invoices (amount excluding tax), excluding replaced invoices.
+CaEnCours=Current fiscal year revenue
+CaN1MemePeriode=Revenue N-1 same period
+CaN1Complet=Revenue N-1 full year
+ATBCaObjectif=Annual target
+CaLegend12LastMonths=Last 12 months
+CaLegendOneYearBefore=One year before
