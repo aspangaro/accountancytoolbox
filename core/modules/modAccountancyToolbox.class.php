@@ -698,7 +698,7 @@ class modAccountancyToolbox extends DolibarrModules
 		);
 		$r++;
 
-		// Portail comptable
+		// Portail comptable (fusion du module ComptaPortal)
 		$this->menu[$r] = array(
 			'fk_menu'   => 'fk_mainmenu=accountancy',
 			'type'      => 'left',

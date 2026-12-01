@@ -53,7 +53,7 @@ if (!$res) {
 }require_once DOL_DOCUMENT_ROOT.'/core/class/CMailFile.class.php';
 require_once __DIR__.'/../lib/accountancytoolbox.lib.php';
 require_once __DIR__.'/../class/portalauth.class.php';
-$langs->load('accountancytoolbox@accountancytoolbox');
+$langs->loadLangs(array('accountancytoolbox@accountancytoolbox', 'portal@accountancytoolbox'));
 if (empty($user->rights->accountancytoolbox->portal->write)) accessforbidden();
 $auth = new PortalAuth($db);
 $generatedUrl = '';
@@ -72,7 +72,7 @@ if (GETPOST('action','aZ09')==='create' && $_SERVER['REQUEST_METHOD']==='POST') 
 			$subject = $langs->transnoentities('InvitationEmailSubject', $mysoc->name);
 			// Corps HTML (le message type est édité en WYSIWYG natif Dolibarr).
 			$message = '<p>'.dol_escape_htmltag($langs->transnoentities('InvitationEmailIntro', $mysoc->name)).'</p>';
-				$message .= portalHtmlButton($generatedUrl, $langs->transnoentities('ComptaportalCreateAccountButton'));
+				$message .= portalHtmlButton($generatedUrl, $langs->transnoentities('ATBPortalCreateAccountButton'));
 			$explain = portalEmailBody();
 			if ($explain !== '') { $message .= $explain; }
 			$message .= '<p>----<br>'.dol_escape_htmltag($langs->transnoentities('KsidolCredit')).'</p>';
@@ -96,7 +96,7 @@ if (GETPOST('action','aZ09')==='delete' && GETPOSTINT('id')) {
 	portalRequirePostToken();
 	$did = GETPOSTINT('id');
 	$db->query("DELETE FROM ".$db->prefix()."accountancytoolbox_portal_invitation WHERE rowid=".$did." AND entity=".((int)$conf->entity));
-	setEventMessages($langs->trans('ComptaportalInvitationDeleted'), null, 'mesgs');
+	setEventMessages($langs->trans('ATBPortalInvitationDeleted'), null, 'mesgs');
 }
 
 $sql = "SELECT rowid,email,firstname,lastname,cabinet,permissions,lang,status,datec,expires_at,used_at FROM ".$db->prefix()."accountancytoolbox_portal_invitation WHERE entity=".((int)$conf->entity)." ORDER BY rowid DESC LIMIT 200";
@@ -112,13 +112,13 @@ print '<tr><td>'.$langs->trans('Language').'</td><td><select name="lang">'; fore
 // que si le module natif Notes de frais est actif sur l'instance.
 $cpExpenseOn = isModEnabled('expensereport');
 print '<label><input type="checkbox" name="perm_expense" value="1"'.($cpExpenseOn?'':' disabled').'> '.$langs->trans('Perm_expense').'</label> ';
-if (!$cpExpenseOn) print '<span class="opacitymedium small">'.$langs->trans('ComptaportalExpenseModuleOff').'</span> ';
+if (!$cpExpenseOn) print '<span class="opacitymedium small">'.$langs->trans('ATBPortalExpenseModuleOff').'</span> ';
 print '</td></tr>';
-print '<tr><td>'.$langs->trans('ComptaportalInvitationCc').'</td><td colspan="3"><input class="minwidth500" type="text" name="email_cc" placeholder="'.dol_escape_htmltag($langs->trans('ComptaportalInvitationCcHelp')).'"></td></tr>';
-print '<tr><td>'.$langs->trans('SendEmail').'</td><td colspan="3"><input type="checkbox" name="send_email" value="1" checked> &nbsp; <label><input type="checkbox" name="ack_receipt" value="1"> '.$langs->trans('ComptaportalInvitationAck').'</label></td></tr></table><div class="center"><button class="button button-save">'.$langs->trans('CreateInvitation').'</button></div></form><br>';
+print '<tr><td>'.$langs->trans('ATBPortalInvitationCc').'</td><td colspan="3"><input class="minwidth500" type="text" name="email_cc" placeholder="'.dol_escape_htmltag($langs->trans('ATBPortalInvitationCcHelp')).'"></td></tr>';
+print '<tr><td>'.$langs->trans('SendEmail').'</td><td colspan="3"><input type="checkbox" name="send_email" value="1" checked> &nbsp; <label><input type="checkbox" name="ack_receipt" value="1"> '.$langs->trans('ATBPortalInvitationAck').'</label></td></tr></table><div class="center"><button class="button button-save">'.$langs->trans('CreateInvitation').'</button></div></form><br>';
 print '<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('Email').'</td><td>'.$langs->trans('Cabinet').'</td><td>'.$langs->trans('Permissions').'</td><td>'.$langs->trans('DateCreation').'</td><td>'.$langs->trans('Expiration').'</td><td>'.$langs->trans('Status').'</td><td>'.$langs->trans('Action').'</td></tr>';
 while($resql && ($obj=$db->fetch_object($resql))) { $status=(int)$obj->status===1?$langs->trans('Used'):($db->jdate($obj->expires_at)<dol_now()?$langs->trans('Expired'):$langs->trans('Pending')); print '<tr class="oddeven"><td>'.dol_escape_htmltag($obj->email).'</td><td>'.dol_escape_htmltag($obj->cabinet).'</td><td>'.dol_escape_htmltag($obj->permissions).'</td><td>'.dol_escape_htmltag($obj->datec).'</td><td>'.dol_escape_htmltag($obj->expires_at).'</td><td>'.$status.'</td><td>';
-	print '<form method="post" action="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'" style="display:inline" onsubmit="return confirm(\''.dol_escape_js($langs->trans('ComptaportalConfirmDeleteInvitation')).'\')"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="'.((int)$obj->rowid).'">';
+	print '<form method="post" action="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'" style="display:inline" onsubmit="return confirm(\''.dol_escape_js($langs->trans('ATBPortalConfirmDeleteInvitation')).'\')"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="'.((int)$obj->rowid).'">';
 	print '<button type="submit" class="button small">'.img_picto($langs->trans('Delete'),'delete').'</button></form>';
 	print '</td></tr>'; }
 print '</table>'; portalAdminLayoutEnd(); llxFooter(); $db->close();

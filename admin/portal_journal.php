@@ -52,7 +52,7 @@ if (!$res) {
 
 require_once __DIR__.'/../lib/accountancytoolbox.lib.php';
 
-$langs->loadLangs(array('accountancytoolbox@accountancytoolbox', 'admin'));
+$langs->loadLangs(array('accountancytoolbox@accountancytoolbox', 'portal@accountancytoolbox', 'admin'));
 
 // Droits : lecture de l'audit (même droit que les transmissions)
 if (empty($user->rights->accountancytoolbox->portalaudit->read)) {
@@ -137,14 +137,14 @@ if ($tableExists) {
 /*
  * Vue
  */
-llxHeader('', $langs->trans('ComptaPortalJournalTab'));
+llxHeader('', $langs->trans('ATBPortalJournalTab'));
 
-portalAdminLayoutStart('journal', $langs->trans('ComptaPortalJournalTab'));
+portalAdminLayoutStart('journal', $langs->trans('ATBPortalJournalTab'));
 
-print '<span class="opacitymedium">'.$langs->trans('ComptaPortalJournalDesc').'</span><br><br>';
+print '<span class="opacitymedium">'.$langs->trans('ATBPortalJournalDesc').'</span><br><br>';
 
 if (!$tableExists) {
-	print info_admin($langs->trans('ComptaPortalJournalNoTable'));
+	print info_admin($langs->trans('ATBPortalJournalNoTable'));
 	portalAdminLayoutEnd();
 	llxFooter();
 	$db->close();
@@ -155,10 +155,10 @@ print '<div class="cp-ui">';
 
 // Vignettes indicateurs (P8 + P14, CSS module)
 $cards = array(
-	array((string) $stats['total'],    'ComptaPortalEventsTotal',    'cp-card--blue',  'fa-list'),
-	array((string) $stats['failures'], 'ComptaPortalEventsFailures', 'cp-card--red',   'fa-exclamation-triangle'),
-	array((string) $stats['accounts'], 'ComptaPortalEventsAccounts', 'cp-card--green', 'fa-users'),
-	array((string) $stats['last'],     'ComptaPortalEventsLast',     'cp-card--amber', 'fa-clock'),
+	array((string) $stats['total'],    'ATBPortalEventsTotal',    'cp-card--blue',  'fa-list'),
+	array((string) $stats['failures'], 'ATBPortalEventsFailures', 'cp-card--red',   'fa-exclamation-triangle'),
+	array((string) $stats['accounts'], 'ATBPortalEventsAccounts', 'cp-card--green', 'fa-users'),
+	array((string) $stats['last'],     'ATBPortalEventsLast',     'cp-card--amber', 'fa-clock'),
 );
 print '<div class="cp-cards">';
 foreach ($cards as $c) {
@@ -204,16 +204,16 @@ print_liste_field_titre('Account', $self, 'a.email', '', $param, '', $sortfield,
 print_liste_field_titre('Type', $self, 'e.event_type', '', $param, '', $sortfield, $sortorder);
 print_liste_field_titre('Status', $self, 'e.result', '', $param, 'class="center"', $sortfield, $sortorder);
 print_liste_field_titre('Details', $self, '', '', $param, '', $sortfield, $sortorder);
-print_liste_field_titre('ComptaPortalEventOrigin', $self, '', '', $param, 'class="right"', $sortfield, $sortorder);
+print_liste_field_titre('ATBPortalEventOrigin', $self, '', '', $param, 'class="right"', $sortfield, $sortorder);
 print '</tr>';
 
 if (empty($rows)) {
-	print '<tr class="oddeven"><td colspan="6" class="opacitymedium center">'.$langs->trans('ComptaPortalJournalEmpty').'</td></tr>';
+	print '<tr class="oddeven"><td colspan="6" class="opacitymedium center">'.$langs->trans('ATBPortalJournalEmpty').'</td></tr>';
 }
 foreach ($rows as $o) {
 	$accountText = trim((string) $o->cabinet.' '.(string) $o->email);
 	if ($accountText === '') {
-		$account = '<span class="opacitymedium">'.$langs->trans('ComptaPortalEventSystem').'</span>';
+		$account = '<span class="opacitymedium">'.$langs->trans('ATBPortalEventSystem').'</span>';
 	} elseif (!empty($o->account_id)) {
 		// Liaison cliquable vers la fiche compte du portail
 		$account = img_picto('', 'user', 'class="paddingright"').'<a href="'.dol_buildpath('/accountancytoolbox/admin/portal_accounts.php', 1).'">'.dol_escape_htmltag($accountText).'</a>';
@@ -231,7 +231,7 @@ foreach ($rows as $o) {
 	print '<td>'.dol_escape_htmltag(portalEventLabel($langs, $o->event_type)).'</td>';
 	print '<td class="center"><span class="'.portalEventResultCss($o->result).'">'.dol_escape_htmltag($o->result).'</span></td>';
 	print '<td><small class="opacitymedium">'.dol_escape_htmltag($details).'</small></td>';
-	print '<td class="right"><small class="opacitymedium" title="'.$langs->trans('ComptaPortalEventIpHashHelp').'">'.dol_escape_htmltag(substr((string) $o->ip_hash, 0, 8)).'…</small></td>';
+	print '<td class="right"><small class="opacitymedium" title="'.$langs->trans('ATBPortalEventIpHashHelp').'">'.dol_escape_htmltag(substr((string) $o->ip_hash, 0, 8)).'…</small></td>';
 	print '</tr>';
 }
 print '</table></div>';

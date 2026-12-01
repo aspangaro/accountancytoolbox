@@ -50,11 +50,11 @@ if (!$res && file_exists("../../../../main.inc.php")) {
 }
 if (!$res) {
 	die("Include of main fails");
-}require_once __DIR__.'/../lib/accountancytoolbox.lib.php'; require_once __DIR__.'/../class/portalaudit.class.php'; $langs->load('accountancytoolbox@accountancytoolbox'); if(empty($user->rights->accountancytoolbox->portal->write))accessforbidden();
+}require_once __DIR__.'/../lib/accountancytoolbox.lib.php'; require_once __DIR__.'/../class/portalaudit.class.php'; $langs->loadLangs(array('accountancytoolbox@accountancytoolbox', 'portal@accountancytoolbox')); if(empty($user->rights->accountancytoolbox->portal->write))accessforbidden();
 // Activer/desactiver et supprimer sont des ECRITURES : POST obligatoire et jeton verifie ici
 // (le controle du coeur peut etre desactive par MAIN_SECURITY_CSRF_WITH_TOKEN=0).
 if(GETPOST('action','aZ09')==='toggle'&&GETPOSTINT('id')){ portalRequirePostToken(); $id=GETPOSTINT('id'); $status=GETPOSTINT('status')?1:0; $db->query("UPDATE ".$db->prefix()."accountancytoolbox_portal_account SET status=".$status.", tms='".$db->idate(dol_now())."' WHERE rowid=".$id." AND entity=".((int)$conf->entity)); setEventMessages($langs->trans('SetupSaved'),null,'mesgs'); }
-if(GETPOST('action','aZ09')==='delete'&&GETPOSTINT('id')){ portalRequirePostToken(); $id=GETPOSTINT('id'); portalEnsureOtpTable($db); $db->query("DELETE FROM ".$db->prefix()."accountancytoolbox_portal_otp WHERE fk_account=".$id." AND entity=".((int)$conf->entity)); $db->query("DELETE FROM ".$db->prefix()."accountancytoolbox_portal_account WHERE rowid=".$id." AND entity=".((int)$conf->entity)); setEventMessages($langs->trans('ComptaportalAccountDeleted'),null,'mesgs'); }
+if(GETPOST('action','aZ09')==='delete'&&GETPOSTINT('id')){ portalRequirePostToken(); $id=GETPOSTINT('id'); portalEnsureOtpTable($db); $db->query("DELETE FROM ".$db->prefix()."accountancytoolbox_portal_otp WHERE fk_account=".$id." AND entity=".((int)$conf->entity)); $db->query("DELETE FROM ".$db->prefix()."accountancytoolbox_portal_account WHERE rowid=".$id." AND entity=".((int)$conf->entity)); setEventMessages($langs->trans('ATBPortalAccountDeleted'),null,'mesgs'); }
 // Modification des permissions d'un compte existant : POST uniquement, et le jeton est
 // vérifié ICI (MAIN_SECURITY_CSRF_WITH_TOKEN peut valoir 0 sur l'instance : l'absence
 // d'erreur du cœur ne prouve pas qu'un contrôle a eu lieu).
@@ -85,7 +85,7 @@ while($resql&&($o=$db->fetch_object($resql))){print '<tr class="oddeven"><td>'.d
 		// « Notes de frais » reste visible même si le module natif est inactif : la case est
 		// alors inopérante et l'état est dit, au lieu de disparaître sans explication.
 		$cpOff=($p==='expense'&&!isModEnabled('expensereport'));
-		print '<label class="marginrightonly"'.($cpOff?' title="'.dol_escape_htmltag($langs->trans('ComptaportalExpenseModuleOff')).'"':'').'><input type="checkbox" name="perm_'.$p.'" value="1"'.(portalCsvHas($o->permissions,$p)?' checked':'').($cpOff?' disabled':'').'> '.$langs->trans('Perm_'.$p).'</label> ';
+		print '<label class="marginrightonly"'.($cpOff?' title="'.dol_escape_htmltag($langs->trans('ATBPortalExpenseModuleOff')).'"':'').'><input type="checkbox" name="perm_'.$p.'" value="1"'.(portalCsvHas($o->permissions,$p)?' checked':'').($cpOff?' disabled':'').'> '.$langs->trans('Perm_'.$p).'</label> ';
 	}
 	print '<button class="button button-save small" type="submit">'.$langs->trans('Save').'</button></form>';
 	print '</td><td>'.dol_escape_htmltag($o->last_login).'</td><td>'.((int)$o->status===1?$langs->trans('Active'):$langs->trans('Disabled')).'</td><td>';
@@ -93,7 +93,7 @@ while($resql&&($o=$db->fetch_object($resql))){print '<tr class="oddeven"><td>'.d
 	// dans un lien, qu'un simple chargement d'URL suffirait a declencher).
 	print '<form method="post" action="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'" style="display:inline"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="toggle"><input type="hidden" name="id" value="'.((int)$o->rowid).'"><input type="hidden" name="status" value="'.((int)$o->status===1?0:1).'">';
 	print '<button type="submit" class="button small">'.((int)$o->status===1?$langs->trans('Disable'):$langs->trans('Enable')).'</button></form> &nbsp; ';
-	print '<form method="post" action="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'" style="display:inline" onsubmit="return confirm(\''.dol_escape_js($langs->trans('ComptaportalConfirmDeleteAccount')).'\')"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="'.((int)$o->rowid).'">';
+	print '<form method="post" action="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'" style="display:inline" onsubmit="return confirm(\''.dol_escape_js($langs->trans('ATBPortalConfirmDeleteAccount')).'\')"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="'.((int)$o->rowid).'">';
 	print '<button type="submit" class="button small">'.img_picto($langs->trans('Delete'),'delete').'</button></form>';
 	print '</td></tr>';}
 print '</table>'; portalAdminLayoutEnd(); llxFooter(); $db->close();

@@ -52,7 +52,7 @@ if (!$res) {
 	die("Include of main fails");
 }require_once DOL_DOCUMENT_ROOT.'/core/lib/admin.lib.php';
 require_once __DIR__.'/../lib/accountancytoolbox.lib.php';
-$langs->load('accountancytoolbox@accountancytoolbox');
+$langs->loadLangs(array('accountancytoolbox@accountancytoolbox', 'portal@accountancytoolbox'));
 if (empty($user->rights->accountancytoolbox->portalsetup->write)) accessforbidden();
 
 $action = GETPOST('action', 'aZ09');
@@ -86,8 +86,8 @@ if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST') {
 	if (!$error) setEventMessages($langs->trans('SetupSaved'), null, 'mesgs'); else setEventMessages($langs->trans('Error'), null, 'errors');
 }
 
-llxHeader('', $langs->trans('ComptaPortalSetup'));
-portalAdminLayoutStart('settings', $langs->trans('ComptaPortalSetup'));
+llxHeader('', $langs->trans('ATBPortalSetup'));
+portalAdminLayoutStart('settings', $langs->trans('ATBPortalSetup'));
 
 // Étapes à suivre pour transmettre les documents au comptable.
 print '<div class="info">';
@@ -133,14 +133,14 @@ foreach ($rows as $row) {
 	// « pourquoi les notes de frais n'apparaissent-elles pas dans le portail ? ».
 	$expenseOff = ($key==='ACCOUNTANCYTOOLBOX_PORTAL_EXPENSE_STATUSES') && !isModEnabled('expensereport');
 	print '<tr class="oddeven"><td>'.$langs->trans($key);
-	if ($key==='ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_BASE_URL') print '<br><span class="opacitymedium small">'.$langs->trans('ComptaportalPublicBaseUrlHelp').'</span>';
-	if ($key==='ACCOUNTANCYTOOLBOX_PORTAL_EMAIL_FROM') print '<br><span class="opacitymedium small">'.$langs->trans('ComptaportalEmailFromHelp').'</span>';
-	if ($key==='ACCOUNTANCYTOOLBOX_PORTAL_EMAIL_BODY') print '<br><span class="opacitymedium small">'.$langs->trans('ComptaportalEmailBodyHelp').'</span>';
-	if ($key==='ACCOUNTANCYTOOLBOX_PORTAL_EXPENSE_STATUSES') print '<br><span class="opacitymedium small">'.$langs->trans('ComptaportalExpenseStatusesHelp').'</span>';
+	if ($key==='ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_BASE_URL') print '<br><span class="opacitymedium small">'.$langs->trans('ATBPortalPublicBaseUrlHelp').'</span>';
+	if ($key==='ACCOUNTANCYTOOLBOX_PORTAL_EMAIL_FROM') print '<br><span class="opacitymedium small">'.$langs->trans('ATBPortalEmailFromHelp').'</span>';
+	if ($key==='ACCOUNTANCYTOOLBOX_PORTAL_EMAIL_BODY') print '<br><span class="opacitymedium small">'.$langs->trans('ATBPortalEmailBodyHelp').'</span>';
+	if ($key==='ACCOUNTANCYTOOLBOX_PORTAL_EXPENSE_STATUSES') print '<br><span class="opacitymedium small">'.$langs->trans('ATBPortalExpenseStatusesHelp').'</span>';
 	// État réellement détecté en base (htdocs/custom est mutualisé : la présence du dossier
 	// ne prouverait rien) et marche à suivre, à l'endroit même où la question se pose.
-	if ($expenseOff) print '<br><span class="warning">'.$langs->trans('ComptaportalExpenseModuleOff').'</span>';
-	if ($key==='ACCOUNTANCYTOOLBOX_PORTAL_ATTACHMENTS_MODE') print '<br><span class="opacitymedium small">'.$langs->trans('ComptaportalAttachmentsModeHelp').'</span>';
+	if ($expenseOff) print '<br><span class="warning">'.$langs->trans('ATBPortalExpenseModuleOff').'</span>';
+	if ($key==='ACCOUNTANCYTOOLBOX_PORTAL_ATTACHMENTS_MODE') print '<br><span class="opacitymedium small">'.$langs->trans('ATBPortalAttachmentsModeHelp').'</span>';
 	print '</td><td>';
 	if ($type==='expensestatuses') { $current=getDolGlobalString($key,'5,6'); print '<select name="'.$key.'"'.($expenseOff?' disabled':'').'>'; foreach(portalExpenseStatusPresets() as $preset=>$label) print '<option value="'.dol_escape_htmltag($preset).'"'.($current===$preset?' selected':'').'>'.dol_escape_htmltag($langs->trans($label)).'</option>'; print '</select>'; }
 	elseif ($type==='attachmentsmode') { $current=portalAttachmentsMode(); print '<select name="'.$key.'">'; foreach(portalAttachmentsModes() as $mode=>$label) print '<option value="'.((int) $mode).'"'.($current===(int) $mode?' selected':'').'>'.dol_escape_htmltag($langs->trans($label)).'</option>'; print '</select>'; }
@@ -158,7 +158,7 @@ $emailBodyValue = getDolGlobalString('ACCOUNTANCYTOOLBOX_PORTAL_EMAIL_BODY');
 if ($emailBodyValue === '') { $emailBodyValue = portalDefaultEmailBody(); }
 print '<div class="clearboth" style="margin-top:16px"></div>';
 print '<div><strong>'.$langs->trans('ACCOUNTANCYTOOLBOX_PORTAL_EMAIL_BODY').'</strong>';
-print '<br><span class="opacitymedium small">'.$langs->trans('ComptaportalEmailBodyHelp').'</span></div>';
+print '<br><span class="opacitymedium small">'.$langs->trans('ATBPortalEmailBodyHelp').'</span></div>';
 $doleditor = new DolEditor('ACCOUNTANCYTOOLBOX_PORTAL_EMAIL_BODY', $emailBodyValue, '', 280, 'dolibarr_notes', 'In', true, true, true, 12, '90%');
 $doleditor->Create();
 

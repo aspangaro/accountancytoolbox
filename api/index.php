@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
-/* ComptaPortal REST-like API v1. */
+/* ATBPortal REST-like API v1. */
 define('NOLOGIN', 1);
 define('NOREQUIREMENU', 1);
 define('NOREQUIREHTML', 1);

@@ -156,7 +156,7 @@ class PortalExportService
 		if ($from === '') {
 			$from = !empty($mysoc->email) ? $mysoc->email : getDolGlobalString('MAIN_MAIL_EMAIL_FROM');
 		}
-		$subject = getDolGlobalString('ACCOUNTANCYTOOLBOX_PORTAL_PORTAL_TITLE', 'ComptaPortal').' - export '.$archive['batch'];
+		$subject = getDolGlobalString('ACCOUNTANCYTOOLBOX_PORTAL_PORTAL_TITLE', 'ATBPortal').' - export '.$archive['batch'];
 		// Corps configurable dans la configuration du module, sinon message par défaut.
 		if ($message !== '') {
 			$body = '<p>'.dol_nl2br(dol_escape_htmltag($message)).'</p>';
