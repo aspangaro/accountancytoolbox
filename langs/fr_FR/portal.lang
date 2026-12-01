@@ -271,3 +271,6 @@ ATBPortalBestRegards=Bien cordialement,
 
 # Configuration admin du portail
 ATBPortalSidebarTitle=Configuration cabinet comptable
+
+# Widget portail comptable
+BoxPortalTitle=Portail comptable

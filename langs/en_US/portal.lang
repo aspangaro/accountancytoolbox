@@ -271,3 +271,6 @@ ATBPortalBestRegards=Best regards,
 
 # Portal admin configuration
 ATBPortalSidebarTitle=Accounting firm configuration
+
+# Accountant portal widget
+BoxPortalTitle=Accountant portal

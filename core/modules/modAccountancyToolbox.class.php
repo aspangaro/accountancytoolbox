@@ -237,6 +237,7 @@ class modAccountancyToolbox extends DolibarrModules
 	        4 => array('file' => 'box_accountancytoolbox_callback.php@accountancytoolbox', 'note' => $langs->trans('BoxCallbackClients'), 'enabledbydefaulton' => 'AccountancyHome'),
 	        5 => array('file' => 'box_accountancytoolbox_agedchart.php@accountancytoolbox', 'note' => $langs->trans('BoxAgedChart'), 'enabledbydefaulton' => 'AccountancyHome'),
 	        6 => array('file' => 'box_accountancytoolbox_ca.php@accountancytoolbox', 'note' => $langs->trans('BoxCaTitle'), 'enabledbydefaulton' => 'AccountancyHome'),
+        7 => array('file' => 'box_accountancytoolbox_portal.php@accountancytoolbox', 'note' => $langs->trans('ATBPortal'), 'enabledbydefaulton' => 'AccountancyHome'),
         );
 
         // Cronjobs
@@ -706,24 +707,9 @@ class modAccountancyToolbox extends DolibarrModules
 			'prefix'    => img_picto('', 'file-invoice-dollar', 'class="paddingright pictofixedwidth valignmiddle"'),
 			'mainmenu'  => 'accountancy',
 			'leftmenu'  => 'accountancytoolbox_portal',
-			'url'       => '/accountancytoolbox/portal/index.php',
+			'url'       => '/accountancytoolbox/admin/accountant.php',
 			'langs'     => 'portal@accountancytoolbox',
 			'position'  => 1000,
-			'enabled'   => 'isModEnabled("accountancytoolbox")',
-			'perms'     => '$user->hasRight("accountancytoolbox", "portal", "read")',
-			'target'    => '',
-			'user'      => 0
-		);
-		$r++;
-		$this->menu[$r] = array(
-			'fk_menu'   => 'fk_mainmenu=accountancy,fk_leftmenu=accountancytoolbox_portal',
-			'type'      => 'left',
-			'titre'     => 'Dashboard',
-			'mainmenu'  => 'accountancy',
-			'leftmenu'  => 'accountancytoolbox_portal_dashboard',
-			'url'       => '/accountancytoolbox/portal/index.php',
-			'langs'     => 'portal@accountancytoolbox',
-			'position'  => 1001,
 			'enabled'   => 'isModEnabled("accountancytoolbox")',
 			'perms'     => '$user->hasRight("accountancytoolbox", "portal", "read")',
 			'target'    => '',
