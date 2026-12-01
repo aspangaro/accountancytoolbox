@@ -21,6 +21,9 @@
  * \brief   Library files with common functions for AccountancyToolbox
  */
 
+dol_include_once('/accountancytoolbox/class/auditchartlibrary.class.php');
+dol_include_once('/accountancytoolbox/class/auditdefaults.class.php');
+dol_include_once('/accountancytoolbox/class/auditsituation.class.php');
 
 /**
  * Prepare admin pages header
@@ -1102,7 +1105,7 @@ function capitalsharedPrepareHead($object)
 }
 
 /* =====================================================================
- * Portail comptable (fusion du module ATBPortal)
+ * Portail comptable
  * ===================================================================== */
 
 function portalAdminPrepareHead()
@@ -1113,25 +1116,28 @@ function portalAdminPrepareHead()
 	$head = array();
 	$h = 0;
 	$head[$h][0] = dol_buildpath('/accountancytoolbox/admin/portal.php', 1);
-	$head[$h][1] = $langs->trans('Settings');
+	$head[$h][1] = $langs->trans('ATBPortalSidebarTitle');
 	$head[$h][2] = 'settings';
 	$h++;
-	$head[$h][0] = dol_buildpath('/accountancytoolbox/admin/portal_invitations.php', 1);
-	$head[$h][1] = $langs->trans('Invitations');
-	$head[$h][2] = 'invitations';
-	$h++;
-	$head[$h][0] = dol_buildpath('/accountancytoolbox/admin/portal_accounts.php', 1);
-	$head[$h][1] = $langs->trans('PortalAccounts');
-	$head[$h][2] = 'accounts';
-	$h++;
-	$head[$h][0] = dol_buildpath('/accountancytoolbox/admin/portal_transmissions.php', 1);
-	$head[$h][1] = $langs->trans('Transmissions');
-	$head[$h][2] = 'transmissions';
-	$h++;
-	$head[$h][0] = dol_buildpath('/accountancytoolbox/admin/portal_journal.php', 1);
-	$head[$h][1] = $langs->trans('ATBPortalJournalTab');
-	$head[$h][2] = 'journal';
-	$h++;
+
+    if (getDolGlobalInt('ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_ENABLED')) {
+        $head[$h][0] = dol_buildpath('/accountancytoolbox/admin/portal_invitations.php', 1);
+        $head[$h][1] = $langs->trans('Invitations');
+        $head[$h][2] = 'invitations';
+        $h++;
+        $head[$h][0] = dol_buildpath('/accountancytoolbox/admin/portal_accounts.php', 1);
+        $head[$h][1] = $langs->trans('PortalAccounts');
+        $head[$h][2] = 'accounts';
+        $h++;
+        $head[$h][0] = dol_buildpath('/accountancytoolbox/admin/portal_transmissions.php', 1);
+        $head[$h][1] = $langs->trans('Transmissions');
+        $head[$h][2] = 'transmissions';
+        $h++;
+        $head[$h][0] = dol_buildpath('/accountancytoolbox/admin/portal_journal.php', 1);
+        $head[$h][1] = $langs->trans('ATBPortalJournalTab');
+        $head[$h][2] = 'journal';
+        $h++;
+    }
 
 	return $head;
 }
@@ -1736,42 +1742,47 @@ function portalEnsureOtpTable($db)
  */
 function portalAdminMenuEntries()
 {
-	global $langs;
+    global $langs;
 
-	$langs->loadLangs(array("accountancytoolbox@accountancytoolbox", "portal@accountancytoolbox"));
+    $langs->loadLangs(array("accountancytoolbox@accountancytoolbox", "portal@accountancytoolbox"));
 
-	return array(
-		'accountant' => array(
-			'label' => $langs->transnoentitiesnoconv("AccountantFirm"),
-			'url'   => dol_buildpath('/accountancytoolbox/admin/accountant.php', 1),
-			'icon'  => 'fa-user-tie',
-		),
-		'setup' => array(
-			'label' => $langs->transnoentitiesnoconv("Settings"),
-			'url'   => dol_buildpath('/accountancytoolbox/admin/portal.php', 1),
-			'icon'  => 'fa-cog',
-		),
-		'invitations' => array(
-			'label' => $langs->transnoentitiesnoconv("Invitations"),
-			'url'   => dol_buildpath('/accountancytoolbox/admin/portal_invitations.php', 1),
-			'icon'  => 'fa-envelope-open-text',
-		),
-		'accounts' => array(
-			'label' => $langs->transnoentitiesnoconv("PortalAccounts"),
-			'url'   => dol_buildpath('/accountancytoolbox/admin/portal_accounts.php', 1),
-			'icon'  => 'fa-users',
-		),
-		'transmissions' => array(
-			'label' => $langs->transnoentitiesnoconv("Transmissions"),
-			'url'   => dol_buildpath('/accountancytoolbox/admin/portal_transmissions.php', 1),
-			'icon'  => 'fa-exchange-alt',
-		),
-		'journal' => array(
-			'label' => $langs->transnoentitiesnoconv("ATBPortalJournalTab"),
-			'url'   => dol_buildpath('/accountancytoolbox/admin/portal_journal.php', 1),
-			'icon'  => 'fa-shield-alt',
-		),
-	);
+    $entries = array(
+            'accountant' => array(
+                    'label' => $langs->transnoentitiesnoconv("AccountantFirm"),
+                    'url'   => dol_buildpath('/accountancytoolbox/admin/accountant.php', 1),
+                    'icon'  => 'fa-user-tie',
+            ),
+            'setup' => array(
+                    'label' => $langs->transnoentitiesnoconv("ATBPortal"),
+                    'url'   => dol_buildpath('/accountancytoolbox/admin/portal.php', 1),
+                    'icon'  => 'fa-cog',
+            )
+    );
+
+    if (getDolGlobalInt('ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_ENABLED')) {
+        $entries['invitations'] = array(
+                'label' => $langs->transnoentitiesnoconv("Invitations"),
+                'url'   => dol_buildpath('/accountancytoolbox/admin/portal_invitations.php', 1),
+                'icon'  => 'fa-envelope-open-text',
+        );
+        $entries['accounts'] = array(
+                'label' => $langs->transnoentitiesnoconv("PortalAccounts"),
+                'url'   => dol_buildpath('/accountancytoolbox/admin/portal_accounts.php', 1),
+                'icon'  => 'fa-users',
+        );
+        $entries['transmissions'] = array(
+                'label' => $langs->transnoentitiesnoconv("Transmissions"),
+                'url'   => dol_buildpath('/accountancytoolbox/admin/portal_transmissions.php', 1),
+                'icon'  => 'fa-exchange-alt',
+        );
+        $entries['journal'] = array(
+                'label' => $langs->transnoentitiesnoconv("ATBPortalJournalTab"),
+                'url'   => dol_buildpath('/accountancytoolbox/admin/portal_journal.php', 1),
+                'icon'  => 'fa-shield-alt',
+        );
+    }
+
+    return $entries;
 }
 
 /**
@@ -1787,14 +1798,7 @@ function portalAdminLayoutStart($activeSubPage, $pageTitle)
 
 	$langs->loadLangs(array("accountancytoolbox@accountancytoolbox", "portal@accountancytoolbox"));
 
-	accountancytoolboxAdminSidebarStart(
-		'accountant',
-		$activeSubPage,
-		$pageTitle,
-		$langs->trans("ATBPortalSidebarTitle"),
-		$langs->trans("ATBPortal"),
-		portalAdminMenuEntries()
-	);
+	accountancytoolboxAdminSidebarStart('accountant', $activeSubPage, $pageTitle, $langs->trans("ATBPortalSetup"), $langs->trans("ATBPortalSetup"), portalAdminMenuEntries());
 }
 
 /**
