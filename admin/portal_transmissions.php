@@ -50,9 +50,9 @@ if (!$res && file_exists("../../../../main.inc.php")) {
 }
 if (!$res) {
 	die("Include of main fails");
-}require_once __DIR__.'/../lib/accountancytoolboxportal.lib.php'; $langs->load('accountancytoolbox@accountancytoolbox'); if(empty($user->rights->accountancytoolbox->portalaudit->read))accessforbidden();
+}require_once __DIR__.'/../lib/accountancytoolbox.lib.php'; $langs->load('accountancytoolbox@accountancytoolbox'); if(empty($user->rights->accountancytoolbox->portalaudit->read))accessforbidden();
 $sql="SELECT t.rowid,t.doc_source,t.fk_document,t.doc_type,t.channel,t.recipient,t.status,t.file_name,t.file_hash,t.batch_uuid,t.datec,a.email,a.cabinet FROM ".$db->prefix()."accountancytoolbox_portal_transmission t LEFT JOIN ".$db->prefix()."accountancytoolbox_portal_account a ON a.rowid=t.fk_account WHERE t.entity=".((int)$conf->entity)." ORDER BY t.rowid DESC LIMIT 1000"; $resql=$db->query($sql);
-llxHeader('',$langs->trans('Transmissions')); $head=portalAdminPrepareHead(); print dol_get_fiche_head($head,'transmissions',$langs->trans('ComptaPortal'),-1,'file-invoice-dollar');
+llxHeader('',$langs->trans('Transmissions')); portalAdminLayoutStart('transmissions', $langs->trans('Transmissions'));
 print '<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('Date').'</td><td>'.$langs->trans('Account').'</td><td>'.$langs->trans('Source').'</td><td>'.$langs->trans('DocumentId').'</td><td>'.$langs->trans('Channel').'</td><td>'.$langs->trans('Recipient').'</td><td>'.$langs->trans('File').'</td><td>'.$langs->trans('Batch').'</td><td>'.$langs->trans('Status').'</td></tr>';
 while($resql&&($o=$db->fetch_object($resql))){print '<tr class="oddeven"><td>'.dol_escape_htmltag($o->datec).'</td><td>'.dol_escape_htmltag($o->cabinet.' / '.$o->email).'</td><td>'.dol_escape_htmltag($o->doc_source).'</td><td>'.((int)$o->fk_document).'</td><td>'.dol_escape_htmltag($o->channel).'</td><td>'.dol_escape_htmltag($o->recipient).'</td><td>'.dol_escape_htmltag($o->file_name).'</td><td><code>'.dol_escape_htmltag($o->batch_uuid).'</code></td><td>'.dol_escape_htmltag($o->status).'</td></tr>';}
-print '</table>'.dol_get_fiche_end(); llxFooter(); $db->close();
+print '</table>'; portalAdminLayoutEnd(); llxFooter(); $db->close();

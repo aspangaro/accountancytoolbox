@@ -58,7 +58,7 @@ if (!$res) {
 	die("Include of main fails");
 }
 
-require_once __DIR__.'/../lib/accountancytoolboxportal.lib.php';
+require_once __DIR__.'/../lib/accountancytoolbox.lib.php';
 require_once __DIR__.'/../class/portalauth.class.php';
 require_once __DIR__.'/../class/portaldocumentservice.class.php';
 require_once __DIR__.'/../class/portalapitoken.class.php';

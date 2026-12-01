@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 require_once DOL_DOCUMENT_ROOT.'/core/lib/files.lib.php';
-require_once __DIR__.'/../lib/accountancytoolboxportal.lib.php';
+require_once __DIR__.'/../lib/accountancytoolbox.lib.php';
 
 /**
  * Read-only service exposing validated customer and supplier invoices.

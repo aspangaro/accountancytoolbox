@@ -50,7 +50,7 @@ if (!$res && file_exists("../../../../main.inc.php")) {
 }
 if (!$res) {
 	die("Include of main fails");
-}require_once __DIR__.'/../lib/accountancytoolboxportal.lib.php';
+}require_once __DIR__.'/../lib/accountancytoolbox.lib.php';
 
 $langs->load('accountancytoolbox@accountancytoolbox');
 if (empty($user->rights->accountancytoolbox->portal->read)) accessforbidden();

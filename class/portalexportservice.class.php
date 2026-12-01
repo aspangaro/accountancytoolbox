@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 require_once DOL_DOCUMENT_ROOT.'/core/class/CMailFile.class.php';
-require_once __DIR__.'/../lib/accountancytoolboxportal.lib.php';
+require_once __DIR__.'/../lib/accountancytoolbox.lib.php';
 require_once __DIR__.'/portaldocumentservice.class.php';
 require_once __DIR__.'/portalaudit.class.php';
 

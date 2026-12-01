@@ -50,7 +50,7 @@ if (!$res && file_exists("../../../../main.inc.php")) {
 }
 if (!$res) {
 	die("Include of main fails");
-}require_once __DIR__.'/../lib/accountancytoolboxportal.lib.php'; require_once __DIR__.'/../class/portalaudit.class.php'; $langs->load('accountancytoolbox@accountancytoolbox'); if(empty($user->rights->accountancytoolbox->portal->write))accessforbidden();
+}require_once __DIR__.'/../lib/accountancytoolbox.lib.php'; require_once __DIR__.'/../class/portalaudit.class.php'; $langs->load('accountancytoolbox@accountancytoolbox'); if(empty($user->rights->accountancytoolbox->portal->write))accessforbidden();
 // Activer/desactiver et supprimer sont des ECRITURES : POST obligatoire et jeton verifie ici
 // (le controle du coeur peut etre desactive par MAIN_SECURITY_CSRF_WITH_TOKEN=0).
 if(GETPOST('action','aZ09')==='toggle'&&GETPOSTINT('id')){ portalRequirePostToken(); $id=GETPOSTINT('id'); $status=GETPOSTINT('status')?1:0; $db->query("UPDATE ".$db->prefix()."accountancytoolbox_portal_account SET status=".$status.", tms='".$db->idate(dol_now())."' WHERE rowid=".$id." AND entity=".((int)$conf->entity)); setEventMessages($langs->trans('SetupSaved'),null,'mesgs'); }
@@ -76,7 +76,7 @@ if(GETPOST('action','aZ09')==='permissions'&&$_SERVER['REQUEST_METHOD']==='POST'
 	setEventMessages($langs->trans('SetupSaved'),null,'mesgs');
 }
 $sql="SELECT rowid,email,firstname,lastname,cabinet,lang,status,permissions,datec,last_login,locked_until FROM ".$db->prefix()."accountancytoolbox_portal_account WHERE entity=".((int)$conf->entity)." ORDER BY cabinet,email"; $resql=$db->query($sql);
-llxHeader('',$langs->trans('PortalAccounts')); $head=portalAdminPrepareHead(); print dol_get_fiche_head($head,'accounts',$langs->trans('ComptaPortal'),-1,'file-invoice-dollar');
+llxHeader('',$langs->trans('PortalAccounts')); portalAdminLayoutStart('accounts', $langs->trans('PortalAccounts'));
 print '<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('Account').'</td><td>'.$langs->trans('Cabinet').'</td><td>'.$langs->trans('Language').'</td><td>'.$langs->trans('Permissions').'</td><td>'.$langs->trans('LastLogin').'</td><td>'.$langs->trans('Status').'</td><td>'.$langs->trans('Action').'</td></tr>';
 while($resql&&($o=$db->fetch_object($resql))){print '<tr class="oddeven"><td>'.dol_escape_htmltag(trim($o->firstname.' '.$o->lastname)).'<br><span class="opacitymedium">'.dol_escape_htmltag($o->email).'</span></td><td>'.dol_escape_htmltag($o->cabinet).'</td><td>'.dol_escape_htmltag($o->lang).'</td><td>';
 	// Permissions modifiables : indispensable pour accorder « notes de frais » à un cabinet déjà créé.
@@ -96,4 +96,4 @@ while($resql&&($o=$db->fetch_object($resql))){print '<tr class="oddeven"><td>'.d
 	print '<form method="post" action="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'" style="display:inline" onsubmit="return confirm(\''.dol_escape_js($langs->trans('ComptaportalConfirmDeleteAccount')).'\')"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="'.((int)$o->rowid).'">';
 	print '<button type="submit" class="button small">'.img_picto($langs->trans('Delete'),'delete').'</button></form>';
 	print '</td></tr>';}
-print '</table>'.dol_get_fiche_end(); llxFooter(); $db->close();
+print '</table>'; portalAdminLayoutEnd(); llxFooter(); $db->close();

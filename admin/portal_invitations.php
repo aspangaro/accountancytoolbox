@@ -51,7 +51,7 @@ if (!$res && file_exists("../../../../main.inc.php")) {
 if (!$res) {
 	die("Include of main fails");
 }require_once DOL_DOCUMENT_ROOT.'/core/class/CMailFile.class.php';
-require_once __DIR__.'/../lib/accountancytoolboxportal.lib.php';
+require_once __DIR__.'/../lib/accountancytoolbox.lib.php';
 require_once __DIR__.'/../class/portalauth.class.php';
 $langs->load('accountancytoolbox@accountancytoolbox');
 if (empty($user->rights->accountancytoolbox->portal->write)) accessforbidden();
@@ -102,7 +102,7 @@ if (GETPOST('action','aZ09')==='delete' && GETPOSTINT('id')) {
 $sql = "SELECT rowid,email,firstname,lastname,cabinet,permissions,lang,status,datec,expires_at,used_at FROM ".$db->prefix()."accountancytoolbox_portal_invitation WHERE entity=".((int)$conf->entity)." ORDER BY rowid DESC LIMIT 200";
 $resql = $db->query($sql);
 llxHeader('', $langs->trans('Invitations'));
-$head=portalAdminPrepareHead(); print dol_get_fiche_head($head,'invitations',$langs->trans('ComptaPortal'),-1,'file-invoice-dollar');
+portalAdminLayoutStart('invitations', $langs->trans('Invitations'));
 if ($generatedUrl) print '<div class="info"><b>'.$langs->trans('CopyInvitationUrl').'</b><br><input class="centpercent" readonly value="'.dol_escape_htmltag($generatedUrl).'"></div><br>';
 print '<form method="post"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="create"><table class="border centpercent">';
 print '<tr><td>'.$langs->trans('Email').'</td><td><input class="minwidth300" type="email" name="email" required></td><td>'.$langs->trans('Cabinet').'</td><td><input name="cabinet" required></td></tr>';
@@ -121,4 +121,4 @@ while($resql && ($obj=$db->fetch_object($resql))) { $status=(int)$obj->status===
 	print '<form method="post" action="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'" style="display:inline" onsubmit="return confirm(\''.dol_escape_js($langs->trans('ComptaportalConfirmDeleteInvitation')).'\')"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="'.((int)$obj->rowid).'">';
 	print '<button type="submit" class="button small">'.img_picto($langs->trans('Delete'),'delete').'</button></form>';
 	print '</td></tr>'; }
-print '</table>'.dol_get_fiche_end(); llxFooter(); $db->close();
+print '</table>'; portalAdminLayoutEnd(); llxFooter(); $db->close();

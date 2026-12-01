@@ -50,7 +50,7 @@ if (!$res) {
 	die("Include of main fails");
 }
 
-require_once __DIR__.'/../lib/accountancytoolboxportal.lib.php';
+require_once __DIR__.'/../lib/accountancytoolbox.lib.php';
 
 $langs->loadLangs(array('accountancytoolbox@accountancytoolbox', 'admin'));
 
@@ -139,14 +139,13 @@ if ($tableExists) {
  */
 llxHeader('', $langs->trans('ComptaPortalJournalTab'));
 
-$head = portalAdminPrepareHead();
-print dol_get_fiche_head($head, 'journal', $langs->trans('ComptaPortal'), -1, 'shield');
+portalAdminLayoutStart('journal', $langs->trans('ComptaPortalJournalTab'));
 
 print '<span class="opacitymedium">'.$langs->trans('ComptaPortalJournalDesc').'</span><br><br>';
 
 if (!$tableExists) {
 	print info_admin($langs->trans('ComptaPortalJournalNoTable'));
-	print dol_get_fiche_end();
+	portalAdminLayoutEnd();
 	llxFooter();
 	$db->close();
 	return;
@@ -238,7 +237,7 @@ foreach ($rows as $o) {
 print '</table></div>';
 print '</div>'; // .cp-ui
 
-print dol_get_fiche_end();
+portalAdminLayoutEnd();
 
 llxFooter();
 $db->close();

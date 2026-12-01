@@ -338,3 +338,27 @@ ComptaportalCopied=Copied
 ComptaportalTokenReadyToUse=To be entered in your accounting software:
 ComptaportalTokenPrefixHelp=The full token is shown only once, at creation: it is not stored in clear text. The prefix above only helps recognise a token in order to revoke it. Lost token: create a new one and revoke the old one.
 ComptaportalExpenseModuleOff=The Dolibarr "Expense reports" module is not enabled on this instance: the source does not appear in the portal and this setting has no effect. Enable it in Home > Setup > Modules to use it.
+
+# Admin: accounting firm & portal
+Module432623Name=AccountancyToolbox
+AccountancyToolboxSetup=AccountancyToolbox setup
+AccountantFirm=Accounting firm
+AccountingProvider=Accounting provider
+AccountantWhoIsInCharge=Who is in charge of this item?
+AccountantFileNumber=Accountant file number
+FiscaliteLiasseTab=Tax & tax return
+TaxfrSidebarTitle=Tax & tax return
+TaxfrMenuGeneralLiasse=Tax return
+TaxfrMenuReintegrations=Reintegrations
+ATB_AuditSidebarTitle=Audit
+ATB_AuditAdminTab=Audit
+ATB_AuditMenuSituation=Situation
+TaxDeadlineLabelVATMonthly=Monthly VAT
+TaxDeadlineLabelVATQuarterly=Quarterly VAT
+TaxDeadlineLabelISInstalment=Corporate tax instalment
+TaxDeadlineLabelISBalance=Corporate tax balance
+TaxDeadlineLabelCFEBalance=CFE balance
+TaxDeadlineLabelCVAEInstalment1=CVAE instalment 1
+TaxDeadlineLabelCVAEInstalment2=CVAE instalment 2
+TaxDeadlineLabelCVAEBalance=CVAE balance
+TaxDeadlineLabelDAS2=DAS2

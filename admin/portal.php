@@ -51,7 +51,7 @@ if (!$res && file_exists("../../../../main.inc.php")) {
 if (!$res) {
 	die("Include of main fails");
 }require_once DOL_DOCUMENT_ROOT.'/core/lib/admin.lib.php';
-require_once __DIR__.'/../lib/accountancytoolboxportal.lib.php';
+require_once __DIR__.'/../lib/accountancytoolbox.lib.php';
 $langs->load('accountancytoolbox@accountancytoolbox');
 if (empty($user->rights->accountancytoolbox->portalsetup->write)) accessforbidden();
 
@@ -87,8 +87,7 @@ if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 llxHeader('', $langs->trans('ComptaPortalSetup'));
-$head = portalAdminPrepareHead();
-print dol_get_fiche_head($head, 'settings', $langs->trans('ComptaPortal'), -1, 'file-invoice-dollar');
+portalAdminLayoutStart('settings', $langs->trans('ComptaPortalSetup'));
 
 // Étapes à suivre pour transmettre les documents au comptable.
 print '<div class="info">';
@@ -165,6 +164,6 @@ $doleditor->Create();
 
 print '<div class="center" style="margin-top:14px"><button class="button button-save" type="submit">'.$langs->trans('Save').'</button></div></form>';
 print '<br><div class="info">'.$langs->trans('PortalUrl').': <a target="_blank" rel="noopener" href="'.portalPublicBaseUrl().'/index.php">'.dol_escape_htmltag(portalPublicBaseUrl().'/index.php').'</a></div>';
-print dol_get_fiche_end();
+portalAdminLayoutEnd();
 llxFooter();
 $db->close();
