@@ -1,4 +1,1329 @@
-# AccountancyToolbox - fr_FR
+# Copyright (C) 2023-2026   Alexandre Spangaro      <alexandre@inovea-conseil.com>
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see .
+
+#
+# Generic
+#
+
+Module432623Name = DoliComptaPlus
+Module432623Desc = Comptabilité française très avancée pour Dolibarr
+
+#
+# Admin page
+#
+AccountancyToolboxSetup = Configuration du module Comptabilité - boîte à outils
+Settings = Configuration
+AccountancyToolboxSetupPage = Page de configuration du module AccountancyToolbox
+FiscalParameters=Paramètres fiscaux
+ATB_AuditAdminTab=Audit
+ATB_CustomerAuditTitle=Audit des factures clients
+
+AccountancyToolboxDuplicateBoxTitle=Doublons d'écritures comptables
+AccountancyToolboxNoDuplicate=Aucun doublon détecté
+AccountancyToolboxDuplicateCount=%s groupe(s) de doublons potentiels
+AccountancyToolboxDuplicateLabelPartial=Libellé (référence)
+AccountancyToolboxDuplicateTestOnFieldsName=Doublons
+AccountancyToolboxDuplicateTestOnFieldsDesc=Tester les écritures comptables en doublons sur les champs sélectionnés
+AccountancyToolboxDuplicateLabelRegexName=Regex de référence du libellé
+AccountancyToolboxDuplicateLabelRegexDesc=Expression (sans délimiteurs) extrayant la référence d'origine du libellé. Vide = libellé complet
+AccountancyToolboxDuplicateRegexInvalid=Expression régulière invalide
+AccountancyToolboxDuplicates=Doublons
+
+AccountantFirm=Cabinet comptable
+AccountantWhoIsInCharge=Qui est en charge de ce point ?
+AccountantColCompany=Entreprise
+AccountantColDueDate=Date de rendu
+AccountantDayOfMonthPrefix=Le
+AccountantDayOfMonthSuffix=de chaque mois
+AccountantDaysBefore=jours avant l'échéance légale
+AccountantDueDateHelp=Quand le cabinet est en charge, la date affichée dans les échéances devient la date de rendu au cabinet. Pour la TVA, c'est un jour fixe du mois. Pour les autres missions, c'est un nombre de jours avant l'échéance légale.
+AccountantFirmManaged=Échéance fiscale gérée par le cabinet
+
+FailCheckCronTaskForAccountancyToolbox=Erreur lors de la vérification de la tâche planifiée %s.
+CheckCronNoTaskActivatedForAccountancyToolbox=La tâche planifiée %s n'est pas activée ou n'existe pas.
+CheckCronTaskIsActiveForAccountancyToolbox=La tâche planifiée %s est bien en place et active.
+
+FiscaliteLiasseTab=Fiscalité & Liasse
+TaxfrSidebarTitle=Fiscalité France
+TaxfrMenuGeneralLiasse=Régime & Liasse fiscale
+TaxfrMenuReintegrations=Réintégrations & Résultat N-1
+
+TaxfrPageHelpIntro=Paramétrez ici l'identité fiscale de l'entreprise, son régime d'imposition et les caractéristiques nécessaires à la future génération de la liasse fiscale. Les paramètres relatifs à la TVA se règlent dans l'onglet « %s ».
+TaxfrDetectedLiasseLabel=Liasse fiscale identifiée
+LiasseSummaryMicro=Régime Micro-entreprise (dispense de liasse fiscale - déclaration complémentaire 2042-C-PRO)
+TvaSetupMenuThresholds=Seuils TVA (Micro-entreprise)
+
+TaxfrSectionFiscalRegime=Régime d'imposition & Liasse fiscale
+FiscalCategory=Catégorie d'imposition
+FiscalCategoryHelp=Nature fiscale des bénéfices déterminant le millésime et le formulaire de liasse (2031, 2035, 2065, 2072).
+FiscalCategoryBIC=BIC - Bénéfices Industriels et Commerciaux
+FiscalCategoryBNC=BNC - Bénéfices Non Commerciaux (professions libérales)
+FiscalCategoryBA=BA - Bénéfices Agricoles
+FiscalCategoryRF=RF - Revenus Fonciers (SCI à l'IR)
+
+FiscalRegime=Régime réel / Format de liasse
+FiscalRegimeHelp=Détermine la grille des tableaux comptables et fiscaux à produire (2050-2059 vs 2033).
+FiscalRegimeRN=Réel Normal (liasse complète 2050 à 2059-G)
+FiscalRegimeRSI=Réel Simplifié d'Imposition (liasse simplifiée 2033-A à 2033-G)
+FiscalRegimeDC=Déclaration Contrôlée (BNC - liasse 2035-A et B)
+FiscalRegimeMicro=Micro-entreprise (Micro-BIC / Micro-BNC / Micro-BA)
+
+AccountingBasis=Mode de comptabilisation
+AccountingBasisHelp=Engagement (créances/dettes, obligatoire IS et BIC) ou trésorerie (encaissements/décaissements, option BNC).
+AccountingBasisEngagement=Comptabilité d'engagement (créances acquises / dettes certaines)
+AccountingBasisTresorerie=Comptabilité de trésorerie (encaissements / décaissements)
+
+IsReducedRateEligible=Éligible au taux réduit d'IS (15 %)
+IsReducedRateEligibleHelp=PME dont le CA HT est inférieur à 10 M€, au capital entièrement libéré et détenu à au moins 75 % par des personnes physiques (art. 219 I-b CGI).
+
+TaxfrSectionCompanyIdentity=Identification juridique & En-tête de liasse
+TaxfrSyncWithCompanyHelp=Ces informations sont synchronisées directement avec la fiche société Dolibarr (%s).
+TaxfrJuridicalStatusHelp=Forme juridique de la société (SARL, SAS, EURL, SASU, EI, SCI...) reportée sur la page de garde de la liasse.
+TaxfrSirenHelp=Numéro SIREN à 9 chiffres (identifiant principal EDI-TDFC).
+TaxfrSiretHelp=Numéro SIRET à 14 chiffres de l'établissement siège.
+TaxfrApeHelp=Code activité principale exercée (NAF / APE sur 5 caractères).
+TaxfrRcsHelp=Ville et numéro d'immatriculation au Registre du Commerce et des Sociétés (ou Répertoire des Métiers).
+TaxfrCapitalHelp=Montant du capital social en euros (reporté au passif du bilan 2051 / 2033-A).
+TaxfrManagersHelp=Nom(s) du ou des représentants légaux / signataires de la liasse fiscale.
+TaxfrSocialObjectHelp=Libellé de l'activité principale exercée tel qu'affiché sur l'en-tête de la déclaration fiscale.
+FiscalOgaLabel=Organisme de gestion agréé (OGA / CGA)
+FiscalOgaHelp=Nom et numéro d'adhérent éventuel (entreprises soumises à l'IR en BIC / BNC / BA).
+FiscalOgaNumberPlaceholder=N° adhérent
+
+TaxfrSectionFiscalYearAndTaxes=Exercice comptable & Obligations déclaratives (hors TVA)
+TaxfrFiscalMonthStartHelp=Premier mois de l'exercice comptable (synchronisé avec la configuration Société).
+TaxfrFiscalEndMonthHelp=Mois de clôture de l'exercice (1 à 12, ex. 12 pour décembre).
+TaxfrFiscalEndDayHelp=Jour de clôture de l'exercice (1 à 31, ex. 31).
+FiscalYearDurationMonths=Durée de l'exercice (mois)
+FiscalYearDurationMonthsHelp=12 mois en rythme normal ; à adapter en cas de premier exercice ou de changement de date de clôture.
+FirstClosedFiscalYear=Premier exercice clos
+FirstClosedFiscalYearHelp=Coche la mention « Premier exercice clos » sur l'en-tête de la liasse fiscale.
+
+LastUpdate=Dernière mise à jour
+CABiensN1=Régime simplifié - CA biens / restauration / hébergement (N-1)
+CABiensTolerance=Régime simplifié - CA biens / hébergement (tolérance année en cours)
+CAServicesN1=Régime simplifié - CA prestations de services (N-1)
+CAServicesTolerance=Régime simplifié - CA prestations de services (tolérance année en cours)
+TVAExigibleMax=Régime simplifié - Plafond annuel de TVA exigible
+CAUniqueN1=CA unique toutes activités (N-1) - réforme 2027
+CAUniqueTolerance=CA unique toutes activités (tolérance année en cours) - réforme 2027
+
+# Index
+AccountancyToolboxArea = Espace DoliCompta+
+AccountancyToolboxConfigTodoTitle = Configuration à faire
+AccountancyToolboxTodoTitle = À traiter
+CustomersWithoutAuxAccount = Clients sans compte auxiliaire
+SuppliersWithoutAuxAccount = Fournisseurs sans compte auxiliaire
+PendingCustomerInvoiceBindings = Liaisons factures clients
+PendingSupplierInvoiceBindings = Liaisons factures fournisseurs
+PendingExpenseReportBindings = Liaisons notes de frais
+AccountancyToolboxLateBindingTooltip = Éléments en retard (pièces antérieures au %s - échéance TVA : %s)
+ExpenseFeeTypesWithoutAccount=Types de frais sans compte comptable
+
+#
+# Audit
+#
+ATB_AuditSectionBadge=Audit comptable
+AccountancyToolboxAuditTitle=Audit de conformité comptable
+AuditTabChart=Plan comptable
+AuditTabDefaults=Comptes par défaut
+AuditTabSituation=Situation & Grand Livre
+AuditStatusConforme=Conforme
+AuditTileChartTitle=Conformité du plan comptable
+AuditTileDefaultsTitle=Comptes par défaut & transfert
+AuditTileSituationTitle=Audit situation & Grand Livre
+AuditControlRule=Point de contrôle
+AuditProposeFixButton=Corriger (%s)
+AuditFixesApplied=%s correction(s) appliquée(s) avec succès.
+AuditDefaultsSaved=%s compte(s) par défaut mis à jour.
+AuditAccountsAdded=%s compte(s) ajouté(s) au plan comptable %s.
+AuditAccountsDeleted=%s compte(s) inutilisé(s) supprimé(s) du plan %s.
+AuditAccountsRelabelled=%s libellé(s) mis à jour dans le plan %s.
+ATB_AuditTitle=Audit de conformité comptable
+ATB_AuditTabChart=Plan comptable
+ATB_AuditTabDefaults=Comptes par défaut
+ATB_AuditTabSituation=Situation & Grand Livre
+ATB_AuditStatusConforme=Conforme
+
+ATB_Chart_PCG=Plan Comptable Général (ANC 2014-03 - 2026)
+ATB_Chart_ASSO=Plan Comptable des Associations (ANC 2018-06)
+ATB_Chart_CSE=Plan Comptable des CSE (ANC 2021-05)
+ATB_Chart_COPRO=Plan Comptable des Copropriétés (Arrêté 2020)
+ATB_Suggested=Suggéré
+ATB_ChartIntro=Compare votre plan comptable Dolibarr avec le référentiel officiel et permet d'ajouter les comptes manquants, de nettoyer les comptes inutilisés ou de créer les sous-comptes par taux de TVA.
+ATB_ReferenceChart=Plan de référence
+ATB_Compare=Comparer
+ATB_Summary=Synthèse du plan comptable
+ATB_Accounts=comptes
+ATB_OfficialText=Texte officiel
+ATB_Chart=Plan comptable actif
+ATB_NoActiveChart=Aucun plan comptable actif n'est sélectionné dans Dolibarr.
+ATB_AccountsPresent=Comptes présents et actifs
+ATB_AccountsMissing=Comptes manquants par rapport au référentiel
+ATB_AccountsInactive=Comptes présents mais désactivés
+ATB_AccountsOutside=Comptes hors référentiel
+ATB_OutsideUsed=(dont %s utilisé(s))
+ATB_RelabelTitle=Libellés différents du référentiel officiel
+ATB_SeeList=Voir la liste
+
+ATB_KeyAccounts=Comptes clés indispensables
+ATB_KeySuppliers=Fournisseurs
+ATB_KeyCustomers=Clients
+ATB_KeyVatDeductible=TVA déductible sur biens et services
+ATB_KeyVatCollected=TVA collectée
+ATB_KeyBank=Banque
+ATB_KeyServicesSold=Prestations de services
+ATB_KeyGoodsSold=Ventes de marchandises
+ATB_Missing=Manquant
+
+ATB_CompleteChart=Compléter le plan comptable
+ATB_CompleteChartButton=Ajouter les %s comptes manquants
+ATB_ConfirmComplete=Voulez-vous ajouter les %s comptes manquants du référentiel « %s » dans le plan actif %s ? Les comptes existants ne seront pas modifiés.
+ATB_AccountsAdded=%s compte(s) ajouté(s) au plan comptable %s.
+
+ATB_InstallChart=Installer le plan de référence
+ATB_InstallChartButton=Créer le plan %s dans Dolibarr
+ATB_ConfirmInstall=Voulez-vous créer le plan « %s » (%s comptes) dans la liste des plans comptables de Dolibarr ?
+ATB_ChartInstalled=Plan comptable %s installé dans Dolibarr.
+
+ATB_DeleteUnused=Supprimer les comptes inutilisés
+ATB_DeleteUnusedButton=Supprimer les %s comptes hors référentiel inutilisés
+ATB_ConfirmDeleteUnused=Voulez-vous supprimer définitivement les %s comptes hors référentiel suivants du plan %s : %s ? (%s compte(s) hors référentiel utilisé(s) seront conservés.)
+ATB_AccountsDeleted=%s compte(s) inutilisé(s) supprimé(s) du plan %s.
+ATB_UsageCheckFailed=Vérification d'utilisation incomplète (%s) : suppression bloquée par sécurité.
+
+ATB_ChartAdvice=Points complémentaires à vérifier :
+ATB_AdviceDefaults=Vérifier les comptes par défaut
+ATB_AdviceVat=Vérifier les comptes comptables dans le dictionnaire des taux de TVA
+ATB_AdviceLength=Vérifier la longueur des comptes généraux
+ATB_AdviceRun=Lancer l'audit complet de la situation et du Grand Livre
+
+ATB_VatSubTitle=Sous-comptes par taux de TVA et autoliquidation
+ATB_VatSubIntro=Crée automatiquement les subdivisions de comptes de ventes et d'achats par taux de TVA (ex. 70620 pour 20 %) ainsi que les comptes d'autoliquidation intracommunautaire.
+ATB_IntraShort=Intracom.
+ATB_IntraLabel=Intracommunautaire
+ATB_VatSubLabel=TVA %s
+ATB_VatSubExists=Sous-compte déjà présent
+ATB_VatSubConflict=Conflit : le numéro %s est déjà une subdivision du compte %s
+ATB_RcTitle=Autoliquidation TVA intracommunautaire
+ATB_RcCredit=TVA due intracommunautaire (crédit)
+ATB_RcDebit=TVA déductible intracommunautaire (débit)
+ATB_VatSubButton=Créer les sous-comptes sélectionnés
+ATB_ConfirmVatSub=Voulez-vous créer %s sous-compte(s) pour les bases %s dans le plan %s ?
+ATB_VatSubCreated=%s sous-compte(s) créé(s) dans le plan %s.
+ATB_VatSubConflictTitle=Conflit de numérotation détecté pour %s (%s sous-compte(s))
+ATB_VatSubConflictWhy=Le plan comptable contient déjà des subdivisions sous %s qui entrent en collision avec les suffixes de TVA.
+ATB_VatSubConflictDefault=Ce compte est utilisé dans les comptes par défaut :
+ATB_VatSubConflictUsed=Vous pouvez adapter les comptes par défaut dans :
+ATB_VatSubConflictKeep=Les sous-comptes en conflit ne seront pas créés automatiquement.
+ATB_VatRatesIgnored=Taux actifs sans suffixe standard ignorés : %s
+ATB_VatSubAdvice=Une fois créés, pensez à affecter ces sous-comptes sur vos fiches produits ou vos comptes par défaut.
+
+ATB_RelabelIntro=Comptes dont le libellé actuel diffère du libellé officiel « %s ». Seul le libellé est modifié, les numéros et ventilations restent inchangés.
+ATB_CurrentLabel=Libellé actuel
+ATB_OfficialLabel=Libellé officiel
+ATB_Difference=Écart
+ATB_DiffForm=Forme (casse/accents)
+ATB_DiffMeaning=Libellé différent
+ATB_SelectAll=Tout cocher
+ATB_SelectNone=Tout décocher
+ATB_RelabelButton=Mettre à jour les libellés sélectionnés
+ATB_ConfirmRelabel=Voulez-vous remplacer le libellé de %s compte(s) du plan %s par le libellé officiel « %s » ?
+ATB_AccountsRelabelled=%s libellé(s) mis à jour dans le plan %s.
+
+ATB_OutsideFix=Les comptes utilisés en comptabilité ou paramétrage sont conservés ; seuls les comptes inutilisés peuvent être supprimés.
+ATB_InactiveFix=Ces comptes existent dans le référentiel officiel mais sont désactivés dans votre plan Dolibarr.
+ATB_Uses=Utilisations
+ATB_Unused=Inutilisé
+ATB_UseBindingCustomer=Ventilation factures clients
+ATB_UseBindingSupplier=Ventilation factures fournisseurs
+ATB_UseBindingExpense=Ventilation notes de frais
+ATB_UseBindingIntervention=Ventilation interventions
+ATB_UseChild=Comptes enfants dans le plan
+ATB_UseLedger=Écritures du Grand Livre
+ATB_UseThirdparty=Fiches tiers
+ATB_UseProduct=Fiches produits
+ATB_UseUser=Fiches utilisateurs
+ATB_UseVat=Dictionnaire TVA
+ATB_UseDictionary=Dictionnaires comptables
+ATB_UseBank=Comptes bancaires
+ATB_UseVarious=Paiements divers
+ATB_UseLoan=Emprunts
+ATB_UseAsset=Immobilisations
+ATB_UseSetting=Paramétrage (constantes)
+
+ATB_DefaultsIntro=Contrôle les comptes comptables par défaut et les options de transfert de Dolibarr par rapport aux règles du plan comptable français.
+ATB_DefaultsNoChart=Aucun plan comptable actif n'est sélectionné dans Dolibarr : activez d'abord un plan comptable avant d'appliquer les comptes par défaut.
+ATB_DefaultsConfirm=Voulez-vous enregistrer les %s paramètres comptables suivants ?
+ATB_DefaultsApply=Appliquer les comptes sélectionnés
+ATB_DefaultsSaved=%s paramètre(s) comptable(s) mis à jour avec succès.
+ATB_DefaultsAdvice=Vous pouvez également consulter ou ajuster manuellement ces paramètres depuis la configuration native :
+
+ATB_DefCurrent=Compte actuel
+ATB_DefExpected=Compte attendu
+ATB_DefWhy=Règle / Justification
+ATB_DefEmpty=Non défini
+ATB_DefToCreate=Créer dans le plan
+ATB_DefOptions=Options de transfert en comptabilité
+
+ATB_DefStatus_expected=Conforme
+ATB_DefStatus_acceptable=Acceptable
+ATB_DefStatus_wrong=À corriger
+ATB_DefStatus_missing=Non renseigné
+ATB_DefStatus_notinchart=Absent du plan
+
+ATB_DefAcceptableNote=Autre compte autorisé par le plan comptable (non coché par défaut, vous pouvez le basculer vers le compte standard si souhaité).
+ATB_DefNotInChartNote=Ce compte n'existe pas dans le plan comptable actif et bloquera la ventilation ou la journalisation.
+
+ATB_DefWhyCustomer=Compte collectif client standard (411).
+ATB_DefWhySupplier=Compte collectif fournisseur standard (401).
+ATB_DefWhySalaries=Compte de rémunérations dues au personnel (421).
+ATB_DefWhyExpenseReport=Compte de remboursement des notes de frais (421 ou 425/455/467 selon la pratique).
+ATB_DefWhyProductSold=Compte principal de ventes de marchandises (707).
+ATB_DefWhyServiceSold=Compte principal de prestations de services (706).
+ATB_DefWhyIntraSold=Compte distinct requis pour isoler les livraisons/prestations intracommunautaires (déclaration DES/DEB et TVA).
+ATB_DefWhyExport=Compte des ventes à l'exportation hors UE (aligné sur le compte national par défaut).
+ATB_DefWhyProductBuy=Compte principal d'achats de marchandises (607).
+ATB_DefWhyServiceBuy=Compte principal d'achats d'études et prestations de services (604).
+ATB_DefWhyIntraBuy=Compte distinct requis pour isoler les acquisitions intracommunautaires et leur autoliquidation.
+ATB_DefWhyImport=Compte des achats à l'importation hors UE (aligné sur le compte national par défaut).
+ATB_DefWhyVatSold=Compte de TVA collectée (44571).
+ATB_DefWhyVatBuy=Compte de TVA déductible sur autres biens et services (44566).
+ATB_DefWhyVatPay=Compte de TVA à décaisser (44551).
+ATB_DefWhyRcCredit=Compte de TVA due intracommunautaire au crédit lors de l'autoliquidation (4452).
+ATB_DefWhyRcDebit=Compte de TVA déductible intracommunautaire au débit lors de l'autoliquidation (445662).
+ATB_DefWhyTransfer=Compte de virements internes entre journaux de trésorerie (58).
+ATB_DefWhyRetainedWarranty=Compte de retenues de garantie sur clients (4117).
+ATB_DefWhyDonationAsso=Compte de dons manuels et libéralités pour une association (7541).
+ATB_DefWhyDonation=Compte de libéralités reçues / produits divers de gestion courante (7582).
+ATB_DefWhyMemberAsso=Compte de cotisations des adhérents pour une association (756).
+ATB_DefWhyMember=Compte de produits des activités annexes / cotisations (708).
+ATB_DefWhyLoanCapital=Compte d'emprunts auprès des établissements de crédit (164).
+ATB_DefWhyLoanInterest=Compte d'intérêts des emprunts et dettes (6611).
+ATB_DefWhyLoanInsurance=Compte de primes d'assurance sur emprunt (616).
+ATB_DefWhySuspense=Compte d'attente utilisé en cas de ligne non ventilée ou d'écart temporaire (471).
+ATB_DefWhyCustomerDeposit=Compte d'avances et acomptes reçus sur commandes clients (4191).
+ATB_DefWhySupplierDeposit=Compte d'avances et acomptes versés sur commandes fournisseurs (4091).
+ATB_DefWhyLabelOperation=Le nom du tiers suffit dans le libellé d'écriture, le numéro de pièce et le libellé du compte étant déjà enregistrés dans le Grand Livre.
+
+# Titres, onglets et synthèse
+ATB_AuditTitle=Audit de conformité comptable
+ATB_AuditTabChart=Plan comptable
+ATB_AuditTabDefaults=Comptes par défaut
+ATB_AuditTabSituation=Situation & Grand Livre
+ATB_AuditStatusConforme=Conforme
+ATB_AuditTileChartTitle=Conformité du plan comptable
+ATB_AuditTileDefaultsTitle=Comptes par défaut & transfert
+ATB_AuditTileSituationTitle=Audit situation & Grand Livre
+
+# Contexte, export et sections
+ATB_AuditContext=Périmètre audité
+ATB_Chart=Plan comptable actif
+ATB_LedgerStats=%s ligne(s) sur %s pièce(s) - Débit : %s | Crédit : %s
+ATB_DownloadCsv=Exporter l'audit en CSV
+ATB_Section=Domaine
+ATB_ControlRule=Point de contrôle
+ATB_SectionSettings=Configuration
+ATB_SectionThirdparties=Tiers & Produits
+ATB_SectionBinding=Ventilations
+ATB_SectionBank=Banques
+ATB_SectionLedger=Grand Livre
+
+# Libellés d'échantillons (Banque, TVA, Comptes clés)
+ATB_Sales=Ventes
+ATB_Purchases=Achats
+ATB_K_NoAccount=Aucun compte comptable affecté
+ATB_K_AccountNotInChart=Compte absent du plan comptable actif
+ATB_K_NoJournal=Aucun journal comptable associé
+ATB_K_CustomerPayments=Règlements clients
+ATB_K_SupplierPayments=Règlements fournisseurs
+ATB_KeySuppliers=Fournisseurs
+ATB_KeyCustomers=Clients
+ATB_KeyVatDeductible=TVA déductible sur biens et services
+ATB_KeyVatCollected=TVA collectée
+ATB_KeyBank=Banque
+ATB_KeyServicesSold=Prestations de services
+ATB_KeyGoodsSold=Ventes de marchandises
+
+# Panneau et messages de correction (AuditFixes)
+ATB_ProposeFixButton=Corriger (%s)
+ATB_FixPanelTitle=Propositions de correction : %s
+ATB_FixProposedChange=Modification proposée
+ATB_FixReady=Prêt à appliquer
+ATB_FixApplySelected=Appliquer les corrections sélectionnées
+ATB_FixRecalculate=Recalculer
+ATB_FixesApplied=%s correction(s) appliquée(s) avec succès.
+ATB_FixRejournalizeNotice=Des écritures issues de documents ont été supprimées pour prise en compte des corrections. Pensez à relancer la journalisation dans le journal concerné
+ATB_OpenJournal=Ouvrir le journal
+
+ATB_FixLocked=Écriture verrouillée (exercice clôturé ou inexistant).
+ATB_FixValidated=Écriture validée : cocher pour dévalider et corriger (administrateur).
+ATB_FixDeleteEntry=Suppression de l'écriture générée pour %s afin de permettre sa re-journalisation.
+ATB_FixRebindLine=Ligne %s (%s, TVA %s, %s HT)
+ATB_FixRebindNoTarget=Aucun sous-compte correspondant à %s ni compte parent actif trouvé.
+ATB_FixRebindParent=repli sur compte parent pour %s
+ATB_FixRebindProduct=Produit %s : pense-bête à mettre à jour manuellement (compte actuel %s).
+ATB_FixSplitJournal=Isolation de %s ligne(s) du journal %s sous un nouveau numéro de pièce.
+ATB_FixMoveJournal=Rattachement de %s ligne(s) du journal %s vers le journal %s.
+ATB_FixMultiJournalFirst=Corrigez d'abord l'éclatement multi-journaux sur cette pièce.
+ATB_FixNoAccount=Compte %s introuvable dans le plan comptable actif.
+ATB_FixBalanceLine=Ajout d'une ligne d'équilibrage sur %s de %s au %s.
+ATB_FixBalanceLabel=Équilibrage automatique (audit comptable)
+ATB_FixCreateFiscalYear=Création préalable de l'exercice ouvert %s (%s au %s).
+ATB_FixManualEntry=Écriture manuelle complexe : correction manuelle recommandée.
+ATB_FixNoBaseAccount=Aucun compte de base (classe 70 ou 6/2) trouvé dans le plan actif.
+ATB_FixVatKeepTotal=Conservation du montant TTC tiers (%s) avec taux TVA %s.
+ATB_FixVatLine=Mise à jour ligne TVA %s : %s → %s.
+ATB_FixBaseLine=Mise à jour ligne HT %s : %s → %s.
+ATB_FixBaseAdd=Ajout ligne HT sur %s de %s au %s.
+ATB_FixChooseThirdparty=Sélectionnez le tiers correspondant pour récupérer son compte auxiliaire.
+ATB_FixThirdpartyNoAux=Le tiers « %s » n'a pas de compte auxiliaire défini sur sa fiche.
+ATB_FixThirdpartyChosen=tiers sélectionné
+ATB_FixThirdpartyGuessed=tiers détecté automatiquement
+ATB_FixAccountToName=Compte à libeller (créé par audit)
+ATB_FixCreateAccount=Création du compte %s (« %s ») dans le plan comptable actif.
+ATB_FixRefLines=Attribution de la référence « %2$s » sur %1$s ligne(s).
+ATB_FixKept=conservé
+ATB_FixAuxLedger=Pensez à reporter les nouveaux comptes auxiliaires sur les écritures existantes si nécessaire.
+
+# Contrôles : Configuration comptable
+ATB_C_CHART_T=Plan comptable actif
+ATB_C_CHART_FIX=Activez un plan comptable à jour dans Comptabilité > Configuration > Plans comptables.
+ATB_C_CHART_KEY_MISSING_T=Comptes clés absents du plan actif
+ATB_C_CHART_KEY_MISSING_FIX=Ajoutez les comptes manquants depuis l'onglet « Plan comptable ».
+ATB_C_ACCOUNT_LENGTH_T=Longueur des comptes généraux
+ATB_C_ACCOUNT_LENGTH_FIX=Paramétrez une longueur d'au moins 6 caractères dans Comptabilité > Configuration.
+ATB_C_LABEL_OPERATION_T=Format des libellés d'écritures transférées
+ATB_C_LABEL_OPERATION_FIX=Sélectionnez « Nom du tiers » dans l'onglet « Comptes par défaut ».
+ATB_C_INTRA_ACCOUNT_T=Comptes intracommunautaires dédiés
+ATB_C_INTRA_ACCOUNT_FIX=Distinguez les comptes intracommunautaires des comptes nationaux dans l'onglet « Comptes par défaut ».
+ATB_C_REVERSE_CHARGE_T=Comptes d'autoliquidation TVA intracommunautaire
+ATB_C_REVERSE_CHARGE_FIX=Renseignez les comptes 4452 et 445662 dans l'onglet « Comptes par défaut ».
+ATB_C_DEFAULT_MISSING_T=Comptes par défaut obligatoires non définis
+ATB_C_DEFAULT_MISSING_FIX=Complétez les comptes manquants dans l'onglet « Comptes par défaut ».
+ATB_C_DEFAULT_NOT_IN_CHART_T=Comptes par défaut absents du plan actif
+ATB_C_DEFAULT_NOT_IN_CHART_FIX=Corrigez ces comptes dans l'onglet « Comptes par défaut ».
+ATB_C_CUSTOMER_ACCOUNT_T=Compte collectif client par défaut
+ATB_C_CUSTOMER_ACCOUNT_FIX=Doit commencer par 411.
+ATB_C_SUPPLIER_ACCOUNT_T=Compte collectif fournisseur par défaut
+ATB_C_SUPPLIER_ACCOUNT_FIX=Doit commencer par 401.
+ATB_C_VAT_SOLD_ACCOUNT_T=Compte de TVA collectée par défaut
+ATB_C_VAT_SOLD_ACCOUNT_FIX=Doit commencer par 4457.
+ATB_C_VAT_BUY_ACCOUNT_T=Compte de TVA déductible par défaut
+ATB_C_VAT_BUY_ACCOUNT_FIX=Doit commencer par 4456.
+ATB_C_SALES_ACCOUNT_CLASS_T=Classe des comptes de ventes par défaut
+ATB_C_SALES_ACCOUNT_CLASS_FIX=Les comptes de ventes doivent appartenir à la classe 70.
+ATB_C_SERVICE_SOLD_706_T=Compte de prestations de services vendues
+ATB_C_SERVICE_SOLD_706_FIX=Privilégiez un compte 706 plutôt que 707 (marchandises).
+ATB_C_PURCHASE_ACCOUNT_CLASS_T=Classe des comptes d'achats par défaut
+ATB_C_PURCHASE_ACCOUNT_CLASS_FIX=Les comptes d'achats doivent appartenir aux classes 60 à 62.
+ATB_C_SERVICE_BUY_607_T=Compte d'achats de prestations de services
+ATB_C_SERVICE_BUY_607_FIX=Privilégiez un compte 604/61/62 plutôt que 607 (marchandises).
+ATB_C_VAT_RATE_ACCOUNT_T=Comptes comptables du dictionnaire des taux de TVA
+ATB_C_VAT_RATE_ACCOUNT_FIX=Vérifiez les comptes de TVA collectée (4457) et déductible (4456) dans le dictionnaire TVA.
+ATB_C_VAT_RATE_OBSOLETE_T=Taux de TVA obsolètes actifs (19,6 % ou 7 %)
+ATB_C_VAT_RATE_OBSOLETE_FIX=Désactivez les anciens taux abrogés dans le dictionnaire des taux de TVA.
+
+# Contrôles : Tiers & Produits
+ATB_T_CUSTOMER_NO_AUX_T=Clients actifs sans compte auxiliaire
+ATB_T_CUSTOMER_NO_AUX_FIX=Renseignez un code comptable client (411...) sur les fiches tiers concernées.
+ATB_T_SUPPLIER_NO_AUX_T=Fournisseurs actifs sans compte auxiliaire
+ATB_T_SUPPLIER_NO_AUX_FIX=Renseignez un code comptable fournisseur (401...) sur les fiches tiers concernées.
+ATB_T_AUX_DUPLICATE_T=Comptes auxiliaires en doublon sur plusieurs tiers
+ATB_T_AUX_DUPLICATE_FIX=Attribuez un code auxiliaire unique à chaque tiers pour éviter la fusion des soldes.
+ATB_T_AUX_PREFIX_T=Préfixe non standard sur comptes auxiliaires tiers
+ATB_T_AUX_PREFIX_FIX=Vérifiez que les auxiliaires clients commencent par 411 et les fournisseurs par 401.
+ATB_T_GENERAL_ACCOUNT_T=Compte collectif spécifique incohérent sur fiche tiers
+ATB_T_GENERAL_ACCOUNT_FIX=Vérifiez le compte général affecté sur la fiche du tiers (41x client, 40x fournisseur).
+ATB_P_SELL_ACCOUNT_T=Produits/services avec compte de vente invalide ou hors plan
+ATB_P_SELL_ACCOUNT_FIX=Affectez un compte actif de classe 70 sur les fiches produits concernées.
+ATB_P_BUY_ACCOUNT_T=Produits/services avec compte d'achat invalide ou hors plan
+ATB_P_BUY_ACCOUNT_FIX=Affectez un compte actif de classe 6 ou 2 sur les fiches produits concernées.
+
+# Contrôles : Ventilations
+ATB_B_CUSTOMER_BAD_CLASS_T=Lignes clients ventilées hors classe 7 / 419
+ATB_B_CUSTOMER_BAD_CLASS_FIX=Corrigez la ventilation des lignes de factures clients concernées.
+ATB_B_SUPPLIER_BAD_CLASS_T=Lignes fournisseurs ventilées hors classe 6 / 2 / 409
+ATB_B_SUPPLIER_BAD_CLASS_FIX=Corrigez la ventilation des lignes de factures fournisseurs concernées.
+ATB_B_NOT_IN_CHART_T=Lignes ventilées sur un compte absent ou désactivé du plan actif
+ATB_B_NOT_IN_CHART_FIX=Re-ventilez ces lignes vers un compte actif du plan comptable courant.
+ATB_B_VAT_SUBACCOUNT_RATE_T=Incohérence entre le taux de TVA de la ligne et le sous-compte ventilé
+ATB_B_VAT_SUBACCOUNT_RATE_FIX=Re-ventilez la ligne sur le sous-compte correspondant à son taux de TVA.
+ATB_B_INTRA_SALE_VAT_T=Vente ventilée en intracommunautaire avec de la TVA facturée
+ATB_B_INTRA_SALE_VAT_FIX=Vérifiez l'exonération de TVA ou le compte de vente utilisé sur la facture.
+ATB_B_INTRA_PURCHASE_NOT_REVERSE_T=Achat ventilé en intracommunautaire sans autoliquidation
+ATB_B_INTRA_PURCHASE_NOT_REVERSE_FIX=Activez l'autoliquidation de TVA sur la facture fournisseur ou corrigez le compte.
+ATB_B_VAT_RATE_OBSOLETE_T=Lignes de factures utilisant un ancien taux de TVA (19,6 % ou 7 %)
+ATB_B_VAT_RATE_OBSOLETE_FIX=Vérifiez le taux de TVA appliqué sur les factures concernées.
+
+# Contrôles : Banques
+ATB_K_ACCOUNT_SETUP_T=Comptes bancaires ouverts sans compte comptable ou sans journal
+ATB_K_ACCOUNT_SETUP_FIX=Complétez le compte comptable (512...) et le journal de trésorerie sur la fiche banque.
+ATB_K_PAYMENT_NO_AUX_T=Règlements tiers enregistrés sans compte auxiliaire sur la fiche tiers
+ATB_K_PAYMENT_NO_AUX_FIX=Renseignez le compte auxiliaire du tiers avant la journalisation bancaire.
+
+# Contrôles : Grand Livre & FEC
+ATB_L_EMPTY_T=Présence d'écritures dans le Grand Livre sur la période
+ATB_L_EMPTY_FIX=Aucune écriture comptable trouvée sur la période sélectionnée.
+ATB_L_MULTI_JOURNAL_T=Pièces comptables réparties sur plusieurs journaux
+ATB_L_MULTI_JOURNAL_FIX=Chaque numéro de pièce doit appartenir à un seul code journal.
+ATB_L_UNBALANCED_T=Pièces comptables déséquilibrées (Débit ≠ Crédit)
+ATB_L_UNBALANCED_FIX=Équilibrez la pièce ou re-journalisez le document d'origine.
+ATB_L_MULTIDATE_T=Pièces comptables comportant plusieurs dates d'écriture
+ATB_L_MULTIDATE_FIX=Uniformisez la date de pièce sur l'ensemble des lignes de l'écriture.
+ATB_L_SALE_DEDUCTIBLE_VAT_T=TVA déductible (4456) utilisée dans une écriture de vente
+ATB_L_SALE_DEDUCTIBLE_VAT_FIX=Remplacez par le compte de TVA collectée (44571).
+ATB_L_PURCHASE_COLLECTED_VAT_T=TVA collectée (4457) utilisée dans une écriture d'achat
+ATB_L_PURCHASE_COLLECTED_VAT_FIX=Remplacez par le compte de TVA déductible (44566).
+ATB_L_VAT_WITHOUT_BASE_T=Écriture de TVA sans compte de base taxable (classe 70 ou 6/2)
+ATB_L_VAT_WITHOUT_BASE_FIX=Ajoutez la ligne de base HT manquante ou re-journalisez la facture.
+ATB_L_VAT_RATE_TOO_HIGH_T=Montant de TVA supérieur au taux maximal attendu par rapport à la base HT
+ATB_L_VAT_RATE_TOO_HIGH_FIX=Recalculez la ventilation HT / TVA selon le taux applicable.
+ATB_L_AUX_MISSING_T=Écritures sur compte collectif 411/401 sans compte auxiliaire
+ATB_L_AUX_MISSING_FIX=Affectez le compte auxiliaire du tiers sur la ligne d'écriture.
+ATB_L_AUX_PREFIX_T=Préfixe non conforme sur compte auxiliaire du Grand Livre
+ATB_L_AUX_PREFIX_FIX=Vérifiez la cohérence entre le compte général (411/401) et le compte auxiliaire.
+ATB_L_AUX_NON_COLLECTIVE_T=Compte auxiliaire renseigné sur un compte non collectif
+ATB_L_AUX_NON_COLLECTIVE_FIX=Retirez le compte auxiliaire sur les comptes hors classe 40-46.
+ATB_L_ACCOUNT_NOT_IN_CHART_T=Écritures imputées sur un compte absent du plan comptable actif
+ATB_L_ACCOUNT_NOT_IN_CHART_FIX=Créez le compte dans le plan actif ou réimputez l'écriture.
+ATB_L_VAT_ACCOUNT_GENERIC_T=Écritures imputées sur un compte racine de TVA générique (445 / 4456 / 4457)
+ATB_L_VAT_ACCOUNT_GENERIC_FIX=Utilisez un sous-compte précis (44566, 44571, etc.).
+ATB_L_SUSPENSE_BALANCE_T=Comptes d'attente (47x) non soldés
+ATB_L_SUSPENSE_BALANCE_FIX=Soldez et réimputez les opérations en attente avant la clôture.
+ATB_L_LABEL_MISSING_T=Lignes d'écriture sans libellé d'opération (mention obligatoire FEC)
+ATB_L_LABEL_MISSING_FIX=Complétez le libellé d'opération sur les écritures concernées.
+ATB_L_REF_MISSING_T=Lignes d'écriture sans référence de pièce (mention obligatoire FEC)
+ATB_L_REF_MISSING_FIX=Renseignez une référence de pièce sur chaque ligne d'écriture.
+ATB_L_NOT_VALIDATED_T=Écritures non validées (brouillard) sur la période
+ATB_L_NOT_VALIDATED_FIX=Validez les écritures avant l'export définitif du FEC.
+ATB_L_DEBIT_AND_CREDIT_T=Lignes portant simultanément un montant au débit et au crédit
+ATB_L_DEBIT_AND_CREDIT_FIX=Scindez la ligne en deux mouvements distincts (un débit et un crédit).
+ATB_L_NEGATIVE_AMOUNT_T=Lignes comportant un montant négatif
+ATB_L_NEGATIVE_AMOUNT_FIX=Comptabilisez en sens inverse avec un montant positif.
+ATB_L_BAD_DATE_T=Lignes avec date d'écriture invalide
+ATB_L_BAD_DATE_FIX=Corrigez la date de pièce.
+ATB_L_NON_CONTIGUOUS_T=Numéros de pièces non contigus dans le Grand Livre
+ATB_L_NON_CONTIGUOUS_FIX=Vérifiez la séquence de numérotation des pièces avant clôture.
+
+# Comptes clés indispensables (AuditChartLibrary::KEY_ACCOUNTS)
+ATB_KeyAcc_Capital=Capital social ou individuel
+ATB_KeyAcc_ResultProfit=Résultat de l'exercice (bénéfice)
+ATB_KeyAcc_ResultLoss=Résultat de l'exercice (perte)
+ATB_KeyAcc_Suppliers=Fournisseurs (compte collectif)
+ATB_KeyAcc_Customers=Clients (compte collectif)
+ATB_KeyAcc_Vat=État - Taxes sur le chiffre d'affaires (TVA)
+ATB_KeyAcc_Suspense=Compte d'attente (imputation provisoire)
+ATB_KeyAcc_Bank=Banques
+ATB_KeyAcc_Cash=Caisse
+ATB_KeyAcc_InternalTransfers=Virements internes
+ATB_KeyAcc_PurchasesGoods=Achats de marchandises
+ATB_KeyAcc_SalesServices=Prestations de services
+ATB_KeyAcc_SalesGoods=Ventes de marchandises
+ATB_AuxMissingSummary=%s tiers actif(s) sans compte auxiliaire renseigné
+ATB_GoToRenumbering=Générer les comptes auxiliaires (Renumérotation)
+
+# Libellés des référentiels de plan comptable (AuditChartLibrary::charts)
+ATB_Chart_PCG=Plan Comptable Général (ANC n° 2014-03 - Système de base)
+ATB_Chart_ASSO=Plan Comptable des Associations & Fondations (ANC n° 2018-06)
+
+# Utilisations des comptes hors référentiel (AuditChartLibrary::checkUsage)
+ATB_Use_Bookkeeping=Grand Livre
+ATB_Use_Products=Produits (vente)
+ATB_Use_ProductsBuy=Produits (achat)
+ATB_Use_Banks=Comptes bancaires
+ATB_Use_Settings=Paramétrage comptable
+
+FixAccountParents=Réaligner les comptes parents
+FixAccountParentsHelp=Rattache chaque compte à son compte parent direct selon la hiérarchie PCG (ex. 120 et 129 sous 12)
+AccountParentsFixedCount=%s compte(s) parent(s) réaligné(s)
+
+ATB_SupplierAuditMenu=Audit fournisseurs
+ATB_SupplierAuditTitle=Audit des factures fournisseurs (Doublons & Avoirs à réclamer)
+
+#
+# Agedbalance
+#
+AgedBalance=Balance âgée clients
+SupplierAgedBalance=Balance âgée fournisseurs
+AgedBalanceSetup=Configuration de la balance âgée
+AgedNotDue=Non échu
+AgedRange=%s-%s j
+AgedOver=> %s j
+AgedOlder=Plus ancien
+AgedDateInvoice=Date de facture
+AgedBucket1Limit=Limite de la tranche 1 (jours)
+AgedBucket2Limit=Limite de la tranche 2 (jours)
+AgedBucket3Limit=Limite de la tranche 3 (jours)
+AgedShowNotDue=Afficher « Non échu »
+AgedShowLast=Afficher la dernière tranche (+ jours)
+AgedReferenceDate=Date de référence
+AgedDisplayMode=Mode d'affichage par défaut
+AgedModeAging=Balance âgée
+AgedModeCalendar=Calendrier
+AgedCalendarPeriod=Période calendaire
+AgedErrorLimits=Les limites doivent être positives et strictement croissantes (tranche 1 < tranche 2 < tranche 3)
+BoxOverdueInvoices=Impayés échus
+BoxCallbackClients=Clients à rappeler en priorité
+OverdueUnpaid=Impayés échus
+OfWhichOverDays=dont %s à plus de %s j
+SeeAgedBalance=Voir la balance âgée
+NoPhone=Pas de téléphone
+NoOverdueInvoice=Aucune facture échue
+AgedSubtotal=Sous-total %s
+AgedColorIntensity=Intensité des couleurs de retard
+AgedColorIntensityHelp=0 % désactive les couleurs. Plus la valeur est haute, plus les retards anciens ressortent.
+AgedTotalOverdue=Total échu
+BoxAgedChart=Balance âgée (graphique)
+ExcludeNotDue=Exclure les non-échus
+
+#
+# Fiscal parameters (admin page taxfr.php)
+#
+Note=Note
+VAT=TVA
+IS=IS
+CompanyTaxType=Type d'imposition société
+CompanyTaxTypeIS=IS (Impôt sur les sociétés)
+CompanyTaxTypeIR=IR (Impôt sur le revenu)
+CompanyTaxTypeHelp=Impacte les acomptes IS
+VatPeriodicity=Périodicité TVA
+VatPeriodicityMonthly=Mensuelle (CA3)
+VatPeriodicityQuarterly=Trimestrielle (CA3)
+VatPeriodicityHelp=Choisir selon régime
+VatDueDay=Jour d'échéance TVA
+VatDueDayHelp=Ex. 24 (EDI) ou 19 (papier)
+VatEdiDeclaration=Déclaration via EDI
+Indicative=Indicatif
+FiscalYearEndMonth=Clôture exercice (mois)
+FiscalYearEndDay=Clôture exercice (jour)
+IncludeCFE=Inclure CFE
+IncludeCFEHelp=Solde au 15/12
+TaxDeadlineNoteVATYearlyAcompte=Acompte dû si TVA N-1 ≥ 1 000 €
+IncludeCVAE=Inclure CVAE
+IncludeCVAEHelp=Acomptes de juin/septembre + solde en mai N+1 (dispositif supprime en 2030)
+IncludeDAS2=Inclure DAS2
+IncludeDAS2Help=Declaration des honoraires, commissions et droits d'auteur verses a des tiers (echeance debut mai N+1)
+TaxDeadlinesTabUpcoming=Échéances fiscales à venir
+TaxDeadlineActionTransmitAccountant=Éléments à transmettre au cabinet
+
+# Cron parameters admin page
+CronParameters=Tâches planifiées
+SectionSales=Ventes
+SectionPurchases=Achats
+SectionExpenses=Notes de frais
+SectionGlobal=Paramètres généraux
+MandatoryAccountingAccounts=Comptes comptables obligatoires
+SalesJournalId=Identifiant du journal des ventes
+SalesRange=Période à traiter (ventes)
+PurchasesJournalId=Identifiant du journal des achats
+PurchasesRange=Période à traiter (achats)
+ExpensesJournalId=Identifiant du journal des notes de frais
+ExpensesRange=Période à traiter (notes de frais)
+DryRunMode=Mode simulation (aucune écriture réelle)
+CronExecUser=Utilisateur d'exécution des tâches cron
+VatCollectedAccount=Compte de TVA collectée
+VatPaidAccount=Compte de TVA payée
+VatDeductibleAccount=Compte de TVA déductible
+EmployeePayableAccount=Compte fournisseur employé (notes de frais)
+ThisYear=Cette année
+ThisQuarter=Ce trimestre
+ThisMonth=Ce mois-ci
+LastMonth=Le mois dernier
+Last7Days=Les 7 derniers jours
+CronParametersDesc=Configurez ici les paramètres utilisés par les tâches planifiées (cron) d'écriture automatique en comptabilité.
+VatSoldAccount=Compte de TVA collectée (ventes)
+VatBuyAccount=Compte de TVA déductible (achats)
+ExpenseReportAccount=Compte fournisseur employé (notes de frais)
+VatAccountsAlreadySetInDefaultAccounts=Les comptes comptables généraux restent également modifiables depuis %s.
+NoJournalFoundForThisNature=Aucun journal trouvé pour ce type
+MoreLinkSetup=Liens supplémentaires de paramétrages
+
+#
+# Deferred admin page
+#
+AccountancyToolboxSetupDeferred=Configuration du module Comptabilité - boîte à outils - Gestion PCA/CCA
+DeferredEnableFeature=Activer la fonctionnalité PCA/CCA
+DeferredPCAAccount=Compte comptable des charges constatées d'avance (PCA)
+DeferredCCAAccount=Compte comptable des produits constatés d'avance (CCA)
+DeferredDefaultJournal=Journal comptable par défaut
+DeferredPostToBookkeeping=Générer les écritures en comptabilité
+
+#
+# Api admin page
+#
+AccountancyToolboxApiTitle=API
+AccountancyToolboxApiDesc=Cet onglet recense les points d'entree de l'API REST fournis par le module AccountancyToolbox et donne des raccourcis vers l'explorateur Swagger natif de Dolibarr pour les tester directement.
+AccountancyToolboxApiSwaggerBlockTitle=Explorateur Swagger Dolibarr
+AccountancyToolboxApiOpenExplorer=Ouvrir l'explorateur
+AccountancyToolboxApiNoKeyWarning=Aucune cle API n'est definie pour votre utilisateur. Generez-en une pour utiliser ce lien.
+AccountancyToolboxApiAdminSetup=Configuration du module API natif
+AccountancyToolboxApiOpenNativeSetup=Ouvrir la configuration API de Dolibarr
+AccountancyToolboxApiEndpointsBlockTitle=Points d'entree exposes par AccountancyToolbox
+AccountancyToolboxApiColResource=Ressource
+AccountancyToolboxApiColMethod=Methode
+AccountancyToolboxApiColRoute=Route
+AccountancyToolboxApiComingSoon=A venir
+AccountancyToolboxApiEndpointsHelp=Pour tester un point d'entree, ouvrez l'explorateur Swagger ci-dessus, authentifiez-vous avec votre cle API (menu utilisateur > onglet API), puis recherchez la ressource correspondante dans la liste.
+AccountancyToolboxApiRoutesCacheCleared=Cache des routes API supprime. Il sera regenere au prochain appel.
+AccountancyToolboxApiEndpointListJournals=Liste paginee des journaux comptables (curseur, filtre JSON, tri)
+AccountancyToolboxApiEndpointGetJournal=Recupere un journal comptable par son identifiant
+AccountancyToolboxApiEndpointCreateJournal=Cree un nouveau journal comptable (code + intitule)
+AccountancyToolboxApiEndpointListLedgerAccounts=Liste paginee des comptes du plan comptable (curseur, filtre par numero ou statut actif)
+AccountancyToolboxApiEndpointGetLedgerAccount=Recupere un compte du plan comptable par son identifiant
+AccountancyToolboxApiEndpointListLedgerEntries=Liste paginee des ecritures comptables groupees par piece (curseur, filtre par journal ou date)
+AccountancyToolboxApiEndpointGetLedgerEntry=Recupere une ecriture comptable (transaction) par son numero de piece
+AccountancyToolboxApiEndpointListLedgerEntryLines=Liste les lignes de debit/credit d'une ecriture comptable
+AccountancyToolboxApiRefreshCache=Cache des routes API
+AccountancyToolboxApiRefreshCacheBtn=Vider le cache des routes
+AccountancyToolboxApiRefreshCacheHelp=A utiliser apres avoir ajoute ou modifie une methode de la classe API AccountancyToolbox
+AccountancyToolboxApiEndpointsSingleClassInfo=Toutes les ressources ci-dessous sont regroupees dans une seule classe API AccountancyToolbox (fichier accountancytoolbox/class/api_accountancytoolbox.class.php).
+AccountancyToolboxApiEndpointListFiscalYears=Liste paginee des exercices comptables (curseur, tri par id ou date de debut)
+AccountancyToolboxApiEndpointGetFiscalYear=Recupere un exercice comptable par son identifiant
+AccountancyToolboxApiEndpointCreateFiscalYear=Cree un nouvel exercice comptable (intitule, date de debut, date de fin)
+AccountancyToolboxApiEndpointGetLedgerEntryLine=Recupere une ligne d'ecriture comptable par son identifiant, avec son lettrage eventuel
+AccountancyToolboxApiEndpointLetterLedgerEntryLines=Lettre ensemble plusieurs lignes d'ecriture comptable (rapprochement)
+AccountancyToolboxApiEndpointUnletterLedgerEntryLines=Retire le lettrage de lignes d'ecriture comptable
+AccountancyToolboxApiWikiDoc=Documentation complete
+AccountancyToolboxApiSeeWikiDoc=Voir la documentation complete
+AccountancyToolboxApiSeeWikiDocFull=La documentation complete de l'API est disponible sur le wiki :
+AccountancyToolboxApiEndpointGetTrialBalance=Recupere la balance comptable (totaux debit/credit par compte) sur une periode donnee
+
+#
+# Relevés bancaires
+#
+ATB_BankStatementsCleanerMenu=Normalisation relevés bancaires
+ATB_BankStatementsCleanerTitle=Normalisation des références de relevés bancaires (AAAAMM)
+ATB_BankStatementsCleanerHelp=Détecte les références de relevés de rapprochement (num_releve) qui ne respectent pas le format standard AAAAMM et reclasse chaque mouvement bancaire dans le relevé mensuel correspondant.
+ATB_TargetMonthSource=Règle de détermination du mois AAAAMM
+ATB_SourceDateValue=Date de valeur du mouvement (recommandé)
+ATB_SourceDateOperation=Date d'opération du mouvement
+ATB_SourceStatementLabelFallbackDate=Déduire depuis l'ancien libellé de relevé (sinon date de valeur)
+ATB_ValidStatementsCount=Relevés déjà conformes (AAAAMM)
+ATB_NonStandardStatementsCount=Relevés hors norme détectés
+ATB_NoNonStandardStatements=Tous les relevés bancaires respectent déjà le format AAAAMM.
+ATB_CurrentStatementRef=Réf. relevé actuelle
+ATB_TransactionsCount=Nb mouvements
+ATB_TargetStatementsPreview=Relevé(s) cible(s) AAAAMM après nettoyage
+ATB_NormalizeSelectedStatements=Normaliser les relevés sélectionnés en AAAAMM
+ATB_BankStatementsCleanedMsg=%s mouvement(s) bancaire(s) reclassé(s) au format AAAAMM.
+ATB_BankStatementsSkippedMsg=%s mouvement(s) ignoré(s) faute de date exploitable.
+
+#
+# Chart of accounts
+#
+NormalBalance=Sens normal
+Mixte=Mixte / Indéfini
+AutoFillNormalBalance=Pré-remplir les sens (PCG FR)
+AutoFillNormalBalanceHelp=Affecte automatiquement Débit ou Crédit selon les règles du Plan Comptable Général français sur les comptes non renseignés
+NormalBalancesAutoFilledCount=%s compte(s) mis à jour avec leur sens normal PCG.
+ClickToSwitchToDebit=Cliquer pour passer en Débit
+ClickToSwitchToCredit=Cliquer pour passer en Crédit
+ClickToSwitchToNeutral=Cliquer pour passer en Mixte / Indéfini
+ErrorSavingNormalBalance=Erreur lors de l'enregistrement du sens normal
+
+#
+# Documentation
+#
+Documentation=Documentation
+DocSummary=Sommaire
+DocIntro=Présentation
+DocIntroText=AccountancyToolbox regroupe des outils de comptabilité et de gestion pour Dolibarr : balance âgée, capital social, échéances fiscales, charges et produits constatés d'avance, renumérotation des tiers, import bancaire, widgets, tâches automatiques, API et portail comptable sécurisé pour le cabinet. Les menus se trouvent dans Comptabilité > AccountancyToolbox. La balance âgée est dans Facturation > Factures clients. Le portail comptable s'administre dans Comptabilité > Portail comptable.
+DocAgedBalance=Balance âgée clients
+DocAgedBalanceText=Affiche les factures clients impayées réparties par ancienneté : non échu, 1-30 j, 31-60 j, 61-90 j et plus de 90 jours.<br>- Date : date de référence du calcul (bouton « Maintenant » pour aujourd'hui).<br>- Tiers : limite l'affichage à un client.<br>- Exclure les non-échus : masque les factures dont l'échéance n'est pas dépassée.<br>- Le titre indique le nombre de factures affichées.<br>- Exports CSV et PDF en haut à droite, qui tiennent compte des filtres.<br>Permission requise : « Lire la balance âgée clients ».
+DocCapital=Capital social
+DocCapitalText=Gère les actionnaires et la répartition du capital. Chaque fiche dispose d'onglets Notes, Documents et Événements.<br>Permissions : lecture, et création / modification.
+DocDeadlines=Échéances fiscales
+DocDeadlinesText=Liste les échéances fiscales à venir et conserve l'historique. Une échéance peut être marquée comme réalisée si vous avez la permission correspondante. Un widget du tableau de bord affiche les prochaines échéances.
+DocDeferred=Charges et produits constatés d'avance
+DocDeferredText=Page de gestion des écritures PCA / CCA. Elle est activable dans l'onglet de configuration dédié.<br>Permissions : lecture et création.
+DocRenumbering=Renumérotation des tiers
+DocRenumberingText=Permet de renuméroter les comptes comptables des tiers, ainsi que les codes clients et fournisseurs, depuis une liste.
+DocVatThresholds=Seuils de TVA
+DocVatThresholdsText=Onglet d'administration pour configurer et suivre les seuils de TVA. Les paramètres fiscaux France se règlent dans l'onglet « Paramètres fiscaux ».
+DocBoxes=Widgets du tableau de bord
+DocBoxesText=Huit widgets disponibles, activés par défaut sur la page Comptabilité :<br>- Écritures déséquilibrées<br>- Échéances fiscales<br>- Doublons<br>- Factures en retard<br>- Clients à relancer<br>- Graphique de la balance âgée<br>- Chiffre d'affaires (comparaison N / N-1, survol mensuel)<br>- Portail comptable (comptes actifs, invitations en attente, transmissions sur 30 jours)
+DocCron=Tâches planifiées
+DocCronText=Deux tâches sont créées à l'activation du module (fréquence : 1 jour) :<br>- Liaison comptable automatique : valide les liaisons des factures clients, fournisseurs et notes de frais.<br>- Écriture automatique en comptabilité : génère les écritures de transfert.<br>Réglages dans l'onglet « Cron » et dans Accueil > Configuration > Tâches planifiées.
+DocApi=API REST
+DocApiText=Expose les journaux comptables via l'API REST de Dolibarr. Activez le module API REST, puis consultez l'onglet « API » pour la clé et l'URL.
+DocPermissions=Permissions
+DocPermissionsText=- Accès aux outils<br>- Accès à la configuration (non-administrateurs)<br>- Lire / créer les écritures PCA / CCA<br>- Échéances fiscales : marquer comme réalisé<br>- Capital : lire / modifier<br>- Balance âgée : lire<br>- Portail comptable : lire<br>- Portail comptable : gérer les invitations et les comptes<br>- Portail comptable : lire les journaux de transmission et de sécurité<br>- Portail comptable : configurer
+
+#
+# Widget
+#
+BoxTitleTaxDeadlines=Prochaines échéances fiscales
+BoxTitleUnbalancedEntries=Dernières écritures en comptabilité non équilibrées
+BoxUnbalancedEntries=Dernières entrées en comptabilité non équilibrées
+NoRecordedUnbalancedEntries=Pas d'écriture comptable non équilibrée en comptabilité
+TaxDeadlinesNoUpcoming=Aucune échéance fiscale à venir.
+TaxDeadlinesSeeAll=Voir toutes les échéances
+BoxCaTitle=Chiffre d'affaires
+CaEnCours=CA exercice en cours
+CaN1MemePeriode=CA N-1 (même période)
+CaN1Complet=CA exercice N-1 complet
+CaObjectif=Objectif annuel
+CaNote=Indicatif. Basé sur les factures clients validées (HT).
+CaObjectifLabel=Objectif annuel de CA HT (0 = désactivé)
+CaLegend12LastMonths=12 derniers mois
+CaLegendOneYearBefore=Un an avant
+
+#
+# Mode_compta
+#
+ModuleCompanyCodeBriza=Renvoie un code comptable suivant l'id unique du tiers. Le code est composé d'un préfixe définissable en première position suivi du nombre de caractères défini du code tiers.
+ModuleCompanyCodeCustomerBriza=%s suivi de l'id unique du client tronqué selon le nombre de caractères : %s pour le code comptable client.
+ModuleCompanyCodeSupplierBriza=%s suivi de l'id unique du fournisseur tronqué selon le nombre de caractères : %s pour le code comptable fournisseur.
+COMPANY_BRIZA_CLEAN_REGEX=Filtre Regex pour nettoyer la valeur (COMPANY_BRIZA_CLEAN_REGEX)
+ThirdPartyID=ID du tiers
+
+#
+# Menu
+#
+AccountancyToolboxMenu = Outils
+AccountancyToolboxMenuConfiguration = Configuration
+AccountancyToolboxMenuTaxDeadline = Échéances fiscales
+AccountancyToolboxMenuDeferred = PCA & CCA
+AccountancyToolboxMenuRenumbering = Renumérotation
+AccountancyToolboxMenuOdKilometer=Saisie en masse
+
+#
+# FEC Anonymize
+#
+AccountancyToolboxMenuFecAnonymize=Anonymisation FEC
+FecAnonTitle=Anonymisation / pseudonymisation du FEC
+FecAnonStepSource=1. Source du FEC
+FecAnonStepAccounts=2. Comptes à traiter
+FecAnonStepMode=3. Mode de traitement
+FecAnonSourceDolibarr=FEC issu de la comptabilité Dolibarr (choix de l'exercice)
+FecAnonSourceExternal=FEC externe (.txt / .csv)
+FecAnonNoFiscalYear=Aucun exercice défini
+FecAnonOtherPrefixes=Autres préfixes (séparés par une virgule)
+FecAnonModeAnon=Anonymisation (irréversible, sans table de correspondance)
+FecAnonModePseudo=Pseudonymisation (identifiants fictifs stables + table de correspondance)
+FecAnonGenerate=Générer
+FecAnonMappingWarning=La table de correspondance (dans le ZIP) contient les valeurs d'origine : ne la transmettez jamais avec le FEC pseudonymisé. Conservez-la séparément, en local.
+FecAnonHowItWorks=Sur les lignes dont le CompteNum commence par un préfixe choisi, les champs CompteNum, CompteLib, CompAuxNum et CompAuxLib sont modifiés. EcritureLib est traité sur toutes les lignes.
+FecAnonErrNoPrefix=Choisissez au moins un préfixe de compte
+FecAnonErrNoFile=Aucun fichier FEC reçu
+FecAnonErrBadExt=Extension non autorisée (.txt ou .csv)
+FecAnonErrFiscalYear=Exercice introuvable ou erreur SQL
+FecAnonErrMissingColumn=Colonne manquante dans le FEC : %s
+FecAnonErrEmptyFile=Fichier vide
+FecAnonAcc401=Fournisseurs
+FecAnonAcc411=Clients
+FecAnonAccStaff=Personnel
+FecAnonAcc455=Associés
+FecAnonAcc467=Divers
+
+#
+# Renumbering
+#
+AccountancyToolboxListActiveNumerator=Module de numérotation comptable des tiers actif
+ActiveModuleCustomerCode=Module de numérotation des tiers actif
+AccountancyToolboxListErrorNoNumerator=Aucun modèle de numérotation comptable actif trouvé ou module introuvable
+AccountancyToolboxRenumberingHelp=<strong>Mode d'emploi :</strong><br> ➔ 1. Filtrez ou triez la liste des tiers selon vos critères<br> ➔ 2. Cochez les lignes à traiter<br> ➔ 3. Choisissez l'action en masse souhaitée en haut de la liste puis cliquez sur <strong>Confirmer</strong>.
+AccountancyToolboxListRenumberingTitle = Renumérotation des tiers
+AccountancyToolboxListRenumberingCustomer = Rénumérotation cpte compta. client
+AccountancyToolboxListRenumberingSupplier = Rénumérotation cpte compta. fourn.
+AccountancyToolboxListDeleteNumberCustomer = Suppression cpte compta. client
+AccountancyToolboxListDeleteNumberSupplier = Suppression cpte compta. fourn.
+RenumberCustomerCode=Rénumérotation codes clients
+RenumberSupplierCode=Rénumérotation codes fourn.
+DeleteCustomerCode=Supprimer codes clients
+DeleteSupplierCode=Supprimer codes fourn.
+QuickFilters=Filtres rapides
+FilterSupplierWithoutAccountancyCode=Fourn. sans compte comptable
+FilterCustomerWithoutAccountancyCode=Clients sans compte comptable
+FilterSupplierWithoutCode=Fourn. sans code fournisseur
+FilterCustomerWithoutCode=Clients sans code client
+
+#
+# tax deadline
+#
+TaxDeadlines=Échéances fiscales (France)
+TaxDeadlinesUpcoming=Prochaines dates
+TaxDeadlinesDescription=Ces échéances sont calculées de façon générique et <strong>paramétrables</strong> (voir page Admin). Vérifiez les dates publiées par l'administration.
+
+TaxDeadlinesSearch=Rechercher une échéance...
+TaxDeadlinesFilterAll=Tout
+TaxDeadlinesNoResult=Aucune échéance ne correspond à votre recherche.
+
+TaxDeadlinesDate=Date
+TaxDeadlinesType=Type
+TaxDeadlinesPeriod=Période
+
+TaxDeadlineLabelVATMonthly=TVA CA3 (mensuelle)
+TaxDeadlineLabelVATQuarterly=TVA CA3 (trimestrielle)
+TaxDeadlineNoteVATDueDay=Échéance paramétrée au %s
+TaxDeadlineActionDeclareVAT=Déclarer TVA
+
+TaxDeadlineLabelISInstalment=IS - Acompte
+TaxDeadlineNoteISInstalment=Acompte (si dû)
+TaxDeadlineLabelISBalance=IS - Solde
+TaxDeadlineNoteISBalance=Estimation générique (15 du 4e mois après clôture)
+TaxDeadlineActionCreateIS=Créer acompte IS
+
+TaxDeadlineLabelCFEBalance=CFE - Solde
+TaxDeadlineNoteCFE=Paiement en ligne ou TIP (15 décembre)
+TaxDeadlineActionCreateCFE=Créer CFE
+
+# Fin de la CVAE reportée à 2030 (LFI 2025). Applicable aux entreprises CA > 500 000 €.
+TaxDeadlineLabelCVAEInstalment1=CVAE - Acompte 1
+TaxDeadlineLabelCVAEInstalment2=CVAE - Acompte 2
+TaxDeadlineLabelCVAEBalance=CVAE - Solde (1329-DEF)
+TaxDeadlineNoteCVAEInstalment=50 % de la CVAE N-1 (si CVAE N-1 ≥ 3 000 €, CA > 500 k€)
+TaxDeadlineNoteCVAEBalance=2e jour ouvré de mai N+1 - Suppression définitive en 2030
+TaxDeadlineActionCreateCVAE=Créer CVAE
+
+TaxDeadlineLabelDAS2=DAS2 - Honoraires
+TaxDeadlineNoteDAS2=Déclaration des honoraires, commissions, droits d'auteur versés à des tiers
+TaxDeadlineActionCreateDAS2=Créer DAS2
+
+TaxDeadlinesTabHistory=Historique
+TaxDoneMarkBtn=Marquer réalisé
+TaxDoneMarkTitle=Marquer la déclaration comme réalisée
+TaxDoneMarkConfirm=Confirmer
+TaxDoneFieldDoneDate=Date de réalisation
+TaxDoneFieldAmount=Montant déclaré / payé (optionnel)
+TaxDoneFieldRefExt=Référence externe (n° télédéclaration, DGFiP…)
+TaxDoneFieldRefExtPlaceholderExample=ex: 2026-TVA-00123
+TaxDoneFieldNote=Note interne (optionnel)
+TaxDoneFieldNotePlaceholder=Remarques, conditions particulières…
+TaxDoneCreatedOk=Déclaration enregistrée avec succès.
+TaxDoneCreatedError=Erreur lors de l'enregistrement de la déclaration.
+TaxDoneDeletedOk=Enregistrement supprimé.
+TaxDoneDeletedError=Erreur lors de la suppression.
+TaxDoneConfirmDelete=Supprimer cet enregistrement ?
+TaxDoneStatusDone=Réalisée
+TaxDoneStatusLate=Réalisée (retard)
+TaxDoneStatusCancel=Annulée
+TaxDoneHistoryEmpty=Aucune déclaration enregistrée pour ces critères.
+TaxDoneWasLate=Déclaration effectuée après l'échéance
+TaxDoneFilterSearch=Recherche
+LinkedObject=Objet lié
+
+TaxDoneLinkBtn=Lier un objet Dolibarr
+TaxDoneLinkTitle=Lier cette déclaration à un objet Dolibarr
+TaxDoneLinkOk=Liaison enregistrée avec succès.
+TaxDoneLinkError=Erreur lors de l'enregistrement de la liaison.
+TaxDoneFieldObjectLink=Lier à un objet Dolibarr
+TaxDoneFieldObjectType=Type d'objet
+TaxDoneFieldObjectId=Identifiant (ID)
+TaxDoneFieldObjectIdHint=Visible dans l'URL de la fiche
+TaxDoneFieldObjectIdPlaceholderExample=ex. 42
+TaxDonePreviewObject=Voir la fiche
+TaxDoneNoLink=Aucun lien
+
+#
+# Capital
+#
+AccountancyToolboxMenuCapital=Associés & capitaux
+CapitalDashboard=Tableau de bord du capital
+KeyFigures=Chiffres clés
+ActiveShareholders=Associés actifs
+TotalMovementsProcessed=Mouvements de titres traités
+LastMovementDate=Dernier mouvement enregistré
+TotalTitresInCirculation=Total de titres en circulation
+CapitalSocialEvolution=Évolution du capital social
+Shareholders=actionnaires
+Other=Autres
+AccountancyToolboxTabCapital=Associé
+CapitalRepartition=Répartition du capital
+CapitalShareCard=Fiche associé
+NewShareholder=Nouvel associé
+Shareholder=Associé
+OwnershipType=Type de propriété
+OwnershipTypeFullprop=Pleine propriété
+OwnershipTypeBareprop=Nue-propriété
+OwnershipTypeUsufruct=Usufruit
+CurrentTitres=Titres actuels
+StillShareholder=Toujours associé
+MovementsHistory=Historique des mouvements
+Titres=Titres
+MovementType=Type
+MovementTypeCreate=Création
+MovementTypeUpdate=Mise à jour
+MovementTypeEntry=Entrée
+MovementTypeExit=Sortie
+MovementAddedOk=Mouvement ajouté avec succès
+CapitalShareCreatedOk=Associé créé avec succès
+CapitalShareCreatedError=Erreur lors de la création de l'associé
+CapitalShareExitOk=Sortie de l'associé enregistrée avec succès
+ErrorShareholderRequired=Un tiers ou un contact est requis
+ErrorUsufructBarepropMustBeLinked=L'usufruit/nue-propriété doit être lié à un autre associé
+BackToList=Retour à la liste
+PersonType=Type de personne
+PhysicalPerson=Personne physique
+MoralPerson=Personne morale
+ThirdParty=Tiers
+Contact=Contact
+DateOfBirth=Date de naissance
+BirthDepartment=Département de naissance
+BirthTown=Commune de naissance
+BirthCountry=Pays de naissance
+Address=Adresse
+Zip=Code postal
+Town=Ville
+Country=Pays
+Note=Note
+Date=Date
+Type=Type
+Yes=Oui
+No=Non
+RecordSaved=Enregistrement sauvegardé
+DataChangeDetected=Un changement a été détecté entre les données stockées et le tiers/contact lié
+CheckDataChanges=Vérifier les changements de données
+NoDataChangeDetected=Aucun changement détecté depuis la dernière vérification
+LinkedShareholder=Associé lié
+DateEntry=Date d'entrée
+DateExit=Date de sortie
+NbTitresInitial=Nombre initial de part(s)
+ErrorLastnameRequired=Le nom est obligatoire
+CapitalShareUpdateError=Erreur lors de la mise à jour de l'associé
+MovementsHistory=Historique des mouvements
+NewTitresCount=Nouveau nombre de titres
+DateMovement=Date de mouvement
+AddMovement=Ajouter le mouvement
+MarkExit=Marquer la sortie
+MovementSense=Sens de l'opération
+MovementSenseAdd=Ajout (souscription / apport)
+MovementSenseTransfer=Cession (retrait / vente)
+NbTitresDelta=Nombre de titres concernés
+MovementTypeTransfer=Cession
+ErrorNbTitresDeltaMustBePositive=Le nombre de titres doit être supérieur à zéro
+ErrorMovementSenseRequired=Veuillez choisir le sens de l'opération (ajout ou cession)
+ErrorNotEnoughTitresToTransfer=Impossible de céder plus de titres que le solde actuel (%s)
+PhysicVsMoralRepartition=Répartition personne physique / morale
+TitresByPersonType=Titres par type de personne
+
+#
+# Deferred (PCA / CCA)
+#
+DeferredSetupAccounting=Comptes comptables
+DeferredSetupBehavior=Comportement
+DeferredSetupCurrentValues=Valeurs actuellement actives
+DeferredPCAAccount=Compte PCA
+DeferredPCAAccountHelp=Compte de bilan pour les produits constatés d'avance
+DeferredPCAAccountDesc=Utilisé au crédit de l'OD inventaire (ex. 487000)
+DeferredCCAAccount=Compte CCA
+DeferredCCAAccountHelp=Compte de bilan pour les charges constatées d'avance
+DeferredCCAAccountDesc=Utilisé au débit de l'OD inventaire (ex. 486000)
+DeferredDefaultJournal=Code journal
+DeferredDefaultJournalHelp=Code journal utilisé pour les écritures d'inventaire et de contrepassation
+DeferredDefaultJournalDesc=Doit correspondre à un journal existant dans Dolibarr (ex. INV, EX)
+DeferredPostToBookkeeping=Écriture en comptabilité
+DeferredPostToBookkeepingHelp=Si activé, les écritures comptables sont insérées dans la comptabilité
+DeferredPostToBookkeepingDesc=Désactiver pour tester sans écrire en comptabilité
+DeferredAutoReversal=Contrepassation automatique
+DeferredAutoReversalHelp=Si activé, l'OD de contrepassation (01/01/N+1) est générée en même temps
+DeferredAutoReversalDesc=Recommandé : évite d'oublier la contrepassation à la réouverture
+DeferredThreshold=Seuil minimum (€)
+DeferredThresholdHelp=Montant minimum en dessous duquel aucune ligne PCA/CCA n'est créée
+DeferredThresholdDesc=Mettre 0 pour traiter toutes les lignes sans seuil
+DeferredSelectFiscalYear=Sélectionner période fiscale :
+AmountPCA=Montant PCA
+AmountCCA=Montant CCA
+ReferenceOrigin=Référence d'origine
+AmountPCAHelp=Montant proratisé comptabilisé sur cet exercice au titre des produits constatés d'avance (487)
+AmountCCAHelp=Montant proratisé comptabilisé sur cet exercice au titre des charges constatées d'avance (486)
+PCA_CCA_List=Liste des PCA / CCA
+Deferred_Management=Gestion des PCA / CCA
+LoadPCA_CCA=Charger les PCA / CCA
+AddManualEntry=Ajouter une ligne manuelle
+ExportCSV=Exporter en CSV
+GenerationStarted=La génération des PCA / CCA a commencé...
+LineDeleted=Ligne supprimée avec succès
+EntryAdded=Ligne ajoutée avec succès
+Add=Ajouter
+Source=Source
+Type=Type
+AmountTTC=Montant TTC
+DateStart=Date de début
+DateEnd=Date de fin
+Status=Statut
+Facture=Facture
+Generated=Automatique
+Yes=Oui
+No=Non
+Total=Total
+PCA=PCA
+CCA=CCA
+Customer=Client
+Supplier=Fournisseur
+PCA_CCA_Generation=Génération des PCA / CCA
+FiscalYearNotFound=Aucun exercice fiscal actif trouvé
+FiscalYearPeriod=Exercice du %s au %s
+ThresholdUsed=Seuil minimum pris en compte : %s €
+CustomerInvoices=Factures clients
+SupplierInvoices=Factures fournisseurs
+CustomerInvoice=Facture client
+SupplierInvoice=Facture fournisseur
+InsertedLines=%s lignes PCA / CCA insérées ou mises à jour
+ErrorInsertion=Erreur lors de l'insertion : %s
+GenerationComplete=Génération terminée
+GenerationSummary=Résumé de la génération
+EntryCreated=Entrée créée
+EntryUpdated=Entrée mise à jour
+PCA_CCA_Threshold=Seuil minimum pour PCA / CCA
+ManualEntry=Ligne manuelle
+AutoEntry=Ligne automatique
+NoFiscalYearFound=Aucun exercice fiscal en cours trouvé
+GenerationSuccess=Génération réussie
+GenerationError=Erreur lors de la génération
+Delete=Supprimer
+Action=Action
+DeferredLabel=Libellé
+DeferredSource=Source
+DeferredSourceCustomer=Facture client
+DeferredSourceSupplier=Facture fournisseur
+DeferredSourceManual=Saisie manuelle
+DeferredGenerated=Généré
+DeferredAddManual=Ajouter manuellement
+DeferredAutoImport=Générer automatiquement depuis les factures
+DeferredConfirmImport=Êtes-vous sûr de vouloir importer les lignes éligibles depuis les factures ?
+DeferredConfirmGenerate=Êtes-vous sûr de vouloir générer les écritures comptables (OD) pour cet exercice ?
+DeferredGenerateOD=Générer les écritures comptables (INV)
+DeferredImportDone=%s ligne(s) importée(s) depuis les factures
+DeferredGenerateDone=%s écriture(s) comptable(s) générée(s)
+DeferredEntryAdded=Entrée ajoutée avec succès
+DeferredEntryDeleted=Entrée supprimée
+DeferredStatusPending=En attente
+DeferredStatusPosted=Comptabilisé
+DeferredTypePCA=Produit constaté d'avance
+DeferredTypeCCA=Charge constatée d'avance
+DeferredErrorMissingFields=Veuillez renseigner tous les champs obligatoires
+
+#
+# Auto transfer
+#
+AATSetupTitle=Accounting Auto Transfer - Setup
+AATSellsJournalId=Sales journal (ID)
+AATSellsJournalIdHelp=Numeric ID of the Sales journal to use. Leave 0 if you use the CSV field below.
+AATSellsJournalIds=Sales journals (CSV)
+AATSellsJournalIdsHelp=Optional. Comma separated list of journal IDs (e.g.: 1,2,3). Used in addition to the single ID.
+AATSellsRange=Sales range
+AATSellsRangeHelp=Time window processed by the scheduled task.
+AATRangeLastClosedMonth=Last closed month
+AATRangeLastMonth=Last month
+AATRangeMonthToDate=Month to date
+AATRangeYesterday=Yesterday
+AATRangeLast7Days=Last 7 days
+AATSellsDryRun=Dry-run (no write)
+AATSellsDryRunHelp=If enabled, the task will not write any entry into the general ledger; only logs actions.
+AATCronUserId=Cron user ID
+AATCronUserIdHelp=User used to execute the scheduled task. Must have permissions to write accounting entries.
+AATYes=Yes
+AATNo=No
+
+#
+# VAT
+#
+Module_AccountancyToolBox = AccountancyToolBox
+AccountancyToolboxMenuTvaCA3 = Declarations TVA (CA3)
+AccountancyToolboxMenuTvaSeuils = Seuils TVA / referentiels fiscaux
+VATDeclarationsCA3 = Declarations de TVA (CA3)
+FiscalThresholdsManagement = Gestion des seuils fiscaux
+RemoteXMLServerConfiguration = Configuration du serveur XML distant
+RemoteXMLURL = URL du fichier XML distant
+RemoteXMLURLHelp = URL HTTPS d'un fichier XML publie sur un serveur distant contenant les seuils fiscaux (regime simplifie TVA, IS, reintegrations fiscales...). Ce fichier est telecharge a la demande ou via une tache cron.
+DownloadThresholdsFromRemoteServer = Telecharger les seuils depuis le serveur distant
+ErrorNoRemoteURLConfigured = Aucune URL de serveur distant n'est configuree
+ThresholdsImportedFromXML = %s seuil(s) importe(s) depuis le fichier XML distant
+ErrorDuringXMLImport = Erreur lors de l'import du fichier XML
+FiscalYearThresholds = Seuils de l'annee fiscale
+ThresholdSaved = Seuil enregistre
+URLSaved = URL enregistree
+CABiensN1 = CA biens/restauration/hebergement (N-1)
+CABiensTolerance = CA biens/restauration/hebergement - tolerance annee en cours
+CAServicesN1 = CA prestations de services (N-1)
+CAServicesTolerance = CA prestations de services - tolerance annee en cours
+TVAExigibleMax = Plafond TVA exigible annuelle
+CAUniqueN1 = CA unique toutes activites (N-1) - reforme 2027
+CAUniqueTolerance = CA unique toutes activites - tolerance annee en cours - reforme 2027
+RemoteXML = Import XML distant
+Manual = Saisie manuelle
+PeriodType = Type de periode
+PeriodNumber = Numero de periode
+CreateDeclaration = Creer la declaration
+DeclarationCreated = Declaration creee
+DeclarationValidated = Declaration validee
+DeclarationFiled = Declaration marquee comme declaree (cloturee)
+ValidateDeclaration = Valider la declaration
+FileDeclaration = Marquer comme declaree (cloture definitive)
+ConfirmFileDeclaration = Confirmez-vous le passage au statut "Declaree" ? Cette action est definitive : la declaration ne pourra plus etre modifiee. Toute facture d'achat ou note de frais ajoutee ulterieurement sur cette periode sera automatiquement reportee sur la prochaine declaration ouverte.
+AttachedElements = Pieces rattachees a cette declaration
+ElementType = Type de piece
+SupplierInvoice = Facture fournisseur
+CustomerInvoice = Facture client
+ExpenseReport = Note de frais
+ManualEntry = Saisie manuelle
+LateAttachment = Rattachement tardif
+YesLate = Oui (piece tardive)
+NoAttachedElement = Aucune piece rattachee pour le moment
+TotalCollected = Total TVA collectee
+TotalDeductible = Total TVA deductible
+AmountDue = TVA a payer
+VATCredit = Credit de TVA
+WarningTvaCA3ReservedToFrance = Ce module de declaration TVA CA3 est concu pour la reglementation francaise. Le pays de votre societe est actuellement "%s" : les calculs de seuils et de frequence presentes ici ne sont peut-etre pas adaptes a votre situation. Verifiez avec votre expert-comptable avant toute declaration.
+ErrorDeclarationAlreadyFiledCannotBeModified = Cette declaration est deja cloturee (declaree) et ne peut plus etre modifiee
+ErrorOnlyDraftCanBeValidated = Seule une declaration en brouillon peut etre validee
+ErrorOnlyValidatedCanBeFiled = Seule une declaration validee peut etre marquee comme declaree
+ErrorCannotRecalculateFiledDeclaration = Impossible de recalculer une declaration deja declaree
+ErrorCannotDeleteValidatedDeclaration = Impossible de supprimer une declaration validee ou declaree
+ErrorCannotDeleteLigneOfValidatedDeclaration = Impossible de supprimer une ligne d'une declaration validee ou declaree
+
+#
+# Reintegrations fiscales / resultat fiscal N-1 (admin page reintegrations.php)
+#
+AccountancyToolboxReintegrationsTitle=Reintegrations fiscales et resultat N-1
+AccountancyToolboxReintegrationsDesc=Configurez ici les plafonds de deductibilite fiscale (amendes, cadeaux, vehicules de tourisme...) utilises pour calculer les reintegrations extra-comptables et estimer le resultat fiscal de l'exercice precedent. Ce resultat sert de base au calcul des acomptes et du solde d'IS affiches dans la page des echeances fiscales.
+AccountancyToolboxAddCeiling=Ajouter un plafond
+AccountancyToolboxCeilingAccountCode=Compte comptable
+AccountancyToolboxCeilingAmount=Plafond annuel deductible
+AccountancyToolboxCeilingLabelExample=ex: Amendes et penalites
+AccountancyToolboxCeilingsList=Plafonds configures
+AccountancyToolboxFiscalResultPreview=Apercu du resultat fiscal
+AccountancyToolboxNoBookkeepingForYear=La comptabilite de l'exercice %s n'est pas suffisamment alimentee (module Comptabilite inactif ou grand livre incomplet) pour calculer un resultat fiscal fiable.
+AccountancyToolboxAccountingProducts=Produits comptables (classe 7)
+AccountancyToolboxAccountingCharges=Charges comptables (classe 6)
+AccountancyToolboxAccountingResult=Resultat comptable
+AccountancyToolboxReintegrationsTotal=Reintegrations fiscales
+AccountancyToolboxFiscalResult=Resultat fiscal
+AccountancyToolboxReintegrationsDetail=Detail des reintegrations par compte :
+AccountancyToolboxRealAmount=Montant reel
+AccountancyToolboxToReintegrate=A reintegrer
+AccountancyToolboxISEstimate=Impot sur les societes estime
+AccountancyToolboxISEstimateHelp=Estimation basee sur un bareme a %s%% jusqu'a %s EUR de resultat fiscal, puis %s%% au-dela. Parametrable via les constantes ACCOUNTANCYTOOLBOX_IS_RATE_REDUCED, ACCOUNTANCYTOOLBOX_IS_THRESHOLD et ACCOUNTANCYTOOLBOX_IS_RATE_NORMAL.
+AccountancyToolboxSeeReintegrationsSetup=Configurer les plafonds de reintegration et voir le resultat fiscal estime
+
+#
+# Notes dynamiques des echeances IS (deadlines.php) - cles utilisees dans le
+# tableau $fallbacks ET recherchees en priorite via $langs->trans()
+#
+TaxDeadlineNoteISInstalmentEstimated=Estimation %s (base resultat fiscal %s)
+TaxDeadlineNoteISInstalmentDeficit=Deficit fiscal estime sur %s : pas d'acompte attendu
+TaxDeadlineNoteISBalanceEstimated=IS theorique estime %s (base resultat fiscal %s)
+
+# AccountancyToolbox - Rapport Financier
+AccountancyToolboxReports=Rapports financiers
+AccountancyToolboxMenuReports=Rapports financiers
+AccountancyToolboxMenuBilan=Bilan
+AccountancyToolboxMenuResultat=Compte de résultat
+AccountancyToolboxMenuSIG=Soldes Intermédiaires de Gestion
+
+# Onglets & Général
+ATB_Bilan=Bilan
+ATB_Resultat=Compte de résultat
+ATB_SIG=SIG
+ATB_MontantNet=Montant Net
+ATB_Produits=Produits
+ATB_Charges=Charges
+ATB_Montant=Montant
+ATB_SectorModel = Secteur (modèle d'états)
+ATB_ChartModelPCG = Plan comptable général (ANC, 2026)
+ATB_ChartModelAsso = Associations, fondations et fonds de dotation (ANC 2018-06)
+ATB_HideEmptyLines = Masquer les postes sans montant
+
+# Onglets et titres
+ATB_BalanceSheetAssets = Bilan actif
+ATB_BalanceSheetLiabilities = Bilan passif
+ATB_IncomeStatement = Compte de résultat
+
+# En-têtes de colonnes comparatifs
+ATB_GrossN = Brut (N)
+ATB_DeprecN = Amort. & Dépr. (N)
+ATB_GrossN1 = Brut (N-1)
+ATB_DeprecN1 = Amort. & Dépr. (N-1)
+ATB_NetAtDate = Net au %s
+ATB_DetailN = Détail N
+
+# Bilan
+ATB_Actif=Actif
+ATB_Passif=Passif
+ATB_ActifImmobilise=ACTIF IMMOBILISÉ (Classe 2)
+ATB_Stocks=Stocks et en-cours (Classe 3)
+ATB_CreancesClients=Créances clients (Classe 41)
+ATB_Disponibilites=Disponibilités et Trésorerie (Classe 5)
+ATB_CapitauxPropres=CAPITAUX PROPRES (Classe 10)
+ATB_ResExercice=Résultat de l'exercice (Classe 12)
+ATB_DettesFournisseurs=Dettes fournisseurs (Classe 401)
+ATB_DettesFiscalesSociales=Dettes fiscales et sociales (Classes 42, 43, 44)
+ATB_TotalActif=TOTAL GÉNÉRAL ACTIF
+ATB_TotalPassif=TOTAL GÉNÉRAL PASSIF
+
+# Compte de Résultat
+ATB_CompteResultat=Compte de Résultat
+ATB_VentesPrestations=Ventes & Prestations de services (Classe 70)
+ATB_AchatsMarchandises=Achats de marchandises et matières (Classe 60)
+ATB_AutresChargesExt=Autres achats et charges externes (Classes 61, 62)
+ATB_ChargesPersonnel=Charges de personnel (Classe 64)
+ATB_DotationsAmort=Dotations aux amortissements (Classe 68)
+ATB_ResultatExploitation=RÉSULTAT D'EXPLOITATION
+ATB_ResultatFinancier=Résultat Financier (76 / 66)
+ATB_ResultatExceptionnel=Résultat Exceptionnel (77 / 67)
+ATB_ResultatNet=RÉSULTAT NET COMPTABLE
+
+# SIG
+ATB_IndicateurSIG=Indicateur SIG
+ATB_MargeCommerciale=Marge Commerciale (707 - 607)
+ATB_ProductionExercice=Production de l'exercice (701 à 706 + 71 + 72)
+ATB_ValeurAjoutee=VALEUR AJOUTÉE (VA)
+ATB_EBE=EXCÉDENT BRUT D'EXPLOITATION (EBE)
+
+# Balance
+BalanceDebitConformeTooltip=Conforme : solde débiteur attendu pour ce compte.
+BalanceDebitAnomalyTooltip=Problématique : solde créditeur détecté sur un compte normalement débiteur (ex. trop-perçu, avoir non imputé ou erreur de sens d'écriture).
+BalanceCreditConformeTooltip=Conforme : solde créditeur attendu pour ce compte.
+BalanceCreditAnomalyTooltip=Problématique : solde débiteur détecté sur un compte normalement créditeur (ex. acompte ou avoir non soldé, règlement en trop ou erreur d'imputation).
+
+# Onboarding
+AccountancyOnboardingBadge=Audit et deploiement comptable
+AccountancyOnboardingTitle=Questionnaire de deploiement comptable
+AccountancyOnboardingSubtitle=Vos reponses seront soumises a validation avant application.
+AccountancyOnboardingSubmittedTitle=Merci ! Vos reponses ont bien ete transmises.
+AccountancyOnboardingSubmittedDesc=Le dirigeant va pouvoir valider ces parametres avant leur application dans Dolibarr.
+AccountancyOnboardingSectionAccountant=Informations Expert-Comptable / Comptable
+AccountancyOnboardingSectionSettings=Parametres comptables
+AccountancyOnboardingSectionInvoicing=Numerotation facturation
+AccountantName=Nom du cabinet
+AccountingSoftware=Logiciel de production
+AccountingMode=Type de comptabilite
+LengthOfGeneralAccount=Longueur des comptes generaux
+LengthOfSubledgerAccount=Longueur des comptes auxiliaires
+SubledgerSupplierPrefix=Racine comptes auxiliaires Fournisseurs
+SubledgerCustomerPrefix=Racine comptes auxiliaires Clients
+SubledgerUserEnabled=Salarie auxiliarise ?
+SubledgerUserPrefix=Si oui, racine
+JournalSalesCode=Code journal Ventes
+JournalPurchasesCode=Code journal Achats
+JournalExpenseReportCode=Code journal Note de Frais
+JournalBankCode=Code journal Banque
+BankAccountingAccount=Contrepartie Banque
+InvoiceMask=Modele de facturation
+CurrentDolibarrValue=Actuel Dolibarr
+RequiredField=Champs obligatoires
+SaveAndSend=Enregistrer et transmettre
+ErrorTokenExpired=Ce lien de questionnaire a expire. Merci de demander un nouveau lien a votre interlocuteur.
+OptionModeCREANCES-DETTES=Comptabilite d'engagement (Creances / Dettes)
+OptionModeRECETTES-DEPENSES=Comptabilite de tresorerie (Recettes / Depenses)
+Bank=Banque
+BankName=Nom de la banque
+
+# Revision
 # Plan de révision (guides, cycles A à I et diligences)
 ATBRevisionTitle=Plan de révision
 ATBRevisionSelectGuide=Modèle de guide
@@ -77,37 +1402,56 @@ ATBRevisionCycleLabel=Libellé du cycle
 ATBRevisionCycleAccountsScope=Comptes concernés
 ATBRevisionCycleControls=Diligences et contrôles types
 ATBRevisionCycleDiligences=Diligences du cycle
+ATBRevisionPlanMenu=Plan de révision
+ATBRevisionGuidesMenu=Modèles de guide
+ATBRevisionCyclesMenu=Nouveau cycle
 
-# Admin : cabinet comptable & portail
-Module432623Name=AccountancyToolbox
-AccountancyToolboxSetup=Configuration AccountancyToolbox
-AccountantFirm=Cabinet comptable
+#
+# Lettering with difference (OD 411 / 658-758)
+#
+ATBLetteringDiffSectionTitle=Lettrage avec écart
+ATBLetteringDiffActionLabel=Lettrage avec écart (411 / 658-758)
+ATBLetteringDiffMaxAmount=Montant maximum de l'écart autorisé
+ATBLetteringDiffMaxAmountDesc=Plafond absolu (en devise) pour générer automatiquement l'OD d'écart (0 = sans limite).
+ATBLetteringDiffJournal=Code journal d'OD
+ATBLetteringDiffJournalDesc=Journal comptable utilisé pour la génération de l'écriture d'écart (ex. OD).
+ATBLetteringDiffDebitAcc=Compte de charge (écart débiteur)
+ATBLetteringDiffDebitAccDesc=Compte débité lorsque le solde du compte client (411) est débiteur (ex. 658).
+ATBLetteringDiffCreditAcc=Compte de produit (écart créditeur)
+ATBLetteringDiffCreditAccDesc=Compte crédité lorsque le solde du compte client (411) est créditeur (ex. 758).
+ATBLetteringDiffErrInvalidMaxAmount=Le montant maximum d'écart doit être un nombre positif ou nul (0 = sans limite).
+ATBLetteringDiffErrMissingFields=Le journal d'OD et les comptes de charge (658) / produit (758) sont obligatoires.
+ATBLetteringDiffErrNoSelection=Aucune écriture sélectionnée.
+ATBLetteringDiffErrAlreadyLettered=Certaines écritures sélectionnées sont déjà lettrées.
+ATBLetteringDiffErrAlreadyValidated=Certaines écritures sélectionnées sont déjà validées ou clôturées.
+ATBLetteringDiffErrDifferentSubledger=Toutes les écritures doivent appartenir au même compte auxiliaire.
+ATBLetteringDiffErrNotCustomer411=Le lettrage avec écart OD (411 / 658-758) est réservé aux comptes auxiliaires clients (411).
+ATBLetteringDiffErrNotFound=Écritures introuvables.
+ATBLetteringDiffErrNoDiff=Aucun écart constaté : utilisez le lettrage standard.
+ATBLetteringDiffErrMaxExceeded=L'écart (%s) dépasse la limite autorisée dans la configuration (%s).
+ATBLetteringDiffSuccess=Lettrage avec écart effectué et OD n°%s générée.
+ATBLetteringDiffSubledger=Compte auxiliaire
+ATBLetteringDiffAmountToClear=Écart à solder
+ATBLetteringDiffDebitSense=Écart débiteur : Crédit %s / Débit %s
+ATBLetteringDiffCreditSense=Écart créditeur : Débit %s / Crédit %s
+ATBLetteringDiffOdDate=Date de l'OD
+ATBLetteringDiffOdLabel=Libellé de l'OD
+ATBLetteringDiffOdLabelPlaceholder=Écart de lettrage client
+ATBLetteringDiffDefaultDebitLabel=Écart de lettrage client (658) - %s
+ATBLetteringDiffDefaultCreditLabel=Écart de lettrage client (758) - %s
+
+#
+# Support
+#
+AccountancyToolboxSetupSupport=Configuration du module Comptabilité - boîte à outils - Support / A propos
+InoveaAboutDesc1=Ce module a été développé par <a href="https://inovea-conseil.com/" target="_blank">Inovea Conseil</a>. Votre partenaire Dolibarr pour tout développement de modules sur-mesure, de la formation et de l'hébergement Dolibarr.<br><br>Retrouvez la documentation de votre module sur <a href="https://www.dolibiz.com/support/" target="_blank">notre espace de documentation</a><br><br>Pour toute question technique ou retour, déposez une demande de support sur
+InoveaAboutDesc2=Espace support Inovea Conseil
+InoveaAboutDesc3=ou contactez-nous sur <a href="mailto:support@inovea-conseil.com">support@inovea-conseil.com</a><br><br>Pour toute question commerciale, contactez-nous sur <a href="mailto:info@inovea-conseil.com">info@inovea-conseil.com</a> ou au +33 3 29 66 95 78<br><br>Vous pourrez découvrir nos autres modules et services sur <a href="https://www.dolibiz.com" target="_blank">notre site Dolibiz.com</a> ou <a href="http://www.dolistore.com/search.php?orderby=position&orderway=desc&search_query=inovea&submit_search=Rechercher" target="_blank">le Dolistore</a>
+
+#
+# Portail comptable
+#
+DocPortal=Portail comptable (cabinet)
+DocPortalText=Extranet sécurisé qui permet à l'expert-comptable de consulter et récupérer les pièces comptables, sans accès à l'interface interne Dolibarr. Il ne remplace pas une plateforme agréée de facturation électronique.<br><br><strong>Workflow</strong><br>1. Invitations nominatives (Comptabilité > Portail comptable > Invitations) : e-mail personnalisé au nom de la société (logo, bouton d'activation, lien de secours, durée de validité 72 h par défaut), droits accordés par case à cocher.<br>2. Le cabinet crée son mot de passe depuis le lien (12 caractères minimum, majuscule, minuscule et chiffre requis).<br>3. Connexion au portail public : mot de passe + code à usage unique envoyé par e-mail (OTP, 10 minutes par défaut) ; verrouillage 15 minutes après 5 échecs ; déconnexion automatique après inactivité (60 minutes par défaut).<br><br><strong>Documents exposés</strong><br>- Factures clients et fournisseurs validées : factures, avoirs, acomptes, situations (PDF, Factur-X).<br>- Notes de frais selon les statuts configurés (approuvées et payées par défaut ; validées en option) et leurs justificatifs (PDF, JPG, PNG, WEBP, HEIC), selon le mode d'exposition choisi (aucun, notes de frais uniquement, toutes origines).<br>- Les factures remplacées ne sont jamais comptées deux fois.<br><br><strong>Canaux de récupération</strong><br>- Portail web : recherche multicritère (dates, origine, type, tiers, salarié, état de transmission), téléchargement individuel (document seul ou archive avec justificatifs), export ZIP avec manifeste et empreintes SHA-256.<br>- Envoi par e-mail : l'archive est expédiée uniquement à l'adresse du compte (sécurité anti-divulgation).<br>- API REST : jeton Bearer nominatif et révocable, lecture seule, limitée en débit (1000 appels/heure par défaut), chaque appel journalisé.<br><br><strong>Sécurité et conformité</strong><br>- Mots de passe hachés (bcrypt, rehash automatique), invitations à jeton unique haché en base.<br>- Double authentification par OTP e-mail, protection CSRF, régénération d'identifiant de session.<br>- Journalisation complète : connexions, OTP, téléchargements, e-mails, appels API, cycle de vie des factures (trigger). Adresses IP et navigateurs stockés hachés (RGPD).<br><br><strong>Administration</strong><br>Comptabilité > Portail comptable : activation en un clic en tête de page (bascule AJAX), invitations, comptes (activation, permissions par cabinet, révocation), transmissions et journal d'audit. L'onglet « Cabinet comptable » gère les coordonnées du cabinet et la répartition des missions. Le mode d'emploi pas à pas figure sur la page de configuration.<br><br><strong>Paramètres principaux</strong><br>ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_ENABLED, _PUBLIC_BASE_URL, _PORTAL_TITLE, _DEFAULT_LANGUAGE, _INVITATION_TTL_HOURS, _SESSION_TTL_MINUTES, _OTP_ENABLED, _OTP_TTL_MINUTES, _EXPENSE_STATUSES, _ATTACHMENTS_MODE, _MAX_EXPORT_DOCS, _MAX_EXPORT_MB, _API_RATE_LIMIT_HOUR, _EMAIL_FROM, _EMAIL_BODY, _BUTTON_COLOR.<br><br><strong>Tables</strong><br>llx_accountancytoolbox_portal_account, _invitation, _otp, _eventlog, _transmission, _apitoken.<br><br><strong>Permissions</strong><br>« Lire le portail comptable », « Gérer les invitations et les comptes du portail », « Lire les journaux de transmission et de sécurité », « Configurer le portail comptable ».
 AccountingProvider=Prestataire comptable
-AccountantWhoIsInCharge=Qui est en charge de ce point ?
 AccountantFileNumber=Numéro de dossier comptable
-FiscaliteLiasseTab=Fiscalité & Liasse
-TaxfrSidebarTitle=Fiscalité & Liasse
-TaxfrMenuGeneralLiasse=Liasse fiscale
-TaxfrMenuReintegrations=Réintégrations
-ATB_AuditSidebarTitle=Audit
-ATB_AuditAdminTab=Audit
-ATB_AuditMenuSituation=Situation
-TaxDeadlineLabelVATMonthly=TVA mensuelle
-TaxDeadlineLabelVATQuarterly=TVA trimestrielle
-TaxDeadlineLabelISInstalment=Acompte IS
-TaxDeadlineLabelISBalance=Solde IS
-TaxDeadlineLabelCFEBalance=Solde CFE
-TaxDeadlineLabelCVAEInstalment1=1er acompte CVAE
-TaxDeadlineLabelCVAEInstalment2=2e acompte CVAE
-TaxDeadlineLabelCVAEBalance=Solde CVAE
-TaxDeadlineLabelDAS2=DAS2
-
-# Widget CA
-BoxCaTitle=Chiffre d'affaires
-CaNote=Basé sur les factures clients validées (montant HT), hors factures remplacées.
-CaEnCours=CA exercice en cours
-CaN1MemePeriode=CA N-1 même période
-CaN1Complet=CA exercice N-1 complet
-ATBCaObjectif=Objectif annuel
-CaLegend12LastMonths=12 derniers mois
-CaLegendOneYearBefore=Un an avant

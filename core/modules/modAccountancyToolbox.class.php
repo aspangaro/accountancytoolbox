@@ -43,7 +43,7 @@ class modAccountancyToolbox extends DolibarrModules
 		global $langs, $conf, $user;
 		$this->db = $db;
 
-		$langs->loadLangs(array("accountancytoolbox@accountancytoolbox", "accountancy"));
+		$langs->loadLangs(array("accountancytoolbox@accountancytoolbox", "accountancy", "portal@accountancytoolbox"));
 
 		// Id for module (must be unique).
 		// Use here a free id (See in Home -> System information -> Dolibarr for list of used modules id).
@@ -83,13 +83,13 @@ class modAccountancyToolbox extends DolibarrModules
 		// Name of image file used for this module.
 		// If file is in theme/yourtheme/img directory under name object_pictovalue.png, use this->picto='pictovalue'
 		// If file is in module/img directory under name object_pictovalue.png, use this->picto='pictovalue@module'
-        $this->picto = 'inoveaconseil@accountancytoolbox';
+        $this->picto = 'object_inoveaconseil.png@accountancytoolbox';
 
 		// Define some features supported by module (triggers, login, substitutions, menus, css, etc...)
 		$this->module_parts = array(
 			'triggers' => 1,
 			'hooks' => array(
-				'data' => array('formDolBanner', 'accountancyindex', 'accountancyadminaccount', 'balancelist', 'balancesubaccountlist',),
+				'data' => array('formDolBanner', 'accountancyindex', 'accountancyadminaccount', 'balancelist', 'balancesubaccountlist', 'bookkeepingbyaccountlist', 'bookkeepingbysubaccountlist'),
 				'entity' => '0',
 			),
 			'api' => array(
@@ -142,7 +142,6 @@ class modAccountancyToolbox extends DolibarrModules
 		$this->const = array(
 			1 => array('ACCOUNTANCYTOOLBOX_AUDIT_CUSTOMER_DURATION', 'chaine', '12', 'ATB_AuditAdminAnalysisDuration', 0, 'current', 0),
 			2 => array('ACCOUNTANCYTOOLBOX_AUDIT_SUPPLIER_DURATION', 'chaine', '12', 'ATB_AuditAdminAnalysisDuration', 0, 'current', 0),
-			// Portail comptable (fusion du module ATBPortal)
 			3 => array('ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_ENABLED', 'yesno', '1', 'ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_ENABLED', 0, 'current', 1),
 			4 => array('ACCOUNTANCYTOOLBOX_PORTAL_INVITATION_TTL_HOURS', 'chaine', '72', 'ACCOUNTANCYTOOLBOX_PORTAL_INVITATION_TTL_HOURS', 0, 'current', 1),
 			5 => array('ACCOUNTANCYTOOLBOX_PORTAL_SESSION_TTL_MINUTES', 'chaine', '60', 'ACCOUNTANCYTOOLBOX_PORTAL_SESSION_TTL_MINUTES', 0, 'current', 1),
@@ -237,8 +236,8 @@ class modAccountancyToolbox extends DolibarrModules
 	        4 => array('file' => 'box_accountancytoolbox_callback.php@accountancytoolbox', 'note' => $langs->trans('BoxCallbackClients'), 'enabledbydefaulton' => 'AccountancyHome'),
 	        5 => array('file' => 'box_accountancytoolbox_agedchart.php@accountancytoolbox', 'note' => $langs->trans('BoxAgedChart'), 'enabledbydefaulton' => 'AccountancyHome'),
 	        6 => array('file' => 'box_accountancytoolbox_ca.php@accountancytoolbox', 'note' => $langs->trans('BoxCaTitle'), 'enabledbydefaulton' => 'AccountancyHome'),
-        7 => array('file' => 'box_accountancytoolbox_portal.php@accountancytoolbox', 'note' => $langs->trans('ATBPortal'), 'enabledbydefaulton' => 'AccountancyHome'),
-        );
+	        7 => array('file' => 'box_accountancytoolbox_portal.php@accountancytoolbox', 'note' => $langs->trans('ATBPortal'), 'enabledbydefaulton' => 'AccountancyHome'),
+	    );
 
         // Cronjobs
         // Example: $this->cronjobs=array(0=>array('label'=>'My label', 'jobtype'=>'method', 'class'=>'/dir/class/file.class.php', 'objectname'=>'MyClass', 'method'=>'myMethod', 'parameters'=>'', 'comment'=>'Comment', 'frequency'=>2, 'unitfrequency'=>3600, 'test'=>true),
@@ -377,7 +376,7 @@ class modAccountancyToolbox extends DolibarrModules
 		$this->rights[$r][5] = 'file';
 		$r++;
 
-		// Portail comptable (fusion du module ATBPortal)
+		// Portail comptable
 		$this->rights[$r][0] = $this->numero . sprintf("%02d", $r + 1);
 		$this->rights[$r][1] = 'Lire le portail comptable';
 		$this->rights[$r][3] = 1;
@@ -431,17 +430,17 @@ class modAccountancyToolbox extends DolibarrModules
 		/* BEGIN MODULEBUILDER LEFTMENU */
 		$this->menu[$r]	= array(
 			'fk_menu'	=> 'fk_mainmenu=accountancy',
-            'type'		=> 'left',
-            'prefix'    => img_picto('', 'wrench', 'class="paddingright pictofixedwidth valignmiddle"'),
-            'titre'		=> 'AccountancyToolboxMenu',
-            'leftmenu'	=> 'accountancytoolbox',
-            'url'		=> '/accountancytoolbox/index.php?mainmenu=accountancy&leftmenu=accountancytoolbox',
-            'langs'		=> 'accountancytoolbox@accountancytoolbox',
-            'position'	=> 120,
-            'enabled'	=> isModEnabled('accountancytoolbox'),
-            'perms'		=> '$user->rights->accountancytoolbox->access',
-            'target'	=> '',
-            'user'		=> 0
+			'type'		=> 'left',
+			'prefix'    => img_picto('', 'wrench', 'class="paddingright pictofixedwidth valignmiddle"'),
+			'titre'		=> 'AccountancyToolboxMenu',
+			'leftmenu'	=> 'accountancytoolbox',
+			'url'		=> '/accountancytoolbox/index.php?mainmenu=accountancy&leftmenu=accountancytoolbox',
+			'langs'		=> 'accountancytoolbox@accountancytoolbox',
+			'position'	=> 120,
+			'enabled'	=> isModEnabled('accountancytoolbox'),
+			'perms'		=> '$user->rights->accountancytoolbox->access',
+			'target'	=> '',
+			'user'		=> 0
 		);
         $r++;
 		$this->menu[$r]	= array(
@@ -449,7 +448,7 @@ class modAccountancyToolbox extends DolibarrModules
 			'type'		=> 'left',
 			'titre'		=> 'AccountancyToolboxMenuConfiguration',
 			'leftmenu'	=> '',
-			'url'		=> '/accountancytoolbox/admin/taxfr.php?leftmenu=accountancytoolbox',
+			'url'		=> '/accountancytoolbox/admin/setup.php?leftmenu=accountancytoolbox',
 			'langs'		=> 'accountancytoolbox@accountancytoolbox',
 			'position'	=> 121,
 			'enabled'	=> isModEnabled('accountancytoolbox'),
@@ -565,7 +564,7 @@ class modAccountancyToolbox extends DolibarrModules
 		$this->menu[$r] = array(
 			'fk_menu'  => 'fk_mainmenu=accountancy',
 			'type'     => 'left',
-			'titre'    => 'Plan de révision',
+			'titre'    => 'ATBRevisionPlanMenu',
 			'prefix'   => img_picto('', 'fa-tasks', 'class="paddingright pictofixedwidth"'),
 			'mainmenu' => 'accountancy',
 			'leftmenu' => 'accountancytoolbox_revision',
@@ -574,6 +573,38 @@ class modAccountancyToolbox extends DolibarrModules
 			'position' => 1000 + $r,
 			'enabled'  => 'isModEnabled("accounting") && isModEnabled("accountancytoolbox")',
 			'perms'    => '$user->hasRight("accounting", "mouvements", "lire")',
+			'target'   => '',
+			'user'     => 0,
+		);
+		$r++;
+
+		$this->menu[$r] = array(
+			'fk_menu'  => 'fk_mainmenu=accountancy,fk_leftmenu=accountancytoolbox_revision',
+			'type'     => 'left',
+			'titre'    => 'ATBRevisionGuidesMenu',
+			'mainmenu' => 'accountancy',
+			'leftmenu' => 'accountancytoolbox_revision_guides',
+			'url'      => '/accountancytoolbox/revision/guide.php',
+			'langs'    => 'accountancytoolbox@accountancytoolbox',
+			'position' => 1000 + $r,
+			'enabled'  => 'isModEnabled("accounting") && isModEnabled("accountancytoolbox")',
+			'perms'    => '$user->hasRight("accounting", "mouvements", "lire")',
+			'target'   => '',
+			'user'     => 0,
+		);
+		$r++;
+
+		$this->menu[$r] = array(
+			'fk_menu'  => 'fk_mainmenu=accountancy,fk_leftmenu=accountancytoolbox_revision',
+			'type'     => 'left',
+			'titre'    => 'ATBRevisionCyclesMenu',
+			'mainmenu' => 'accountancy',
+			'leftmenu' => 'accountancytoolbox_revision_cycles',
+			'url'      => '/accountancytoolbox/revision/cycle.php?action=create',
+			'langs'    => 'accountancytoolbox@accountancytoolbox',
+			'position' => 1000 + $r,
+			'enabled'  => 'isModEnabled("accounting") && isModEnabled("accountancytoolbox")',
+			'perms'    => '$user->hasRight("accounting", "mouvements", "creer") || $user->admin',
 			'target'   => '',
 			'user'     => 0,
 		);
@@ -637,7 +668,7 @@ class modAccountancyToolbox extends DolibarrModules
 		);
 		$r++;
 
-		// Saisie au kilomètre (Écritures diverses)
+		// Saisie en masse - au kilomètre (Écritures diverses)
 		$this->menu[$r] = array(
 			'fk_menu'   => 'fk_mainmenu=accountancy,fk_leftmenu=accountancy',
 			'type'      => 'left',
@@ -694,88 +725,6 @@ class modAccountancyToolbox extends DolibarrModules
 			'position'  => 220,
 			'enabled'   => 'isModEnabled("accountancytoolbox")',
 			'perms'     => '$user->hasRight("accountancytoolbox", "report", "read")',
-			'target'    => '',
-			'user'      => 0
-		);
-		$r++;
-
-		// Portail comptable (fusion du module ATBPortal)
-		$this->menu[$r] = array(
-			'fk_menu'   => 'fk_mainmenu=accountancy',
-			'type'      => 'left',
-			'titre'     => 'ATBPortal',
-			'prefix'    => img_picto('', 'file-invoice-dollar', 'class="paddingright pictofixedwidth valignmiddle"'),
-			'mainmenu'  => 'accountancy',
-			'leftmenu'  => 'accountancytoolbox_portal',
-			'url'       => '/accountancytoolbox/admin/accountant.php',
-			'langs'     => 'portal@accountancytoolbox',
-			'position'  => 1000,
-			'enabled'   => 'isModEnabled("accountancytoolbox")',
-			'perms'     => '$user->hasRight("accountancytoolbox", "portal", "read")',
-			'target'    => '',
-			'user'      => 0
-		);
-		$r++;
-		$this->menu[$r] = array(
-			'fk_menu'   => 'fk_mainmenu=accountancy,fk_leftmenu=accountancytoolbox_portal',
-			'type'      => 'left',
-			'titre'     => 'Invitations',
-			'prefix'    => '<span class="fa fa-angle-right opacitymedium" style="margin-left:12px;margin-right:6px;"></span>',
-			'mainmenu'  => 'accountancy',
-			'leftmenu'  => 'accountancytoolbox_portal_invitations',
-			'url'       => '/accountancytoolbox/admin/portal_invitations.php',
-			'langs'     => 'portal@accountancytoolbox',
-			'position'  => 1002,
-			'enabled'   => 'isModEnabled("accountancytoolbox")',
-			'perms'     => '$user->hasRight("accountancytoolbox", "portal", "write")',
-			'target'    => '',
-			'user'      => 0
-		);
-		$r++;
-		$this->menu[$r] = array(
-			'fk_menu'   => 'fk_mainmenu=accountancy,fk_leftmenu=accountancytoolbox_portal',
-			'type'      => 'left',
-			'titre'     => 'PortalAccounts',
-			'prefix'    => '<span class="fa fa-angle-right opacitymedium" style="margin-left:12px;margin-right:6px;"></span>',
-			'mainmenu'  => 'accountancy',
-			'leftmenu'  => 'accountancytoolbox_portal_accounts',
-			'url'       => '/accountancytoolbox/admin/portal_accounts.php',
-			'langs'     => 'portal@accountancytoolbox',
-			'position'  => 1003,
-			'enabled'   => 'isModEnabled("accountancytoolbox")',
-			'perms'     => '$user->hasRight("accountancytoolbox", "portal", "write")',
-			'target'    => '',
-			'user'      => 0
-		);
-		$r++;
-		$this->menu[$r] = array(
-			'fk_menu'   => 'fk_mainmenu=accountancy,fk_leftmenu=accountancytoolbox_portal',
-			'type'      => 'left',
-			'titre'     => 'Transmissions',
-			'prefix'    => '<span class="fa fa-angle-right opacitymedium" style="margin-left:12px;margin-right:6px;"></span>',
-			'mainmenu'  => 'accountancy',
-			'leftmenu'  => 'accountancytoolbox_portal_transmissions',
-			'url'       => '/accountancytoolbox/admin/portal_transmissions.php',
-			'langs'     => 'portal@accountancytoolbox',
-			'position'  => 1004,
-			'enabled'   => 'isModEnabled("accountancytoolbox")',
-			'perms'     => '$user->hasRight("accountancytoolbox", "portalaudit", "read")',
-			'target'    => '',
-			'user'      => 0
-		);
-		$r++;
-		$this->menu[$r] = array(
-			'fk_menu'   => 'fk_mainmenu=accountancy,fk_leftmenu=accountancytoolbox_portal',
-			'type'      => 'left',
-			'titre'     => 'Settings',
-			'prefix'    => '<span class="fa fa-angle-right opacitymedium" style="margin-left:12px;margin-right:6px;"></span>',
-			'mainmenu'  => 'accountancy',
-			'leftmenu'  => 'accountancytoolbox_portal_setup',
-			'url'       => '/accountancytoolbox/admin/portal.php',
-			'langs'     => 'portal@accountancytoolbox',
-			'position'  => 1005,
-			'enabled'   => 'isModEnabled("accountancytoolbox")',
-			'perms'     => '$user->hasRight("accountancytoolbox", "portalsetup", "write")',
 			'target'    => '',
 			'user'      => 0
 		);
