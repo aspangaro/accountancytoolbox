@@ -767,16 +767,16 @@ jQuery(document).ready(function($) {
 	}
 
 	function findDebitCreditColumnIndexes($table) {
-		var debitIdx = -1;
-		var creditIdx = -1;
+		var cols = { debit: -1, credit: -1, cells: 0 };
 		var $rows = $table.find("thead tr");
 		if ($rows.length === 0) {
 			$rows = $table.find("tr.liste_titre");
 		}
 		$rows.each(function() {
+			var $cells = $(this).children("th,td");
 			var rowDebit = -1;
 			var rowCredit = -1;
-			$(this).children("th,td").each(function(i) {
+			$cells.each(function(i) {
 				var txt = $.trim($(this).text().toLowerCase());
 				if (rowDebit === -1 && (txt.indexOf("débit") !== -1 || txt.indexOf("debit") !== -1)) {
 					rowDebit = i;
@@ -785,12 +785,13 @@ jQuery(document).ready(function($) {
 				}
 			});
 			if (rowDebit >= 0 && rowCredit >= 0) {
-				debitIdx = rowDebit;
-				creditIdx = rowCredit;
+				cols.debit = rowDebit;
+				cols.credit = rowCredit;
+				cols.cells = $cells.length;
 				return false;
 			}
 		});
-		return { debit: debitIdx, credit: creditIdx };
+		return cols;
 	}
 
 	function computeSelectionTotals() {
@@ -800,6 +801,15 @@ jQuery(document).ready(function($) {
 		}
 		var $table = $first.closest("table");
 		var cols = findDebitCreditColumnIndexes($table);
+		if (cols.debit >= 0 && cols.credit >= 0) {
+			var $firstRow = $table.find("tbody tr").has("input.checkforselect").first();
+			var tdCount = $firstRow.find("td").length;
+			var offset = tdCount - cols.cells;
+			if (offset >= 0 && offset <= 3) {
+				cols.debit += offset;
+				cols.credit += offset;
+			}
+		}
 		var sumDebit = 0.0;
 		var sumCredit = 0.0;
 		var nb = 0;
