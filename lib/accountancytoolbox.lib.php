@@ -194,6 +194,8 @@ function accountancytoolboxAdminSidebarStart($mainTab, $activeSubPage, $pageTitl
         }
         .atb-admin-sidebar a .fa, .atb-admin-sidebar a .fas,
         .atb-tva-sidebar a .fa, .atb-tva-sidebar a .fas { width: 16px; text-align: center; opacity: .8; }
+        .atb-admin-sidebar a.submenu, .atb-tva-sidebar a.submenu { position: relative; padding-left: 28px; }
+        .atb-admin-sidebar a.submenu::before, .atb-tva-sidebar a.submenu::before { content: "\2022"; position: absolute; left: 14px; color: var(--colortext, #999); opacity: .6; }
         .atb-admin-content, .atb-tva-content { flex: 1; min-width: 0; }
         @media (max-width: 820px) {
             .atb-admin-layout, .atb-tva-layout { flex-direction: column; }
@@ -204,8 +206,9 @@ function accountancytoolboxAdminSidebarStart($mainTab, $activeSubPage, $pageTitl
 	<nav class="atb-admin-sidebar" aria-label="<?php echo dol_escape_htmltag($ariaLabel); ?>">
 		<div class="atb-admin-sidebar-title"><?php echo dol_escape_htmltag($sidebarTitle); ?></div>
 		<?php foreach ($menuEntries as $key => $entry) {
-			$isActive = ($key === $activeSubPage) ? ' class="active"' : '';
-			echo '<a href="'.dol_escape_htmltag($entry['url']).'"'.$isActive.'>';
+			$class = ($key === $activeSubPage ? 'active' : '').(empty($entry['sub']) ? '' : ' submenu');
+			$classAttr = $class !== '' ? ' class="'.trim($class).'"' : '';
+			echo '<a href="'.dol_escape_htmltag($entry['url']).'"'.$classAttr.'>';
 			echo '<span class="fas '.dol_escape_htmltag($entry['icon']).'"></span>';
 			echo '<span>'.dol_escape_htmltag($entry['label']).'</span>';
 			echo '</a>';
@@ -1756,6 +1759,7 @@ function portalAdminMenuEntries()
                     'label' => $langs->transnoentitiesnoconv("ATBPortal"),
                     'url'   => dol_buildpath('/accountancytoolbox/admin/portal.php', 1),
                     'icon'  => 'fa-cog',
+                    'sub'   => 1,
             )
     );
 
@@ -1764,21 +1768,25 @@ function portalAdminMenuEntries()
                 'label' => $langs->transnoentitiesnoconv("Invitations"),
                 'url'   => dol_buildpath('/accountancytoolbox/admin/portal_invitations.php', 1),
                 'icon'  => 'fa-envelope-open-text',
+                'sub'   => 1,
         );
         $entries['accounts'] = array(
                 'label' => $langs->transnoentitiesnoconv("PortalAccounts"),
                 'url'   => dol_buildpath('/accountancytoolbox/admin/portal_accounts.php', 1),
                 'icon'  => 'fa-users',
+                'sub'   => 1,
         );
         $entries['transmissions'] = array(
                 'label' => $langs->transnoentitiesnoconv("Transmissions"),
                 'url'   => dol_buildpath('/accountancytoolbox/admin/portal_transmissions.php', 1),
                 'icon'  => 'fa-exchange-alt',
+                'sub'   => 1,
         );
         $entries['journal'] = array(
                 'label' => $langs->transnoentitiesnoconv("ATBPortalJournalTab"),
                 'url'   => dol_buildpath('/accountancytoolbox/admin/portal_journal.php', 1),
                 'icon'  => 'fa-shield-alt',
+                'sub'   => 1,
         );
     }
 
