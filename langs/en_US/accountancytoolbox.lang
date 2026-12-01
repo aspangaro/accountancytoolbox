@@ -145,3 +145,5 @@ ATBSelectedTotalsDebit=Debit
 ATBSelectedTotalsCredit=Credit
 ATBSelectedTotalsDiff=Gap
 ATBSelectedTotalsBalanced=Balanced
+ATBLetteringDiffActionLabel=Lettering with gap (658 / 758)
+ATBLetteringDiffErrNotAllowedSubledger=Lettering with gap OD (658 / 758) is restricted to customer (411), supplier (401) and employee (421/427) auxiliary accounts.

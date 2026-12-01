@@ -967,8 +967,16 @@ jQuery(document).ready(function($) {
 				return array('ok' => false, 'error' => $langs->trans('ATBLetteringDiffErrDifferentSubledger'));
 			}
 
-			if ($subledger === '' || strpos($subledger, '411') !== 0) {
-				return array('ok' => false, 'error' => $langs->trans('ATBLetteringDiffErrNotCustomer411'));
+			$allowedSubledgerPrefixes = array('411', '401', '421', '427');
+			$prefixAllowed = false;
+			foreach ($allowedSubledgerPrefixes as $allowedPrefix) {
+				if (strpos($subledger, $allowedPrefix) === 0) {
+					$prefixAllowed = true;
+					break;
+				}
+			}
+			if ($subledger === '' || !$prefixAllowed) {
+				return array('ok' => false, 'error' => $langs->trans('ATBLetteringDiffErrNotAllowedSubledger'));
 			}
 
 			$sumDebit += (float) $obj->debit;
@@ -1006,7 +1014,7 @@ jQuery(document).ready(function($) {
 	}
 
 	/**
-	 * Génère l'OD d'écart (411 <-> 658 ou 758) et applique le lettrage sur les lignes sélectionnées + la ligne 411 de l'OD.
+	 * Génère l'OD d'écart (compte général 41x <-> 658 ou 758) et applique le lettrage sur les lignes sélectionnées + la ligne auxiliaire de l'OD.
 	 *
 	 * @param  User   $user
 	 * @param  int[]  $ids
@@ -1052,7 +1060,7 @@ jQuery(document).ready(function($) {
 		$now = dol_now();
 		$docDate = $odDate ?: $now;
 
-		// Ligne 1 : compte client 411 + auxiliaire
+		// Ligne 1 : compte général (411/401/421/427) + auxiliaire
 		$bk411 = new BookKeeping($this->db);
 		$bk411->doc_date = $docDate;
 		$bk411->doc_type = $info['doc_type'] ?: 'lettering_diff';

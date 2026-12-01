@@ -1410,7 +1410,7 @@ ATBRevisionCyclesMenu=Nouveau cycle
 # Lettering with difference (OD 411 / 658-758)
 #
 ATBLetteringDiffSectionTitle=Lettrage avec écart
-ATBLetteringDiffActionLabel=Lettrage avec écart (411 / 658-758)
+ATBLetteringDiffActionLabel=Lettrage avec écart (658 / 758)
 ATBLetteringDiffMaxAmount=Montant maximum de l'écart autorisé
 ATBLetteringDiffMaxAmountDesc=Plafond absolu (en devise) pour générer automatiquement l'OD d'écart (0 = sans limite).
 ATBLetteringDiffJournal=Code journal d'OD
@@ -1425,7 +1425,7 @@ ATBLetteringDiffErrNoSelection=Aucune écriture sélectionnée.
 ATBLetteringDiffErrAlreadyLettered=Certaines écritures sélectionnées sont déjà lettrées.
 ATBLetteringDiffErrAlreadyValidated=Certaines écritures sélectionnées sont déjà validées ou clôturées.
 ATBLetteringDiffErrDifferentSubledger=Toutes les écritures doivent appartenir au même compte auxiliaire.
-ATBLetteringDiffErrNotCustomer411=Le lettrage avec écart OD (411 / 658-758) est réservé aux comptes auxiliaires clients (411).
+ATBLetteringDiffErrNotAllowedSubledger=Le lettrage avec écart OD (658 / 758) est réservé aux comptes auxiliaires clients (411), fournisseurs (401) et salariés (421/427).
 ATBLetteringDiffErrNotFound=Écritures introuvables.
 ATBLetteringDiffErrNoDiff=Aucun écart constaté : utilisez le lettrage standard.
 ATBLetteringDiffErrMaxExceeded=L'écart (%s) dépasse la limite autorisée dans la configuration (%s).
@@ -1436,9 +1436,9 @@ ATBLetteringDiffDebitSense=Écart débiteur : Crédit %s / Débit %s
 ATBLetteringDiffCreditSense=Écart créditeur : Débit %s / Crédit %s
 ATBLetteringDiffOdDate=Date de l'OD
 ATBLetteringDiffOdLabel=Libellé de l'OD
-ATBLetteringDiffOdLabelPlaceholder=Écart de lettrage client
-ATBLetteringDiffDefaultDebitLabel=Écart de lettrage client (658) - %s
-ATBLetteringDiffDefaultCreditLabel=Écart de lettrage client (758) - %s
+ATBLetteringDiffOdLabelPlaceholder=Écart de lettrage
+ATBLetteringDiffDefaultDebitLabel=Écart de lettrage (658) - %s
+ATBLetteringDiffDefaultCreditLabel=Écart de lettrage (758) - %s
 
 #
 # Support
