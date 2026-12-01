@@ -142,7 +142,7 @@ class modAccountancyToolbox extends DolibarrModules
 		$this->const = array(
 			1 => array('ACCOUNTANCYTOOLBOX_AUDIT_CUSTOMER_DURATION', 'chaine', '12', 'ATB_AuditAdminAnalysisDuration', 0, 'current', 0),
 			2 => array('ACCOUNTANCYTOOLBOX_AUDIT_SUPPLIER_DURATION', 'chaine', '12', 'ATB_AuditAdminAnalysisDuration', 0, 'current', 0),
-			// Portail comptable (fusion du module ComptaPortal)
+			// Portail comptable (fusion du module ATBPortal)
 			3 => array('ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_ENABLED', 'yesno', '1', 'ACCOUNTANCYTOOLBOX_PORTAL_PUBLIC_ENABLED', 0, 'current', 1),
 			4 => array('ACCOUNTANCYTOOLBOX_PORTAL_INVITATION_TTL_HOURS', 'chaine', '72', 'ACCOUNTANCYTOOLBOX_PORTAL_INVITATION_TTL_HOURS', 0, 'current', 1),
 			5 => array('ACCOUNTANCYTOOLBOX_PORTAL_SESSION_TTL_MINUTES', 'chaine', '60', 'ACCOUNTANCYTOOLBOX_PORTAL_SESSION_TTL_MINUTES', 0, 'current', 1),
@@ -376,7 +376,7 @@ class modAccountancyToolbox extends DolibarrModules
 		$this->rights[$r][5] = 'file';
 		$r++;
 
-		// Portail comptable (fusion du module ComptaPortal)
+		// Portail comptable (fusion du module ATBPortal)
 		$this->rights[$r][0] = $this->numero . sprintf("%02d", $r + 1);
 		$this->rights[$r][1] = 'Lire le portail comptable';
 		$this->rights[$r][3] = 1;
@@ -698,16 +698,16 @@ class modAccountancyToolbox extends DolibarrModules
 		);
 		$r++;
 
-		// Portail comptable (fusion du module ComptaPortal)
+		// Portail comptable (fusion du module ATBPortal)
 		$this->menu[$r] = array(
 			'fk_menu'   => 'fk_mainmenu=accountancy',
 			'type'      => 'left',
-			'titre'     => 'ComptaPortal',
+			'titre'     => 'ATBPortal',
 			'prefix'    => img_picto('', 'file-invoice-dollar', 'class="paddingright pictofixedwidth valignmiddle"'),
 			'mainmenu'  => 'accountancy',
 			'leftmenu'  => 'accountancytoolbox_portal',
 			'url'       => '/accountancytoolbox/portal/index.php',
-			'langs'     => 'accountancytoolbox@accountancytoolbox',
+			'langs'     => 'portal@accountancytoolbox',
 			'position'  => 1000,
 			'enabled'   => 'isModEnabled("accountancytoolbox")',
 			'perms'     => '$user->hasRight("accountancytoolbox", "portal", "read")',
@@ -722,7 +722,7 @@ class modAccountancyToolbox extends DolibarrModules
 			'mainmenu'  => 'accountancy',
 			'leftmenu'  => 'accountancytoolbox_portal_dashboard',
 			'url'       => '/accountancytoolbox/portal/index.php',
-			'langs'     => 'accountancytoolbox@accountancytoolbox',
+			'langs'     => 'portal@accountancytoolbox',
 			'position'  => 1001,
 			'enabled'   => 'isModEnabled("accountancytoolbox")',
 			'perms'     => '$user->hasRight("accountancytoolbox", "portal", "read")',
@@ -737,7 +737,7 @@ class modAccountancyToolbox extends DolibarrModules
 			'mainmenu'  => 'accountancy',
 			'leftmenu'  => 'accountancytoolbox_portal_invitations',
 			'url'       => '/accountancytoolbox/admin/portal_invitations.php',
-			'langs'     => 'accountancytoolbox@accountancytoolbox',
+			'langs'     => 'portal@accountancytoolbox',
 			'position'  => 1002,
 			'enabled'   => 'isModEnabled("accountancytoolbox")',
 			'perms'     => '$user->hasRight("accountancytoolbox", "portal", "write")',
@@ -752,7 +752,7 @@ class modAccountancyToolbox extends DolibarrModules
 			'mainmenu'  => 'accountancy',
 			'leftmenu'  => 'accountancytoolbox_portal_accounts',
 			'url'       => '/accountancytoolbox/admin/portal_accounts.php',
-			'langs'     => 'accountancytoolbox@accountancytoolbox',
+			'langs'     => 'portal@accountancytoolbox',
 			'position'  => 1003,
 			'enabled'   => 'isModEnabled("accountancytoolbox")',
 			'perms'     => '$user->hasRight("accountancytoolbox", "portal", "write")',
@@ -767,7 +767,7 @@ class modAccountancyToolbox extends DolibarrModules
 			'mainmenu'  => 'accountancy',
 			'leftmenu'  => 'accountancytoolbox_portal_transmissions',
 			'url'       => '/accountancytoolbox/admin/portal_transmissions.php',
-			'langs'     => 'accountancytoolbox@accountancytoolbox',
+			'langs'     => 'portal@accountancytoolbox',
 			'position'  => 1004,
 			'enabled'   => 'isModEnabled("accountancytoolbox")',
 			'perms'     => '$user->hasRight("accountancytoolbox", "portalaudit", "read")',
@@ -782,7 +782,7 @@ class modAccountancyToolbox extends DolibarrModules
 			'mainmenu'  => 'accountancy',
 			'leftmenu'  => 'accountancytoolbox_portal_setup',
 			'url'       => '/accountancytoolbox/admin/portal.php',
-			'langs'     => 'accountancytoolbox@accountancytoolbox',
+			'langs'     => 'portal@accountancytoolbox',
 			'position'  => 1005,
 			'enabled'   => 'isModEnabled("accountancytoolbox")',
 			'perms'     => '$user->hasRight("accountancytoolbox", "portalsetup", "write")',

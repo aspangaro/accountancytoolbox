@@ -302,9 +302,9 @@ class PortalAuth
 		require_once DOL_DOCUMENT_ROOT.'/core/class/CMailFile.class.php';
 		$from = portalEmailFrom();
 		$ttl = portalOtpTtlMinutes();
-		$subject = $langs->transnoentities('ComptaportalOtpEmailSubject');
-		$body = $langs->transnoentities('ComptaportalOtpEmailBody', $code, $ttl);
-		$body .= "\n\n".$langs->transnoentities('ComptaportalOtpEmailFooter');
+		$subject = $langs->transnoentities('ATBPortalOtpEmailSubject');
+		$body = $langs->transnoentities('ATBPortalOtpEmailBody', $code, $ttl);
+		$body .= "\n\n".$langs->transnoentities('ATBPortalOtpEmailFooter');
 		$body .= "\n\n----\n".$langs->transnoentities('KsidolCredit');
 		$mail = new CMailFile($subject, $email, $from, $body, array(), array(), array(), '', '', 0, 0, '', '', 'accountancytoolbox-portal-otp', '', 'standard', $from);
 		return (bool) $mail->sendfile();
@@ -484,12 +484,12 @@ class PortalAuth
 
 		$body = '';
 		if ((string) $firstname !== '') {
-			$body .= '<p>'.dol_escape_htmltag($langs->transnoentities('ComptaportalMsgHello', $firstname)).'</p>';
+			$body .= '<p>'.dol_escape_htmltag($langs->transnoentities('ATBPortalMsgHello', $firstname)).'</p>';
 		}
 		$body .= '<p>'.dol_escape_htmltag($langs->transnoentities('ConfirmationEmailIntro', $companyName)).'</p>';
 		$body .= '<p>'.dol_escape_htmltag($langs->transnoentities('ConfirmationEmailLogin', $email)).'<br>'
 			.dol_escape_htmltag($langs->transnoentities('ConfirmationEmailPasswordNote')).'</p>';
-		$body .= portalHtmlButton($portalUrl, $langs->transnoentities('ComptaportalConnectButton'));
+		$body .= portalHtmlButton($portalUrl, $langs->transnoentities('ATBPortalConnectButton'));
 		$body .= '<p>----<br>'.dol_escape_htmltag($langs->transnoentities('KsidolCredit')).'</p>';
 
 		$mail = new CMailFile($subject, $email, $from, $body, array(), array(), array(), '', '', 0, 1, '', '', 'accountancytoolbox-portal-account-confirm', '', 'standard', $from);

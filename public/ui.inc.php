@@ -24,7 +24,7 @@ function portalPublicHeader($title, $account = false)
 		$mysoc = new stdClass();
 	}
 	$socName = isset($mysoc->name) ? (string) $mysoc->name : '';
-	$portalTitle = getDolGlobalString('ACCOUNTANCYTOOLBOX_PORTAL_PORTAL_TITLE', $langs->trans('ComptaPortal'));
+	$portalTitle = getDolGlobalString('ACCOUNTANCYTOOLBOX_PORTAL_PORTAL_TITLE', $langs->trans('ATBPortal'));
 	header('Content-Type: text/html; charset=UTF-8');
 	header('X-Frame-Options: DENY');
 	header('X-Content-Type-Options: nosniff');
@@ -40,10 +40,10 @@ function portalPublicHeader($title, $account = false)
 	print '<link rel="stylesheet" href="../css/public.css?v=1.2.0"><script src="../js/public.js?v=1.2.0" defer></script></head>';
 	// Libellés de la prévisualisation portés par le body : le script reste un asset
 	// statique sans chaîne en dur, et les textes restent traduits par Dolibarr.
-	print '<body data-cp-label-newtab="'.dol_escape_htmltag($langs->trans('ComptaportalOpenInNewTab')).'"';
+	print '<body data-cp-label-newtab="'.dol_escape_htmltag($langs->trans('ATBPortalOpenInNewTab')).'"';
 	print ' data-cp-label-download="'.dol_escape_htmltag($langs->trans('Download')).'"';
 	print ' data-cp-label-close="'.dol_escape_htmltag($langs->trans('Close')).'"';
-	print ' data-cp-label-copied="'.dol_escape_htmltag($langs->trans('ComptaportalCopied')).'">';
+	print ' data-cp-label-copied="'.dol_escape_htmltag($langs->trans('ATBPortalCopied')).'">';
 	print '<header class="cp-header"><div class="cp-brand"><strong>'.dol_escape_htmltag($portalTitle).'</strong>';
 	print '<span>'.dol_escape_htmltag($socName).'</span></div>';
 	if ($account) {
@@ -77,8 +77,8 @@ function portalPublicFooter()
 	global $langs;
 	// Signature de l'éditeur, en simple lien cliquable : aucune ressource distante n'est
 	// chargée par la page (ni image, ni script, ni police externe).
-	print '</main><footer class="cp-footer">'.$langs->trans('ComptaPortalSecurityFooter');
-	print '<div class="cp-credit">'.$langs->trans('ComptaportalMadeBy').' <a href="https://ksidol.io" target="_blank" rel="noopener">ksidol.io</a></div>';
+	print '</main><footer class="cp-footer">'.$langs->trans('ATBPortalSecurityFooter');
+	print '<div class="cp-credit">'.$langs->trans('ATBPortalMadeBy').' <a href="https://ksidol.io" target="_blank" rel="noopener">ksidol.io</a></div>';
 	print '</footer></body></html>';
 }
 

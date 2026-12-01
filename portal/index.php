@@ -52,7 +52,7 @@ if (!$res) {
 	die("Include of main fails");
 }require_once __DIR__.'/../lib/accountancytoolbox.lib.php';
 
-$langs->load('accountancytoolbox@accountancytoolbox');
+$langs->loadLangs(array('accountancytoolbox@accountancytoolbox', 'portal@accountancytoolbox'));
 if (empty($user->rights->accountancytoolbox->portal->read)) accessforbidden();
 
 $sql = "SELECT (SELECT COUNT(*) FROM ".$db->prefix()."accountancytoolbox_portal_account WHERE entity = ".((int)$conf->entity)." AND status = 1) as accounts,";
@@ -61,12 +61,12 @@ $sql .= " (SELECT COUNT(*) FROM ".$db->prefix()."accountancytoolbox_portal_trans
 $resql = $db->query($sql);
 $stats = $resql ? $db->fetch_object($resql) : (object) array('accounts'=>0,'invitations'=>0,'transmissions'=>0);
 
-llxHeader('', $langs->trans('ComptaPortal'));
-print load_fiche_titre($langs->trans('ComptaPortal'), '', 'file-invoice-dollar');
+llxHeader('', $langs->trans('ATBPortal'));
+print load_fiche_titre($langs->trans('ATBPortal'), '', 'file-invoice-dollar');
 print '<div class="fichecenter"><div class="atb-portal-kpi"><strong>'.((int)$stats->accounts).'</strong>'.$langs->trans('ActivePortalAccounts').'</div>';
 print '<div class="atb-portal-kpi"><strong>'.((int)$stats->invitations).'</strong>'.$langs->trans('PendingInvitations').'</div>';
 print '<div class="atb-portal-kpi"><strong>'.((int)$stats->transmissions).'</strong>'.$langs->trans('TransmissionsLast30Days').'</div></div>';
-print '<br><div class="info">'.$langs->trans('ComptaPortalDashboardHelp').'</div>';
+print '<br><div class="info">'.$langs->trans('ATBPortalDashboardHelp').'</div>';
 print '<br><a class="butAction" href="'.dol_buildpath('/accountancytoolbox/admin/portal_invitations.php',1).'">'.$langs->trans('CreateInvitation').'</a>';
 print '<a class="butAction" target="_blank" rel="noopener" href="'.portalPublicBaseUrl().'/index.php">'.$langs->trans('OpenPublicPortal').'</a>';
 llxFooter();

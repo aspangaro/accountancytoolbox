@@ -24,7 +24,7 @@ header('Cache-Control: max-age=3600');
 .atb-portal-kpi{display:inline-block;min-width:180px;padding:16px;margin:6px;border:1px solid #ddd;border-radius:6px}
 .atb-portal-kpi strong{font-size:1.8em;display:block}
 
-/* ================= ComptaPortal UI — design module (scoped .cp-ui) ================= */
+/* ================= ATBPortal UI — design module (scoped .cp-ui) ================= */
 .cp-ui{--cp-primary:#2563eb;--cp-ink:#0f172a;--cp-muted:#64748b}
 .cp-cards{display:flex;flex-wrap:wrap;gap:14px;margin:6px 0 20px}
 .cp-card{flex:1 1 180px;min-width:168px;background:#fff;border:1px solid #e6e9ef;border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(16,24,40,.06);position:relative;overflow:hidden;transition:transform .12s ease,box-shadow .12s ease}

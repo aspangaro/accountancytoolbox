@@ -86,4 +86,4 @@ require_once DOL_DOCUMENT_ROOT.'/core/class/translate.class.php';
 $langs = new Translate('', $conf);
 $langs->setDefaultLang($portalLang);
 $langs->load('main');
-$langs->load('accountancytoolbox@accountancytoolbox');
+$langs->loadLangs(array('accountancytoolbox@accountancytoolbox', 'portal@accountancytoolbox'));

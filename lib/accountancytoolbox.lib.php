@@ -1102,14 +1102,14 @@ function capitalsharedPrepareHead($object)
 }
 
 /* =====================================================================
- * Portail comptable (fusion du module ComptaPortal)
+ * Portail comptable (fusion du module ATBPortal)
  * ===================================================================== */
 
 function portalAdminPrepareHead()
 {
 	global $langs, $conf, $user;
 
-	$langs->load('accountancytoolbox@accountancytoolbox');
+	$langs->loadLangs(array('accountancytoolbox@accountancytoolbox', 'portal@accountancytoolbox'));
 	$head = array();
 	$h = 0;
 	$head[$h][0] = dol_buildpath('/accountancytoolbox/admin/portal.php', 1);
@@ -1129,7 +1129,7 @@ function portalAdminPrepareHead()
 	$head[$h][2] = 'transmissions';
 	$h++;
 	$head[$h][0] = dol_buildpath('/accountancytoolbox/admin/portal_journal.php', 1);
-	$head[$h][1] = $langs->trans('ComptaPortalJournalTab');
+	$head[$h][1] = $langs->trans('ATBPortalJournalTab');
 	$head[$h][2] = 'journal';
 	$h++;
 
@@ -1146,7 +1146,7 @@ function portalAdminPrepareHead()
 function portalEventLabel($langs, $type)
 {
 	$type = (string) $type;
-	$key = 'ComptaPortalEvent_'.$type;
+	$key = 'ATBPortalEvent_'.$type;
 	$label = $langs->trans($key);
 	if ($label !== $key) {
 		return $label;
@@ -1317,7 +1317,7 @@ function portalDefaultEmailBody()
 	global $langs, $mysoc;
 
 	if (is_object($langs)) {
-		$langs->load('accountancytoolbox@accountancytoolbox');
+		$langs->loadLangs(array('accountancytoolbox@accountancytoolbox', 'portal@accountancytoolbox'));
 	}
 	$companyName = (is_object($mysoc) && !empty($mysoc->name)) ? $mysoc->name : '';
 	$t = function ($key, $arg = null) use ($langs) {
@@ -1332,9 +1332,9 @@ function portalDefaultEmailBody()
 
 	// Corps sobre : ce mail accompagne l'ENVOI DE DOCUMENTS (pas une invitation/présentation).
 	$parts = array();
-	$parts[] = '<p>'.$esc($t('ComptaportalMsgGreeting')).'</p>';
-	$parts[] = '<p>'.$esc($t('ComptaportalDocMailIntro', $companyName)).'</p>';
-	$parts[] = '<p>'.$esc($t('ComptaportalMsgClosing')).'</p>';
+	$parts[] = '<p>'.$esc($t('ATBPortalMsgGreeting')).'</p>';
+	$parts[] = '<p>'.$esc($t('ATBPortalDocMailIntro', $companyName)).'</p>';
+	$parts[] = '<p>'.$esc($t('ATBPortalMsgClosing')).'</p>';
 	$signature = portalCompanySignature();
 	if ($signature !== '') {
 		// $keepn=1 pour conserver les \n, puis nl2br -> vrais retours à la ligne (corrige les « n » parasites).
@@ -1450,9 +1450,9 @@ function portalExpenseStatuses()
 function portalExpenseStatusPresets()
 {
 	return array(
-		'5,6' => 'ComptaportalExpenseStatusesApprovedPaid',
-		'2,5,6' => 'ComptaportalExpenseStatusesWithValidated',
-		'6' => 'ComptaportalExpenseStatusesPaidOnly',
+		'5,6' => 'ATBPortalExpenseStatusesApprovedPaid',
+		'2,5,6' => 'ATBPortalExpenseStatusesWithValidated',
+		'6' => 'ATBPortalExpenseStatusesPaidOnly',
 	);
 }
 
@@ -1479,9 +1479,9 @@ function portalAttachmentsMode()
 function portalAttachmentsModes()
 {
 	return array(
-		0 => 'ComptaportalAttachmentsNone',
-		1 => 'ComptaportalAttachmentsExpenseOnly',
-		2 => 'ComptaportalAttachmentsAllSources',
+		0 => 'ATBPortalAttachmentsNone',
+		1 => 'ATBPortalAttachmentsExpenseOnly',
+		2 => 'ATBPortalAttachmentsAllSources',
 	);
 }
 
@@ -1616,7 +1616,7 @@ function portalAdminMenuEntries()
 {
 	global $langs;
 
-	$langs->load("accountancytoolbox@accountancytoolbox");
+	$langs->loadLangs(array("accountancytoolbox@accountancytoolbox", "portal@accountancytoolbox"));
 
 	return array(
 		'accountant' => array(
@@ -1645,7 +1645,7 @@ function portalAdminMenuEntries()
 			'icon'  => 'fa-exchange-alt',
 		),
 		'journal' => array(
-			'label' => $langs->transnoentitiesnoconv("ComptaPortalJournalTab"),
+			'label' => $langs->transnoentitiesnoconv("ATBPortalJournalTab"),
 			'url'   => dol_buildpath('/accountancytoolbox/admin/portal_journal.php', 1),
 			'icon'  => 'fa-shield-alt',
 		),
@@ -1663,14 +1663,14 @@ function portalAdminLayoutStart($activeSubPage, $pageTitle)
 {
 	global $langs;
 
-	$langs->load("accountancytoolbox@accountancytoolbox");
+	$langs->loadLangs(array("accountancytoolbox@accountancytoolbox", "portal@accountancytoolbox"));
 
 	accountancytoolboxAdminSidebarStart(
 		'accountant',
 		$activeSubPage,
 		$pageTitle,
-		$langs->trans("ComptaPortal"),
-		$langs->trans("ComptaPortal"),
+		$langs->trans("ATBPortal"),
+		$langs->trans("ATBPortal"),
 		portalAdminMenuEntries()
 	);
 }

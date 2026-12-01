@@ -40,12 +40,12 @@ if ($rawToken) {
 	// accompagné des deux valeurs à reporter dans le logiciel comptable.
 	print '<div class="cp-alert cp-alert-info"><b>'.$langs->trans('CopyTokenNow').'</b>';
 	print '<div class="cp-token-box"><input class="cp-token-value" type="text" readonly value="'.dol_escape_htmltag($rawToken).'" onclick="this.select()">';
-	print '<button type="button" class="cp-button cp-button-small" data-cp-copy=".cp-token-value">'.$langs->trans('ComptaportalCopyButton').'</button></div>';
-	print '<div class="cp-token-config"><b>'.$langs->trans('ComptaportalTokenReadyToUse').'</b>';
+	print '<button type="button" class="cp-button cp-button-small" data-cp-copy=".cp-token-value">'.$langs->trans('ATBPortalCopyButton').'</button></div>';
+	print '<div class="cp-token-config"><b>'.$langs->trans('ATBPortalTokenReadyToUse').'</b>';
 	print '<div class="cp-token-box"><input class="cp-token-url" type="text" readonly value="'.dol_escape_htmltag($apiUrl).'" onclick="this.select()">';
-	print '<button type="button" class="cp-button cp-button-secondary cp-button-small" data-cp-copy=".cp-token-url">'.$langs->trans('ComptaportalCopyButton').'</button></div>';
+	print '<button type="button" class="cp-button cp-button-secondary cp-button-small" data-cp-copy=".cp-token-url">'.$langs->trans('ATBPortalCopyButton').'</button></div>';
 	print '<div class="cp-token-box"><input class="cp-token-header" type="text" readonly value="Authorization: Bearer '.dol_escape_htmltag($rawToken).'" onclick="this.select()">';
-	print '<button type="button" class="cp-button cp-button-secondary cp-button-small" data-cp-copy=".cp-token-header">'.$langs->trans('ComptaportalCopyButton').'</button></div></div>';
+	print '<button type="button" class="cp-button cp-button-secondary cp-button-small" data-cp-copy=".cp-token-header">'.$langs->trans('ATBPortalCopyButton').'</button></div></div>';
 	print '</div>';
 }
 print '<section class="cp-card"><h2>'.$langs->trans('CreateApiToken').'</h2><form method="post"><input type="hidden" name="csrf" value="'.dol_escape_htmltag(PortalAuth::csrfToken()).'"><input type="hidden" name="action" value="create"><div class="cp-form-grid"><div class="cp-field"><label>'.$langs->trans('Label').'</label><input name="label" required></div><div class="cp-field"><label>'.$langs->trans('ValidityDays').'</label><input type="number" name="expires_days" value="365" min="1" max="3650"></div></div><div class="cp-actions"><button class="cp-button">'.$langs->trans('Create').'</button></div></form></section>';
@@ -58,7 +58,7 @@ foreach ($list as $token) {
 	print '</td></tr>';
 }
 print '</table>';
-print '<p class="cp-muted">'.$langs->trans('ComptaportalTokenPrefixHelp').'</p>';
+print '<p class="cp-muted">'.$langs->trans('ATBPortalTokenPrefixHelp').'</p>';
 print '</div></section>';
 print '<section class="cp-card"><h2>'.$langs->trans('ApiIntegrationTitle').'</h2>';
 print '<p class="cp-muted">'.$langs->trans('ApiIntegrationIntro').'</p>';

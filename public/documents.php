@@ -39,7 +39,7 @@ print '<section class="cp-card"><form method="get"><div class="cp-form-grid">';
 print '<div class="cp-field"><label>'.$langs->trans('DateStart').'</label><input type="date" name="date_start" value="'.dol_escape_htmltag($filters['date_start']).'"></div>';
 print '<div class="cp-field"><label>'.$langs->trans('DateEnd').'</label><input type="date" name="date_end" value="'.dol_escape_htmltag($filters['date_end']).'"></div>';
 print '<div class="cp-field"><label>'.$langs->trans('Source').'</label><select name="source"><option value="all">'.$langs->trans('All').'</option><option value="customer"'.($filters['source']==='customer'?' selected':'').'>'.$langs->trans('Customers').'</option><option value="supplier"'.($filters['source']==='supplier'?' selected':'').'>'.$langs->trans('Suppliers').'</option>';
-if ($expenseEnabled) print '<option value="expense"'.($filters['source']==='expense'?' selected':'').'>'.$langs->trans('ComptaportalExpenseReports').'</option>';
+if ($expenseEnabled) print '<option value="expense"'.($filters['source']==='expense'?' selected':'').'>'.$langs->trans('ATBPortalExpenseReports').'</option>';
 print '</select></div>';
 print '<div class="cp-field"><label>'.$langs->trans('DocumentType').'</label><select name="type"><option value="all">'.$langs->trans('All').'</option><option value="invoice"'.($filters['type']==='invoice'?' selected':'').'>'.$langs->trans('Invoice').'</option><option value="credit"'.($filters['type']==='credit'?' selected':'').'>'.$langs->trans('CreditNote').'</option><option value="deposit"'.($filters['type']==='deposit'?' selected':'').'>'.$langs->trans('DepositInvoice').'</option><option value="situation"'.($filters['type']==='situation'?' selected':'').'>'.$langs->trans('SituationInvoice').'</option></select></div>';
 print '<div class="cp-field"><label>'.$langs->trans('ThirdParty').'</label><select name="thirdparty_id"><option value="0">'.$langs->trans('All').'</option>';
@@ -47,7 +47,7 @@ foreach ($thirdparties as $thirdparty) print '<option value="'.$thirdparty['id']
 print '</select></div>';
 // Une note de frais appartient à un salarié, pas à un tiers : filtre dédié, sans effet sur les factures.
 if ($expenseEnabled) {
-	print '<div class="cp-field"><label>'.$langs->trans('ComptaportalEmployee').'</label><select name="employee_id"><option value="0">'.$langs->trans('All').'</option>';
+	print '<div class="cp-field"><label>'.$langs->trans('ATBPortalEmployee').'</label><select name="employee_id"><option value="0">'.$langs->trans('All').'</option>';
 	foreach ($employees as $employee) print '<option value="'.$employee['id'].'"'.($filters['employee_id']==$employee['id']?' selected':'').'>'.dol_escape_htmltag($employee['name']).'</option>';
 	print '</select></div>';
 }
@@ -55,8 +55,8 @@ print '<div class="cp-field"><label>'.$langs->trans('Transmission').'</label><se
 print '</div><div class="cp-actions"><button class="cp-button" type="submit">'.$langs->trans('ApplyFilters').'</button></div></form></section>';
 
 print '<form method="post" action="export.php"><input type="hidden" name="csrf" value="'.dol_escape_htmltag(PortalAuth::csrfToken()).'">';
-$sourceLabels = array('customer' => 'Customers', 'supplier' => 'Suppliers', 'expense' => 'ComptaportalExpenseReports');
-print '<section class="cp-card"><div class="cp-table-wrap"><table class="cp-table"><thead><tr><th><input type="checkbox" id="cp-select-all"></th><th>'.$langs->trans('Reference').'</th><th>'.$langs->trans('Source').'</th><th>'.$langs->trans('Type').'</th><th>'.$langs->trans('Date').'</th><th>'.$langs->trans('ThirdParty').' / '.$langs->trans('ComptaportalEmployee').'</th><th>'.$langs->trans('AmountHT').'</th><th>'.$langs->trans('AmountVAT').'</th><th>'.$langs->trans('AmountTTC').'</th><th>'.$langs->trans('Format').'</th><th>'.$langs->trans('ComptaportalAttachments').'</th><th>'.$langs->trans('Transmission').'</th><th>'.$langs->trans('Action').'</th></tr></thead><tbody>';
+$sourceLabels = array('customer' => 'Customers', 'supplier' => 'Suppliers', 'expense' => 'ATBPortalExpenseReports');
+print '<section class="cp-card"><div class="cp-table-wrap"><table class="cp-table"><thead><tr><th><input type="checkbox" id="cp-select-all"></th><th>'.$langs->trans('Reference').'</th><th>'.$langs->trans('Source').'</th><th>'.$langs->trans('Type').'</th><th>'.$langs->trans('Date').'</th><th>'.$langs->trans('ThirdParty').' / '.$langs->trans('ATBPortalEmployee').'</th><th>'.$langs->trans('AmountHT').'</th><th>'.$langs->trans('AmountVAT').'</th><th>'.$langs->trans('AmountTTC').'</th><th>'.$langs->trans('Format').'</th><th>'.$langs->trans('ATBPortalAttachments').'</th><th>'.$langs->trans('Transmission').'</th><th>'.$langs->trans('Action').'</th></tr></thead><tbody>';
 foreach ($rows as $row) {
 	$key = $row['source'].':'.$row['id'];
 	$party = $row['source'] === 'expense' ? $row['employee'] : $row['thirdparty'];
@@ -73,7 +73,7 @@ foreach ($rows as $row) {
 	if ($canOpen) {
 		print '<a class="cp-badge" target="_blank" rel="noopener" data-cp-preview="1" data-cp-mime="application/pdf"';
 		print ' data-cp-title="'.dol_escape_htmltag($row['ref']).'" data-cp-download="'.dol_escape_htmltag($baseUrl).'"';
-		print ' title="'.dol_escape_htmltag($langs->trans('ComptaportalOpenDocument')).'" href="'.dol_escape_htmltag($baseUrl.'&inline=1').'">'.dol_escape_htmltag($row['format']).'</a>';
+		print ' title="'.dol_escape_htmltag($langs->trans('ATBPortalOpenDocument')).'" href="'.dol_escape_htmltag($baseUrl.'&inline=1').'">'.dol_escape_htmltag($row['format']).'</a>';
 	} else {
 		print '<span class="cp-badge">'.dol_escape_htmltag($row['format'] ?: $langs->trans('FileUnavailable')).'</span>';
 	}
@@ -95,7 +95,7 @@ foreach ($rows as $row) {
 	print '</td><td>'.dol_escape_htmltag($row['last_transmission'] ?: $langs->trans('Never')).'</td>';
 	// Un document porteur de justificatifs se télécharge en archive complète : le libellé
 	// le dit, pour que personne ne croie repartir avec la seule pièce principale.
-	$downloadTitle = $attachments > 0 ? $langs->trans('ComptaportalDownloadBundleHelp') : $langs->trans('Download');
+	$downloadTitle = $attachments > 0 ? $langs->trans('ATBPortalDownloadBundleHelp') : $langs->trans('Download');
 	print '<td>'.($row['file_available'] ? '<a title="'.dol_escape_htmltag($downloadTitle).'" href="'.dol_escape_htmltag($baseUrl).'">'.$langs->trans('Download').($attachments > 0 ? ' ('.((int) $attachments + 1).')' : '').'</a>' : '-').'</td></tr>';
 }
 if (empty($rows)) print '<tr><td colspan="13">'.$langs->trans('NoRecordFound').'</td></tr>';
