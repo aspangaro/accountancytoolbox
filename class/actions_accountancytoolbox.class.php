@@ -769,12 +769,25 @@ jQuery(document).ready(function($) {
 	function findDebitCreditColumnIndexes($table) {
 		var debitIdx = -1;
 		var creditIdx = -1;
-		$table.find("thead tr").has("th").first().find("th").each(function(i) {
-			var txt = $.trim($(this).text().toLowerCase());
-			if (debitIdx === -1 && (txt.indexOf("débit") !== -1 || txt.indexOf("debit") !== -1)) {
-				debitIdx = i;
-			} else if (creditIdx === -1 && (txt.indexOf("crédit") !== -1 || txt.indexOf("credit") !== -1)) {
-				creditIdx = i;
+		var $rows = $table.find("thead tr");
+		if ($rows.length === 0) {
+			$rows = $table.find("tr.liste_titre");
+		}
+		$rows.each(function() {
+			var rowDebit = -1;
+			var rowCredit = -1;
+			$(this).children("th,td").each(function(i) {
+				var txt = $.trim($(this).text().toLowerCase());
+				if (rowDebit === -1 && (txt.indexOf("débit") !== -1 || txt.indexOf("debit") !== -1)) {
+					rowDebit = i;
+				} else if (rowCredit === -1 && (txt.indexOf("crédit") !== -1 || txt.indexOf("credit") !== -1)) {
+					rowCredit = i;
+				}
+			});
+			if (rowDebit >= 0 && rowCredit >= 0) {
+				debitIdx = rowDebit;
+				creditIdx = rowCredit;
+				return false;
 			}
 		});
 		return { debit: debitIdx, credit: creditIdx };
@@ -794,19 +807,25 @@ jQuery(document).ready(function($) {
 			var $tr = $(this).closest("tr");
 			var d = null;
 			var c = null;
-			if (cols.debit >= 0) {
+			if (cols.debit >= 0 && cols.credit >= 0) {
 				d = parseAmountText($tr.find("td").eq(cols.debit).text());
-			}
-			if (cols.credit >= 0) {
 				c = parseAmountText($tr.find("td").eq(cols.credit).text());
-			}
-			if (d === null || c === null) {
+				if (d === null) { d = 0.0; }
+				if (c === null) { c = 0.0; }
+			} else {
 				var $numeric = $tr.find("td[class*=right]").filter(function() {
 					return parseAmountText($(this).text()) !== null;
-				}).slice(-2);
-				if ($numeric.length >= 2) {
-						d = parseAmountText($numeric.first().text());
-						c = parseAmountText($numeric.last().text());
+				});
+				if ($numeric.length >= 3) {
+					$numeric = $numeric.slice($numeric.length - 3, $numeric.length - 1);
+				} else if ($numeric.length === 2) {
+					$numeric = $numeric.slice(0, 2);
+				} else {
+					$numeric = $();
+				}
+				if ($numeric.length === 2) {
+					d = parseAmountText($numeric.first().text());
+					c = parseAmountText($numeric.last().text());
 				}
 			}
 			if (d !== null) {
