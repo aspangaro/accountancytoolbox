@@ -34,5 +34,5 @@ if (portalCsvHas($portalAccount['permissions'], 'api')) {
 print '</div></section>';
 
 // Mention éditeur (non configurable).
-print '<section class="cp-card"><p class="cp-muted">'.$langs->trans('KsidolCredit').'</p></section>';
+print '<section class="cp-card"><p class="cp-muted">'.$langs->transnoentities('ATBPortalCredit').'</p></section>';
 portalPublicFooter();

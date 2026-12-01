@@ -1308,7 +1308,7 @@ function portalCompanySignature()
  *
  * Used to pre-fill ACCOUNTANCYTOOLBOX_PORTAL_EMAIL_BODY. Returns HTML (the field is edited
  * with the native Dolibarr WYSIWYG editor and the e-mails are sent as HTML).
- * The KSIDol.io credit stays appended by the mailer and is not part of this text.
+ * The DoliCompta+ credit stays appended by the mailer and is not part of this text.
  *
  * @return string HTML
  */
@@ -1362,14 +1362,136 @@ function portalEmailBody()
  *
  * @param string $url Target URL
  * @param string $label Button label
+ * @param string $color Button background color (charte graphique), default blue
  * @return string HTML
  */
-function portalHtmlButton($url, $label)
+function portalHtmlButton($url, $label, $color = '')
 {
+	if ($color === '') {
+		$color = getDolGlobalString('ACCOUNTANCYTOOLBOX_PORTAL_BUTTON_COLOR', '#2f6db3');
+	}
 	return '<p style="text-align:center;margin:24px 0;">'
-		.'<a href="'.dol_escape_htmltag($url).'" style="background:#2f6db3;color:#ffffff;padding:12px 24px;'
+		.'<a href="'.dol_escape_htmltag($url).'" style="background:'.dol_escape_htmltag($color).';color:#ffffff;padding:12px 24px;'
 		.'border-radius:6px;text-decoration:none;font-weight:bold;display:inline-block;">'
 		.dol_escape_htmltag($label).'</a></p>';
+}
+
+/**
+ * Couleur du bouton des e-mails du portail (charte graphique de la société émettrice).
+ *
+ * @return string
+ */
+function portalButtonColor()
+{
+	$color = getDolGlobalString('ACCOUNTANCYTOOLBOX_PORTAL_BUTTON_COLOR', '#2f6db3');
+	return $color !== '' ? $color : '#2f6db3';
+}
+
+/**
+ * Logo léger de la société émettrice, encodé en data URI pour l'e-mail d'invitation.
+ *
+ * @return string
+ */
+function portalInvitationEmailLogo()
+{
+	$logo = getDolGlobalString('MAIN_LOGO');
+	if ($logo === '') {
+		return '';
+	}
+	$candidates = array(
+		DOL_DATA_ROOT.'/mycompany/logos/thumbs/small_'.$logo,
+		DOL_DATA_ROOT.'/mycompany/logos/'.$logo,
+	);
+	$mimes = array('png' => 'image/png', 'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'gif' => 'image/gif');
+	foreach ($candidates as $path) {
+		$ext = strtolower((string) pathinfo($path, PATHINFO_EXTENSION));
+		if (!is_file($path) || filesize($path) > 100000 || !isset($mimes[$ext])) {
+			continue;
+		}
+		return 'data:'.$mimes[$ext].';base64,'.base64_encode((string) file_get_contents($path));
+	}
+	return '';
+}
+
+/**
+ * Bloc signature de l'e-mail d'invitation : émetteur, société et coordonnées.
+ *
+ * @return string Texte brut, lignes séparées par "\n"
+ */
+function portalInvitationSignature()
+{
+	global $langs, $mysoc, $user;
+
+	$lines = array();
+	if (is_object($user)) {
+		$emitterName = trim($user->getFullName($langs));
+		$job = trim((string) (isset($user->job) ? $user->job : ''));
+		if ($emitterName !== '') {
+			$lines[] = $emitterName.($job !== '' ? ' — '.$job : '');
+		}
+	}
+	if (is_object($mysoc) && !empty($mysoc->name)) {
+		$lines[] = $mysoc->name;
+	}
+	$contact = array();
+	if (is_object($mysoc)) {
+		if (!empty($mysoc->phone)) {
+			$contact[] = $mysoc->phone;
+		}
+		if (!empty($mysoc->email)) {
+			$contact[] = $mysoc->email;
+		}
+		if (!empty($mysoc->url)) {
+			$contact[] = $mysoc->url;
+		}
+	}
+	if (!empty($contact)) {
+		$lines[] = implode(' | ', $contact);
+	}
+	return implode("\n", $lines);
+}
+
+/**
+ * Construit l'objet et le corps HTML de l'e-mail d'invitation au portail (lien d'activation).
+ *
+ * @param string $url       Lien d'activation personnel (jeton à usage unique)
+ * @param string $firstname Prénom du destinataire (facultatif)
+ * @return array{subject:string,html:string}
+ */
+function portalBuildInvitationEmail($url, $firstname = '')
+{
+	global $langs, $mysoc;
+
+	$companyName = (is_object($mysoc) && !empty($mysoc->name)) ? $mysoc->name : '';
+	$ttl = max(1, (int) getDolGlobalInt('ACCOUNTANCYTOOLBOX_PORTAL_INVITATION_TTL_HOURS', 72));
+
+	$html = '';
+	$logo = portalInvitationEmailLogo();
+	if ($logo !== '') {
+		$html .= '<p style="margin:0 0 12px;"><img src="'.$logo.'" width="150" alt="'.dol_escape_htmltag($companyName).'"></p>';
+	}
+	$greeting = trim((string) $firstname) !== ''
+		? $langs->transnoentities('ATBPortalMsgHello', $firstname)
+		: $langs->transnoentities('ATBPortalMsgGreeting');
+	$html .= '<p>'.dol_escape_htmltag($greeting).'</p>';
+	$html .= '<p>'.dol_escape_htmltag($langs->transnoentities('ATBPortalInvitationEmailIntro', $companyName)).'</p>';
+	$html .= '<p>'.dol_escape_htmltag($langs->transnoentities('ATBPortalInvitationFeaturesTitle')).'</p>';
+	$html .= '<ul>';
+	for ($i = 1; $i <= 3; $i++) {
+		$html .= '<li>'.dol_escape_htmltag($langs->transnoentities('ATBPortalInvitationFeature'.$i)).'</li>';
+	}
+	$html .= '</ul>';
+	$html .= '<p>'.dol_escape_htmltag($langs->transnoentities('ATBPortalInvitationActivation')).'</p>';
+	$html .= portalHtmlButton($url, $langs->transnoentities('ATBPortalAccessPortalButton'), portalButtonColor());
+	$html .= '<p style="font-size:.9em;color:#666;">'.dol_escape_htmltag($langs->transnoentities('ATBPortalInvitationLinkHelp', $ttl, $url)).'</p>';
+	$html .= '<p>'.dol_escape_htmltag($langs->transnoentities('ATBPortalInvitationClosing')).'</p>';
+	$html .= '<p>'.dol_escape_htmltag($langs->transnoentities('ATBPortalBestRegards')).'<br>'.nl2br(dol_escape_htmltag(portalInvitationSignature(), 0, 1)).'</p>';
+	$html .= '<p>----<br>'.$langs->transnoentities('ATBPortalCredit').'</p>';
+
+	return array(
+		'subject' => $langs->transnoentities('ATBPortalInvitationEmailSubject', $companyName),
+		'html' => $html,
+	);
 }
 
 /**

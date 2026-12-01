@@ -167,8 +167,8 @@ class PortalExportService
                 $body = is_object($langs) ? $langs->trans('DefaultExportEmailBody') : 'Veuillez trouver en pièce jointe les documents comptables sélectionnés.';
             }
         }
-        // Signature KSIDol.io ajoutée à chaque e-mail.
-        $body .= '<p>----<br>'.dol_escape_htmltag(is_object($langs) ? $langs->transnoentities('KsidolCredit') : 'Réalisation KSIDol.io - support : support@ksidol.io').'</p>';
+        // Signature DoliCompta+ ajoutée à chaque e-mail.
+        $body .= '<p>----<br>'.(is_object($langs) ? $langs->transnoentities('ATBPortalCredit') : '<a href="https://www.dolicomptaplus.dolibiz.net/" target="_blank" rel="noopener">DoliCompta+</a> | Tout pour la comptabilité sur Dolibarr').'</p>;
         $mail = new CMailFile($subject, $recipient, $from, $body, array($archive['path']), array('application/zip'), array($archive['name']), '', '', 0, 1, '', '', 'accountancytoolbox-portal-'.$archive['batch'], '', 'standard', $from);
         $sent = $mail->sendfile();
         if ($sent) {
