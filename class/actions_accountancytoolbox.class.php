@@ -305,6 +305,9 @@ class ActionsAccountancyToolbox extends CommonHookActions
 			if (GETPOSTINT('socid') > 0) {
 				$redirectUrl .= '&socid='.GETPOSTINT('socid');
 			}
+			if (GETPOSTINT('page') > 0) {
+				$redirectUrl .= '&page='.GETPOSTINT('page');
+			}
 			header('Location: '.$redirectUrl);
 			exit;
 		}
@@ -364,6 +367,9 @@ class ActionsAccountancyToolbox extends CommonHookActions
 		}
 		if (GETPOSTINT('socid') > 0) {
 			$url .= '&socid='.GETPOSTINT('socid');
+		}
+		if (GETPOSTINT('page') > 0) {
+			$url .= '&page='.GETPOSTINT('page');
 		}
 		return $url;
 	}
@@ -463,6 +469,9 @@ class ActionsAccountancyToolbox extends CommonHookActions
 			$modalHtml .= '<form method="POST" action="'.dol_escape_htmltag($_SERVER['PHP_SELF']).'">';
 			$modalHtml .= '<input type="hidden" name="token" value="'.newToken().'">';
 			$modalHtml .= '<input type="hidden" name="type" value="sub">';
+			if (GETPOSTINT('page') > 0) {
+				$modalHtml .= '<input type="hidden" name="page" value="'.GETPOSTINT('page').'">';
+			}
 			if (GETPOSTINT('socid') > 0) {
 				$modalHtml .= '<input type="hidden" name="socid" value="'.GETPOSTINT('socid').'">';
 			}
@@ -957,7 +966,7 @@ jQuery(document).ready(function($) {
 			return array('ok' => false, 'error' => $langs->trans('ATBLetteringDiffErrNoSelection'));
 		}
 
-		$sql = "SELECT rowid, doc_type, doc_ref, fk_doc, numero_compte, subledger_account, subledger_label, debit, credit, lettering_code, date_validation";
+		$sql = "SELECT rowid, doc_type, doc_ref, fk_doc, numero_compte, subledger_account, subledger_label, debit, credit, lettering_code, date_validated";
 		$sql .= " FROM ".MAIN_DB_PREFIX."accounting_bookkeeping";
 		$sql .= " WHERE rowid IN (".$this->db->sanitize(implode(',', $ids)).")";
 		$sql .= " AND entity IN (".getEntity('accounting').")";
@@ -982,7 +991,7 @@ jQuery(document).ready(function($) {
 			if (!empty($obj->lettering_code)) {
 				return array('ok' => false, 'error' => $langs->trans('ATBLetteringDiffErrAlreadyLettered'));
 			}
-			if (!empty($obj->date_validation)) {
+			if (!empty($obj->date_validated)) {
 				return array('ok' => false, 'error' => $langs->trans('ATBLetteringDiffErrAlreadyValidated'));
 			}
 			if ($subledger === null) {
