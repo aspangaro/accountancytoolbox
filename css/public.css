@@ -1,5 +1,6 @@
-/* Copyright (C) 2026 KSI 30 (KSIDol.io) <support@ksidol.io> - GPL v3 */
-/* Portail public ComptaPortal — habillage design (assets statiques, aucun CDN) */
+/* Copyright (C) 2026       KSI 30 (KSIDol.io)      <support@ksidol.io>
+ * Copyright (C) 2026       Alexandre Spangaro      <alexandre@inovea-conseil.com> - GPL v3 */
+/* Portail public ATBPortal — habillage design (assets statiques, aucun CDN) */
 
 :root{
   --cp-primary:#4f46e5; --cp-primary2:#2563eb; --cp-ink:#0f172a; --cp-muted:#64748b;

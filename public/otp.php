@@ -1,5 +1,6 @@
 <?php
-/* Copyright (C) 2026 KSI 30 (KSIDol.io) <support@ksidol.io>
+/* Copyright (C) 2026       KSI 30 (KSIDol.io)      <support@ksidol.io>
+ * Copyright (C) 2026       Alexandre Spangaro      <alexandre@inovea-conseil.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,69 +19,69 @@ require_once __DIR__.'/_bootstrap.php';
 
 // Already authenticated: nothing to do here.
 if ($portalAuth->currentAccount()) {
-	header('Location: index.php');
-	exit;
+    header('Location: index.php');
+    exit;
 }
 
 $pending = $portalAuth->otpPending();
 if (!$pending) {
-	header('Location: index.php');
-	exit;
+    header('Location: index.php');
+    exit;
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-	if (!PortalAuth::checkCsrf(GETPOST('csrf', 'alphanohtml'))) {
-		portalFlash($langs->trans('InvalidSecurityToken'), 'error');
-	} else {
-		$subaction = GETPOST('action', 'aZ09');
-		if ($subaction === 'cancel') {
-			$portalAuth->cancelOtp();
-			header('Location: index.php');
-			exit;
-		} elseif ($subaction === 'resend') {
-			if ($portalAuth->resendOtp()) {
-				portalFlash($langs->trans('ATBPortalOtpResent'), 'success');
-			} else {
-				portalFlash($langs->trans('ATBPortalOtpResendWait'), 'info');
-			}
-		} elseif ($subaction === 'otp') {
-			$result = $portalAuth->verifyOtp(GETPOST('code', 'alphanohtml'));
-			if ($result === 1) {
-				header('Location: index.php');
-				exit;
-			}
-			if ($result === -3) {
-				portalFlash($langs->trans('ATBPortalOtpExpired'), 'error');
-			} elseif ($result === -4 || $result === -2) {
-				// Too many attempts or challenge no longer valid: restart from login.
-				$portalAuth->cancelOtp();
-				portalFlash($langs->trans('ATBPortalOtpTooManyAttempts'), 'error');
-				header('Location: index.php');
-				exit;
-			} elseif ($result === -1) {
-				header('Location: index.php');
-				exit;
-			} else {
-				portalFlash($langs->trans('ATBPortalOtpInvalid'), 'error');
-			}
-		}
-	}
-	// Refresh pending state after a POST (it may have been cancelled/expired).
-	$pending = $portalAuth->otpPending();
-	if (!$pending) {
-		header('Location: index.php');
-		exit;
-	}
+    if (!PortalAuth::checkCsrf(GETPOST('csrf', 'alphanohtml'))) {
+        portalFlash($langs->trans('InvalidSecurityToken'), 'error');
+    } else {
+        $subaction = GETPOST('action', 'aZ09');
+        if ($subaction === 'cancel') {
+            $portalAuth->cancelOtp();
+            header('Location: index.php');
+            exit;
+        } elseif ($subaction === 'resend') {
+            if ($portalAuth->resendOtp()) {
+                portalFlash($langs->trans('ATBPortalOtpResent'), 'success');
+            } else {
+                portalFlash($langs->trans('ATBPortalOtpResendWait'), 'info');
+            }
+        } elseif ($subaction === 'otp') {
+            $result = $portalAuth->verifyOtp(GETPOST('code', 'alphanohtml'));
+            if ($result === 1) {
+                header('Location: index.php');
+                exit;
+            }
+            if ($result === -3) {
+                portalFlash($langs->trans('ATBPortalOtpExpired'), 'error');
+            } elseif ($result === -4 || $result === -2) {
+                // Too many attempts or challenge no longer valid: restart from login.
+                $portalAuth->cancelOtp();
+                portalFlash($langs->trans('ATBPortalOtpTooManyAttempts'), 'error');
+                header('Location: index.php');
+                exit;
+            } elseif ($result === -1) {
+                header('Location: index.php');
+                exit;
+            } else {
+                portalFlash($langs->trans('ATBPortalOtpInvalid'), 'error');
+            }
+        }
+    }
+    // Refresh pending state after a POST (it may have been cancelled/expired).
+    $pending = $portalAuth->otpPending();
+    if (!$pending) {
+        header('Location: index.php');
+        exit;
+    }
 }
 
 // Mask the destination e-mail for display (privacy).
 $maskedEmail = '';
 if (!empty($pending['email'])) {
-	$parts = explode('@', (string) $pending['email']);
-	$local = $parts[0];
-	$domain = isset($parts[1]) ? $parts[1] : '';
-	$visible = function_exists('mb_substr') ? mb_substr($local, 0, 1) : substr($local, 0, 1);
-	$maskedEmail = $visible.str_repeat('*', max(1, (function_exists('mb_strlen') ? mb_strlen($local) : strlen($local)) - 1)).'@'.$domain;
+    $parts = explode('@', (string) $pending['email']);
+    $local = $parts[0];
+    $domain = isset($parts[1]) ? $parts[1] : '';
+    $visible = function_exists('mb_substr') ? mb_substr($local, 0, 1) : substr($local, 0, 1);
+    $maskedEmail = $visible.str_repeat('*', max(1, (function_exists('mb_strlen') ? mb_strlen($local) : strlen($local)) - 1)).'@'.$domain;
 }
 
 portalPublicHeader($langs->trans('ATBPortalOtpTitle'));
