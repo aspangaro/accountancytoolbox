@@ -1,5 +1,6 @@
 <?php
-/* Copyright (C) 2026 KSI 30 (KSIDol.io) <support@ksidol.io>
+/* Copyright (C) 2026       KSI 30 (KSIDol.io)      <support@ksidol.io>
+ * Copyright (C) 2026       Alexandre Spangaro      <alexandre@inovea-conseil.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -28,7 +29,7 @@ print '<li>'.$langs->trans('WorkflowStep4').'</li>';
 print '</ol>';
 print '<div class="cp-actions"><a class="cp-button" href="documents.php">'.$langs->trans('SearchDocuments').'</a>';
 if (portalCsvHas($portalAccount['permissions'], 'api')) {
-	print '<a class="cp-button cp-button-secondary" href="api_tokens.php">'.$langs->trans('ManageApiTokens').'</a>';
+    print '<a class="cp-button cp-button-secondary" href="api_tokens.php">'.$langs->trans('ManageApiTokens').'</a>';
 }
 print '</div></section>';
 
