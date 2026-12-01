@@ -168,7 +168,7 @@ class PortalExportService
             }
         }
         // Signature KSIDol.io ajoutée à chaque e-mail.
-        $body .= '<p>----<br>'.dol_escape_htmltag(is_object($langs) ? $langs->transnoentities('KsidolCredit') : 'Réalisation KSIDol.io - support : support@ksidol.io').'</p>';
+        $body .= '<p>----<br>'.dol_escape_htmltag(is_object($langs) ? $langs->transnoentities('KsidolCredit') : 'DoliCompta+ - support : support@inovea-conseil.com').'</p>';
         $mail = new CMailFile($subject, $recipient, $from, $body, array($archive['path']), array('application/zip'), array($archive['name']), '', '', 0, 1, '', '', 'accountancytoolbox-portal-'.$archive['batch'], '', 'standard', $from);
         $sent = $mail->sendfile();
         if ($sent) {

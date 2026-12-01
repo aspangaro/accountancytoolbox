@@ -78,8 +78,6 @@ Perm_download=Téléchargement
 Perm_email=Envoi par e-mail
 Perm_api=API
 SendEmail=Envoyer l'invitation par e-mail
-InvitationEmailSubject=Invitation au portail comptable de %s
-InvitationEmailBody=Vous êtes invité à accéder au portail comptable sécurisé de %s. Créez votre compte avec le lien suivant : %s
 Used=Utilisée
 Expired=Expirée
 Pending=En attente
@@ -177,8 +175,6 @@ ATBPortalMsgClosing=Nous restons à votre disposition pour toute question.
 ATBPortalInvitationCc=Destinataires en copie (CC)
 ATBPortalInvitationCcHelp=Adresses supplémentaires séparées par des virgules
 ATBPortalInvitationAck=Demander un accusé de réception
-InvitationEmailIntro=Vous êtes invité à accéder au portail comptable sécurisé de %s. Cliquez sur le bouton ci-dessous pour créer votre compte.
-ATBPortalCreateAccountButton=Créer mon compte
 ATBPortalConnectButton=Se connecter
 ATBPortalMsgHello=Bonjour %s,
 ConfirmationEmailSubject=Votre accès au portail comptable de %s
@@ -258,3 +254,17 @@ ATBPortalTokenReadyToUse=À reporter dans votre logiciel comptable :
 ATBPortalTokenPrefixHelp=Le jeton complet n'est affiché qu'une seule fois, à sa création : il n'est pas conservé en clair. Le préfixe ci-dessus sert uniquement à reconnaître un jeton pour le révoquer. Jeton perdu : créez-en un nouveau et révoquez l'ancien.
 ATBPortalExpenseModuleOff=Le module « Notes de frais » de Dolibarr n'est pas activé sur cette instance : la source n'apparaît pas dans le portail et ce réglage reste sans effet. Activez-le dans Accueil > Configuration > Modules pour l'utiliser.
 
+
+
+# E-mail d'invitation au portail (lien d'activation)
+ATBPortalInvitationEmailSubject=Accès à votre espace comptable sécurisé — %s
+ATBPortalInvitationEmailIntro=Pour faciliter nos échanges et centraliser l'ensemble de nos pièces comptables, %s met à votre disposition un portail collaboratif sécurisé.
+ATBPortalInvitationFeaturesTitle=Depuis cet espace dédié, vous pourrez :
+ATBPortalInvitationFeature1=consulter et télécharger nos factures, relevés et justificatifs en temps réel ;
+ATBPortalInvitationFeature2=suivre l'état d'avancement des pièces transmises ;
+ATBPortalInvitationFeature3=échanger directement avec notre équipe en toute sécurité.
+ATBPortalInvitationActivation=Pour activer votre accès et définir votre mot de passe, il vous suffit de cliquer sur le bouton ci-dessous :
+ATBPortalAccessPortalButton=Accéder au portail comptable
+ATBPortalInvitationLinkHelp=Ce lien d'activation est personnel et valable pendant %s heures. Si le bouton ne fonctionne pas, copiez-collez l'adresse suivante dans votre navigateur : %s
+ATBPortalInvitationClosing=Nous restons à votre entière disposition si vous avez la moindre question lors de votre première connexion.
+ATBPortalBestRegards=Bien cordialement,

@@ -78,8 +78,6 @@ Perm_download=Download
 Perm_email=Send by e-mail
 Perm_api=API
 SendEmail=Send the invitation by e-mail
-InvitationEmailSubject=Invitation to the accounting portal of %s
-InvitationEmailBody=You are invited to access the secured accounting portal of %s. Create your account with the following link: %s
 Used=Used
 Expired=Expired
 Pending=Pending
@@ -177,8 +175,6 @@ ATBPortalMsgClosing=We remain at your disposal for any question.
 ATBPortalInvitationCc=Carbon copy (CC) recipients
 ATBPortalInvitationCcHelp=Additional addresses separated by commas
 ATBPortalInvitationAck=Request a delivery receipt
-InvitationEmailIntro=You are invited to access the secured accounting portal of %s. Click the button below to create your account.
-ATBPortalCreateAccountButton=Create my account
 ATBPortalConnectButton=Sign in
 ATBPortalMsgHello=Hello %s,
 ConfirmationEmailSubject=Your access to the accounting portal of %s
@@ -258,3 +254,17 @@ ATBPortalTokenReadyToUse=To be entered in your accounting software:
 ATBPortalTokenPrefixHelp=The full token is shown only once, at creation: it is not stored in clear text. The prefix above only helps recognise a token in order to revoke it. Lost token: create a new one and revoke the old one.
 ATBPortalExpenseModuleOff=The Dolibarr "Expense reports" module is not enabled on this instance: the source does not appear in the portal and this setting has no effect. Enable it in Home > Setup > Modules to use it.
 
+
+
+# Portal invitation e-mail (activation link)
+ATBPortalInvitationEmailSubject=Secure access to your accounting space — %s
+ATBPortalInvitationEmailIntro=To make our exchanges easier and centralise all our accounting documents, %s provides you with a secure collaborative portal.
+ATBPortalInvitationFeaturesTitle=From this dedicated space, you will be able to:
+ATBPortalInvitationFeature1=view and download our invoices, statements and supporting documents in real time;
+ATBPortalInvitationFeature2=track the progress of the documents you send us;
+ATBPortalInvitationFeature3=exchange directly with our team in complete security.
+ATBPortalInvitationActivation=To activate your access and define your password, simply click the button below:
+ATBPortalAccessPortalButton=Access the accounting portal
+ATBPortalInvitationLinkHelp=This activation link is personal and valid for %s hours. If the button does not work, copy and paste the following address into your browser: %s
+ATBPortalInvitationClosing=Please do not hesitate to contact us if you have any question during your first login.
+ATBPortalBestRegards=Best regards,

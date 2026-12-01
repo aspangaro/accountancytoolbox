@@ -70,13 +70,9 @@ if (GETPOST('action','aZ09')==='create' && $_SERVER['REQUEST_METHOD']==='POST') 
         setEventMessages($langs->trans('InvitationCreated'), null, 'mesgs');
         if (GETPOSTINT('send_email')) {
             $from = portalEmailFrom();
-            $subject = $langs->transnoentities('InvitationEmailSubject', $mysoc->name);
-            // Corps HTML (le message type est édité en WYSIWYG natif Dolibarr).
-            $message = '<p>'.dol_escape_htmltag($langs->transnoentities('InvitationEmailIntro', $mysoc->name)).'</p>';
-                $message .= portalHtmlButton($generatedUrl, $langs->transnoentities('ATBPortalCreateAccountButton'));
-            $explain = portalEmailBody();
-            if ($explain !== '') { $message .= $explain; }
-            $message .= '<p>----<br>'.dol_escape_htmltag($langs->transnoentities('KsidolCredit')).'</p>';
+            $invitationEmail = portalBuildInvitationEmail($generatedUrl, (string) $data['firstname']);
+            $subject = $invitationEmail['subject'];
+            $message = $invitationEmail['html'];
             // Destinataires supplémentaires (copie) : liste séparée par , ou ;
             $ccList = array();
             foreach (preg_split('/[;,]+/', (string) GETPOST('email_cc', 'restricthtml')) as $addr) {
