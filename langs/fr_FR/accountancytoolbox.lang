@@ -361,3 +361,13 @@ TaxDeadlineLabelCVAEInstalment1=1er acompte CVAE
 TaxDeadlineLabelCVAEInstalment2=2e acompte CVAE
 TaxDeadlineLabelCVAEBalance=Solde CVAE
 TaxDeadlineLabelDAS2=DAS2
+
+# Widget CA
+BoxCaTitle=Chiffre d'affaires
+CaNote=Basé sur les factures clients validées (montant HT), hors factures remplacées.
+CaEnCours=CA exercice en cours
+CaN1MemePeriode=CA N-1 même période
+CaN1Complet=CA exercice N-1 complet
+ATBCaObjectif=Objectif annuel
+CaLegend12LastMonths=12 derniers mois
+CaLegendOneYearBefore=Un an avant
