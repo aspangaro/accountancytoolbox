@@ -1435,6 +1435,7 @@ ATBLetteringDiffAmountToClear=Écart à solder
 ATBLetteringDiffDebitSense=Écart débiteur : Crédit %s / Débit %s
 ATBLetteringDiffCreditSense=Écart créditeur : Débit %s / Crédit %s
 ATBLetteringDiffOdDate=Date de l'OD
+ATBLetteringDiffOdDateInfo=date la plus élevée des écritures sélectionnées
 ATBLetteringDiffOdLabel=Libellé de l'OD
 ATBLetteringDiffOdLabelPlaceholder=Écart de lettrage
 ATBLetteringDiffDefaultDebitLabel=Écart de lettrage (658) - %s

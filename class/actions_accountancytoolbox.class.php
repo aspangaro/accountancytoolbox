@@ -291,10 +291,9 @@ class ActionsAccountancyToolbox extends CommonHookActions
 			if (empty($selectedIds)) {
 				$selectedIds = GETPOST('toselect', 'array:int');
 			}
-			$odDate = dol_mktime(0, 0, 0, GETPOSTINT('atb_od_month'), GETPOSTINT('atb_od_day'), GETPOSTINT('atb_od_year'));
 			$diffLabel = GETPOST('atb_od_label', 'restricthtml');
 
-			$pieceNum = $this->applyLetteringWithDiff($user, $selectedIds, $odDate ?: dol_now(), $diffLabel);
+			$pieceNum = $this->applyLetteringWithDiff($user, $selectedIds, $diffLabel);
 			if ($pieceNum < 0) {
 				setEventMessages($this->error, null, 'errors');
 				return 0;
@@ -448,7 +447,7 @@ class ActionsAccountancyToolbox extends CommonHookActions
 			$modalData = $this->results['atb_diff_modal'];
 			$preview = $modalData['preview'];
 			$ids = $modalData['toselect'];
-			$form = new Form($this->db);
+			$odDateTs = !empty($preview['max_doc_date']) ? (int) $preview['max_doc_date'] : dol_now();
 
 			$isDebitDiff = ($preview['diff'] > 0);
 			$acc658 = getDolGlobalString('ACCOUNTANCYTOOLBOX_LETTERING_DIFF_DEBIT_ACC', '658');
@@ -480,7 +479,7 @@ class ActionsAccountancyToolbox extends CommonHookActions
 				$modalHtml .= '<input type="hidden" name="atb_toselect[]" value="'.((int) $idVal).'">';
 			}
 			$modalHtml .= '<table class="border centpercent tableforfield" style="margin-bottom:14px;">';
-			$modalHtml .= '<tr><td class="fieldrequired" style="width:150px;">'.dol_escape_htmltag($langs->trans('ATBLetteringDiffOdDate')).'</td><td>'.$form->selectDate(dol_now(), 'atb_od_', 0, 0, 0, 'atb_od_form', 1, 1).'</td></tr>';
+			$modalHtml .= '<tr><td style="width:150px;">'.dol_escape_htmltag($langs->trans('ATBLetteringDiffOdDate')).'</td><td>'.dol_print_date($odDateTs, 'day').'<span class="opacitymedium"> - '.dol_escape_htmltag($langs->trans('ATBLetteringDiffOdDateInfo')).'</span></td></tr>';
 			$modalHtml .= '<tr><td>'.dol_escape_htmltag($langs->trans('ATBLetteringDiffOdLabel')).'</td><td><input type="text" name="atb_od_label" class="minwidth300" placeholder="'.dol_escape_htmltag($langs->trans('ATBLetteringDiffOdLabelPlaceholder')).'"></td></tr>';
 			$modalHtml .= '</table>';
 			$modalHtml .= '<div class="right">';
@@ -668,7 +667,7 @@ jQuery(document).ready(function($) {
 		"preunletteringmanual":       { key: "F9",  primary: false, icon: "fa-unlink" },
 		"pregeneralunmatchingmanual": { key: "F9",  primary: false, icon: "fa-unlink" },
 		"preunletteringauto":         { key: "F10", primary: false, icon: "fa-undo" },
-		"letteringwithdiff":          { key: "",    primary: false, icon: "fa-balance-scale-right" }
+		"letteringwithdiff":          { key: "F7",  primary: false, icon: "fa-balance-scale-right" }
 	};
 
 	function submitMassActionValue(actionValue) {
@@ -953,7 +952,7 @@ jQuery(document).ready(function($) {
 	 * Vérifie la sélection et calcule l'écart en appliquant le plafond configuré dans le setup.
 	 *
 	 * @param  int[] $ids
-	 * @return array{ok:bool, error?:string, diff?:float, subledger_account?:string, numero_compte?:string, doc_ref?:string, doc_type?:string, fk_doc?:int, subledger_label?:string}
+	 * @return array{ok:bool, error?:string, diff?:float, subledger_account?:string, numero_compte?:string, doc_ref?:string, doc_type?:string, fk_doc?:int, subledger_label?:string, max_doc_date?:int}
 	 */
 	protected function inspectSelectionForDiff(array $ids)
 	{
@@ -966,7 +965,7 @@ jQuery(document).ready(function($) {
 			return array('ok' => false, 'error' => $langs->trans('ATBLetteringDiffErrNoSelection'));
 		}
 
-		$sql = "SELECT rowid, doc_type, doc_ref, fk_doc, numero_compte, subledger_account, subledger_label, debit, credit, lettering_code, date_validated";
+		$sql = "SELECT rowid, doc_date, doc_type, doc_ref, fk_doc, numero_compte, subledger_account, subledger_label, debit, credit, lettering_code, date_validated";
 		$sql .= " FROM ".MAIN_DB_PREFIX."accounting_bookkeeping";
 		$sql .= " WHERE rowid IN (".$this->db->sanitize(implode(',', $ids)).")";
 		$sql .= " AND entity IN (".getEntity('accounting').")";
@@ -985,8 +984,13 @@ jQuery(document).ready(function($) {
 		$fkDoc = 0;
 		$subledgerLabel = '';
 		$nbRows = 0;
+		$maxDocDate = 0;
 
 		while ($obj = $this->db->fetch_object($resql)) {
+			$rowDocDate = !empty($obj->doc_date) ? $this->db->jdate($obj->doc_date) : 0;
+			if ($rowDocDate > $maxDocDate) {
+				$maxDocDate = $rowDocDate;
+			}
 			$nbRows++;
 			if (!empty($obj->lettering_code)) {
 				return array('ok' => false, 'error' => $langs->trans('ATBLetteringDiffErrAlreadyLettered'));
@@ -1048,6 +1052,7 @@ jQuery(document).ready(function($) {
 			'doc_ref'           => $docRef,
 			'doc_type'          => $docType,
 			'fk_doc'            => $fkDoc,
+			'max_doc_date'      => $maxDocDate,
 		);
 	}
 
@@ -1056,11 +1061,10 @@ jQuery(document).ready(function($) {
 	 *
 	 * @param  User   $user
 	 * @param  int[]  $ids
-	 * @param  int    $odDate
 	 * @param  string $customLabel
 	 * @return int    Numéro de pièce de l'OD (>0) ou <0 si erreur
 	 */
-	protected function applyLetteringWithDiff($user, array $ids, $odDate, $customLabel = '')
+	protected function applyLetteringWithDiff($user, array $ids, $customLabel = '')
 	{
 		global $conf, $langs;
 
@@ -1096,7 +1100,7 @@ jQuery(document).ready(function($) {
 		}
 
 		$now = dol_now();
-		$docDate = $odDate ?: $now;
+		$docDate = !empty($info['max_doc_date']) ? (int) $info['max_doc_date'] : $now;
 
 		// Ligne 1 : compte général (411/401/421/427) + auxiliaire
 		$bk411 = new BookKeeping($this->db);
@@ -1154,8 +1158,9 @@ jQuery(document).ready(function($) {
 			return -1;
 		}
 
+		$idsToLetter = array_values(array_unique(array_merge(array_map('intval', $ids), array((int) $id411))));
 		$lettering = new Lettering($this->db);
-		$resLet = $lettering->updateLettering(array_merge($ids, array((int) $id411)));
+		$resLet = $lettering->updateLettering($idsToLetter);
 		if ($resLet < 0) {
 			$this->error = is_array($lettering->errors) ? implode(', ', $lettering->errors) : $this->db->lasterror();
 			$this->db->rollback();
